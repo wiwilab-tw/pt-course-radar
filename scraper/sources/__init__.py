@@ -10,10 +10,13 @@ from .chanpyon import ChanpyonSource
 from .chpt import ChanghuaPTSource
 from .cmtat import CMTATSource
 from .community import CommunitySubmittedSource
+from .dynamictape import DynamicTapeSource
 from .fm_taiwan import FMTaiwanSource
 from .hnl import HNLSource
 from .hong_heart import HongHeartSource
+from .ipba import IPBASource
 from .lta_empower import LTAEmpowerSource
+from .maso import MovementHealth360Source
 from .movement_pilates import MovementPilatesSource
 from .newtaipeipt import NewTaipeiPTSource
 from .nfapt import NFAPTSource
@@ -23,6 +26,7 @@ from .pt_org_api import HualienPTSource, KaohsiungPTSource, YilanPTSource
 from .sfaa_at import SFAAAssistiveSource
 from .smartcare_pilates import SmartCarePilatesSource
 from .somategrity import SomategritySource
+from .stark import StarkFasciaSource
 from .str_health import STRHealthSource
 from .stroke import StrokeSocietySource
 from .tad import TADTaiwanSource
@@ -31,6 +35,7 @@ from .tagg import TAGGSource
 from .taipeipt import TaipeiPTSource
 from .tapedpmr import TAPEDPMRSource
 from .taspt import TASPTSource
+from .tatha import TATHASource
 from .tcpt import TaichungPTSource
 from .tifar import TIFARSource
 from .tlpta import TLPTASource
@@ -59,6 +64,11 @@ def get_all_sources() -> List[BaseSource]:
         # 台灣指標 PT 實戰、徒手、筋膜、側彎、皮拉提斯與國際認證開課機構
         LTAEmpowerSource(),
         FMTaiwanSource(),
+        MovementHealth360Source(),
+        IPBASource(),
+        DynamicTapeSource(),
+        TATHASource(),
+        StarkFasciaSource(),
         HongHeartSource(),
         CMTATSource(),
         BalanSpineSource(),

@@ -50,10 +50,15 @@ class TIFARSource(BaseSource):
 
         title = fallback_title
 
-        # Date & Venue
-        m_date = re.search(r"日期\s*Date\s*[:：]\s*(.{4,60}?)(?:\s*地點\s*Venue|【|$)", flat, re.I)
+        # Date & Venue (inherit explicit year from title if date_raw omits year, e.g. "2.27-3.1")
+        m_date = re.search(r"日期\s*Date\s*[:：]\s*(.{4,80}?)(?:\s*地點\s*Venue|【|$)", flat, re.I)
         date_raw = clean_text(m_date.group(1)) if m_date else ""
-        event_date, event_end_date = parse_date_range(date_raw or title)
+        date_for_parse = date_raw
+        if date_raw and not re.search(r"202[0-9]|11[0-9]年", date_raw):
+            m_yr = re.search(r"(202[4-9])", title)
+            if m_yr:
+                date_for_parse = f"{m_yr.group(1)}/{date_raw}"
+        event_date, event_end_date = parse_date_range(date_for_parse or title)
         if not event_date:
             event_date, event_end_date = parse_date_range(title)
 
@@ -144,10 +149,18 @@ class TIFARSource(BaseSource):
         seen = set()
         candidates: List[Tuple[str, str]] = []
 
-        # Pages 1..2 (~40 newest courses, plenty of upcoming 2026-2027 courses)
-        for page in (1, 2):
-            list_url = f"https://www.fascia.com.tw/register.php?page={page}"
-            soup = self.get_html(list_url)
+        # Pages 1..3 + dedicated PAK (Professional Applied Kinesiology) category CNo=10
+        list_urls = [
+            "https://www.fascia.com.tw/register.php?CNo=10",
+            "https://www.fascia.com.tw/register.php?page=1",
+            "https://www.fascia.com.tw/register.php?page=2",
+            "https://www.fascia.com.tw/register.php?page=3",
+        ]
+        for list_url in list_urls:
+            try:
+                soup = self.get_html(list_url)
+            except Exception:
+                continue
             found = 0
             for a in soup.select('a[href*="register_detail.php?nwno="]'):
                 href = urljoin(list_url, a["href"])
@@ -156,11 +169,11 @@ class TIFARSource(BaseSource):
                     seen.add(href)
                     candidates.append((href, title))
                     found += 1
-            if found == 0:
+            if "page=" in list_url and found == 0:
                 break
             self.sleep()
 
-        for url, title in candidates[:32]:
+        for url, title in candidates[:48]:
             try:
                 it = self._parse_detail(url, title)
                 if it.eligibility.doctor_only:
