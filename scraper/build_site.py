@@ -157,11 +157,17 @@ def _write_share_pages(payload: Dict[str, Any], site_url: str) -> int:
 <meta property="og:title" content="{_esc(title)}">
 <meta property="og:description" content="{_esc(og_desc)}">
 <meta property="og:url" content="{_esc(site_url)}/i/{_esc(iid)}.html">
-<meta property="og:site_name" content="物理治療進修雷達">
+<meta property="og:site_name" content="物理治療進修雷達 · WIWILAB">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="{_esc(site_url)}/og-cover.png?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{_esc(site_url)}/og-cover.png?v=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=8">
+<link rel="stylesheet" href="../style.css?v=9">
 <script>(function(){{try{{var t=localStorage.getItem('pt_radar_theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');}}catch(e){{}}}})();</script>
 </head>
 <body class="share-page">

@@ -218,6 +218,10 @@ button { cursor: pointer; }
   gap: 18px 28px;
   flex-wrap: wrap;
 }
+.masthead-main {
+  flex: 1 1 460px;
+  min-width: 0;
+}
 .masthead-eyebrow {
   font-family: var(--font-display);
   font-size: 11px;
@@ -260,8 +264,8 @@ button { cursor: pointer; }
   margin: 8px 0 0;
   font-size: 14px;
   color: var(--ink-2);
-  max-width: 54ch;
   line-height: 1.65;
+  text-wrap: pretty;
 }
 .head-meta {
   margin: 10px 0 0;
