@@ -87,7 +87,7 @@ python3 -m http.server -d site 8080
 本專案採用「**GitHub Actions 每 6 小時更新資料 → 自動 commit 回 `main` → Cloudflare Pages 自動部署 `site/`**」零成本架構：
 
 1. 在 Cloudflare Dashboard 進入 **Compute (Workers & Pages) → Pages → Create → Import an existing Git repository**。
-2. 選擇 `jasper871016/pt-course-radar`，設定：
+2. 選擇 `wiwilab-tw/pt-course-radar`，設定：
    - **Production branch**：`main`
    - **Build command**：留空
    - **Build output directory**：`site`
