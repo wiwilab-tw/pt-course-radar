@@ -318,13 +318,6 @@
 
   function openCourseModal(course) {
     if (!course) return;
-    if (course.id === 'demo-group-try') {
-      const demo = GROUPS.find((g) => g.id === 'grp_demo_sandbox');
-      if (demo) {
-        openGroupDetailModal('grp_demo_sandbox');
-        return;
-      }
-    }
     const existing = GROUPS.filter((g) => g.course_id === course.id && g.status !== 'cancelled');
     modalMode = { type: 'course', course };
     showCreateForm = existing.length === 0;
@@ -332,6 +325,30 @@
     recentMagic = null;
     openModalShell();
     renderModal();
+  }
+
+  async function resetAllDemoPools(btn) {
+    if (btn) { btn.disabled = true; btn.textContent = '重置中…'; }
+    try {
+      await apiFetch('/api/groups/demo/reset', { method: 'POST', body: '{}' });
+      // Clear local tokens for all demo pools
+      const tokens = loadTokens();
+      for (const g of GROUPS) {
+        if (g.is_demo) delete tokens[g.id];
+      }
+      ['grp_demo_sandbox', 'grp_demo_sandbox_6p', 'grp_demo_sandbox_full'].forEach((id) => delete tokens[id]);
+      try { localStorage.setItem(LS_TOKENS, JSON.stringify(tokens)); } catch (_) {}
+      recentMagic = null;
+      await refreshGroups(true);
+      if (modalMode?.type === 'group' && !GROUPS.some((x) => x.id === modalMode.groupId)) {
+        modalMode = { type: 'group', groupId: 'grp_demo_sandbox' };
+      }
+      renderModal();
+      toast('已重置全部 3 個體驗團（2/3、4/6、2/2 已成團），可重新展示！');
+    } catch (err) {
+      toast(err.message);
+      if (btn) { btn.disabled = false; btn.textContent = '重置體驗團'; }
+    }
   }
 
   async function openGroupDetailModal(groupId) {
@@ -417,16 +434,32 @@
 
     if (modalMode.type === 'course') {
       const course = modalMode.course;
+      const isDemoCourse = !!course.is_demo || course.id === 'demo-group-try';
       const existing = GROUPS.filter((g) => g.course_id === course.id && g.status !== 'cancelled');
-      if (eyeEl) eyeEl.textContent = 'GROUP BUY · ZERO-ESCROW';
-      if (titleEl) titleEl.textContent = '團報湊人';
+      if (eyeEl) eyeEl.textContent = isDemoCourse ? 'DEMO SANDBOX · 同課多團真實情境' : 'GROUP BUY · ZERO-ESCROW';
+      if (titleEl) titleEl.textContent = isDemoCourse ? '同課多團湊人體驗' : '團報湊人';
 
       const courseCard = `
         <div class="group-course-ref">
-          <div class="group-course-ref-meta">${esc(course.source_name)}${course.event_date ? ` · ${esc(course.event_date)}` : ''}${course.price_raw ? ` · ${esc(course.price_raw)}` : ''}</div>
-          <a class="group-course-ref-title" href="${esc(course.url)}" target="_blank" rel="noopener">${esc(course.title)}</a>
+          <div class="group-course-ref-meta">${isDemoCourse ? 'WIWILAB 體驗沙盒 · 隨時可試' : `${esc(course.source_name)}${course.event_date ? ` · ${esc(course.event_date)}` : ''}`}${course.price_raw ? ` · ${esc(course.price_raw)}` : ''}</div>
+          ${
+            isDemoCourse
+              ? `<div class="group-course-ref-title">${esc(course.title)}</div>`
+              : `<a class="group-course-ref-title" href="${esc(course.url)}" target="_blank" rel="noopener">${esc(course.title)}</a>`
+          }
         </div>
       `;
+
+      const demoCourseBanner = isDemoCourse
+        ? `
+          <div class="group-demo-banner">
+            <div>
+              <strong>真實情境示範：同一堂課可同時有多團在湊</strong>
+              <p>下方預置 3 種常見門檻：<strong>2/3 團</strong>（上車瞬間解鎖聯絡）、<strong>4/6 大團</strong>（體驗未滿團隱私鎖定）、<strong>2/2 已成團</strong>（體驗排隊候補），也可點「＋ 另開新團」測試自己開團。</p>
+            </div>
+            <button type="button" class="btn-outline btn-sm" id="grpCourseResetDemoBtn">重置全部體驗團</button>
+          </div>`
+        : '';
 
       const existingHtml = existing.length
         ? `
@@ -514,8 +547,9 @@
           </form>`
         : '';
 
-      box.innerHTML = courseCard + existingHtml + createFormHtml;
+      box.innerHTML = courseCard + demoCourseBanner + existingHtml + createFormHtml;
 
+      $('#grpCourseResetDemoBtn', box)?.addEventListener('click', (e) => resetAllDemoPools(e.currentTarget));
       $('#grpToggleCreateBtn', box)?.addEventListener('click', () => {
         showCreateForm = !showCreateForm;
         renderModal();
@@ -593,13 +627,12 @@
           <div class="group-demo-banner">
             <div>
               <strong>沙盒體驗模式（非真實課程）</strong>
-              <p>隨意填寫暱稱與測試用 LINE ID 上車，湊滿 3 人將立刻體驗「自動成團 → 解鎖全團聯絡方式 → 標記報名完成」流程。隨時可重置回 2/3 重複展示。</p>
+              <p>隨意填寫暱稱與測試用 LINE ID 上車即可體驗完整流程；隨時可切換本課其他體驗團或一鍵重置全部 3 團。</p>
             </div>
-            ${
-              g.status !== 'recruiting' || g.filled_count !== 2
-                ? '<button type="button" class="btn-outline btn-sm" id="grpResetDemoBtn">重置為 2/3 再試一次</button>'
-                : ''
-            }
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button type="button" class="btn-outline btn-sm" id="grpBackDemoListBtn">← 看同課全部體驗團</button>
+              <button type="button" class="btn-outline btn-sm" id="grpResetDemoBtn">重置全部體驗團</button>
+            </div>
           </div>`
         : '';
 
@@ -735,21 +768,18 @@
         ${actionZone}
       `;
 
-      $('#grpResetDemoBtn', box)?.addEventListener('click', async () => {
-        const btn = $('#grpResetDemoBtn', box);
-        if (btn) { btn.disabled = true; btn.textContent = '重置中…'; }
-        try {
-          await apiFetch('/api/groups/demo/reset', { method: 'POST', body: '{}' });
-          removeToken('grp_demo_sandbox');
-          recentMagic = null;
-          await refreshGroups(true);
-          renderModal();
-          toast('已重置體驗團為 2/3，可以再次試用上車成團！');
-        } catch (err) {
-          toast(err.message);
-          if (btn) { btn.disabled = false; btn.textContent = '重置為 2/3 再試一次'; }
-        }
+      $('#grpBackDemoListBtn', box)?.addEventListener('click', () => {
+        openCourseModal({
+          id: 'demo-group-try',
+          is_demo: true,
+          source_name: 'WIWILAB 體驗沙盒',
+          title: g.course_title,
+          url: g.course_url || '#',
+          event_date: '2099-12-31',
+          price_raw: '原價 $14,500・2/3/6 人多階團報（體驗示範）',
+        });
       });
+      $('#grpResetDemoBtn', box)?.addEventListener('click', (e) => resetAllDemoPools(e.currentTarget));
 
       box.querySelectorAll('[data-copy-contact]').forEach((b) => {
         b.addEventListener('click', () => copyText(b.dataset.copyContact, '已複製聯絡方式'));

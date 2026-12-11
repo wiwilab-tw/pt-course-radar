@@ -10,6 +10,7 @@
  */
 
 const DEMO_GROUP_ID = "grp_demo_sandbox";
+const DEMO_SEED_IDS = ["grp_demo_sandbox", "grp_demo_sandbox_6p", "grp_demo_sandbox_full"];
 const DEMO_COURSE_ID = "demo-group-try";
 
 const SCHEMA_STATEMENTS = [
@@ -211,7 +212,7 @@ function serializeGroup(groupRow, memberRows, viewerTokenHashes) {
 
   return {
     id: groupRow.id,
-    is_demo: groupRow.id === DEMO_GROUP_ID || groupRow.course_id === DEMO_COURSE_ID,
+    is_demo: DEMO_SEED_IDS.includes(groupRow.id) || groupRow.course_id === DEMO_COURSE_ID,
     course_id: groupRow.course_id,
     course_title: groupRow.course_title,
     course_date: groupRow.course_date,
@@ -256,81 +257,147 @@ async function fetchGroupBundle(db, groupId, viewerTokenHashes) {
 }
 
 async function resetDemoGroup(db) {
-  const ts = nowIso();
-  const ts2 = new Date(Date.now() + 1000).toISOString();
-  await db.batch([
-    db.prepare(`DELETE FROM group_members WHERE group_id = ?`).bind(DEMO_GROUP_ID),
-    db
-      .prepare(
-        `INSERT INTO groups
-          (id, course_id, course_title, course_date, course_url, source_name, target_size, discount_note, payment_mode, deadline, status, leader_token_hash, created_at, matched_at)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'recruiting', 'demo_seed_leader_locked', ?, '')
-         ON CONFLICT(id) DO UPDATE SET
-          course_title = excluded.course_title,
-          course_date = excluded.course_date,
-          target_size = excluded.target_size,
-          discount_note = excluded.discount_note,
-          payment_mode = excluded.payment_mode,
-          status = 'recruiting',
-          leader_token_hash = 'demo_seed_leader_locked',
-          created_at = excluded.created_at,
-          matched_at = ''`
-      )
-      .bind(
-        DEMO_GROUP_ID,
-        DEMO_COURSE_ID,
-        "【團報功能體驗課・非真實開課】進階脊椎徒手評估工作坊（示範沙盒）",
-        "2099-12-31",
-        "https://pt.wiwilab.com/#demo-group-try",
-        "WIWILAB 體驗沙盒",
-        3,
-        "3 人團報 85 折（體驗示範・差 1 人即成團解鎖）",
-        "self_pay",
-        "",
-        ts
-      ),
-    db
-      .prepare(
-        `INSERT INTO group_members
-          (id, group_id, nickname, contact, note, role, confirmed, token_hash, joined_at, confirmed_at)
-         VALUES (?, ?, ?, ?, ?, 'leader', 0, 'demo_seed_leader_locked', ?, '')`
-      )
-      .bind(
-        "mem_demo_seed_1",
-        DEMO_GROUP_ID,
-        "小林 PT（示範）",
-        "LINE: demo_lin_pt（體驗測試假資料）",
-        "台北物理治療師，差 1 位湊滿 3 人團報！",
-        ts
-      ),
-    db
-      .prepare(
-        `INSERT INTO group_members
-          (id, group_id, nickname, contact, note, role, confirmed, token_hash, joined_at, confirmed_at)
-         VALUES (?, ?, ?, ?, ?, 'member', 0, 'demo_seed_m2_locked', ?, '')`
-      )
-      .bind(
-        "mem_demo_seed_2",
-        DEMO_GROUP_ID,
-        "小陳 PT（示範）",
-        "LINE: demo_chen_pt（體驗測試假資料）",
-        "新竹骨科診所 PT，已就位等你上車試用",
-        ts2
-      ),
-  ]);
+  const baseMs = Date.now();
+  const iso = (offsetSec) => new Date(baseMs + offsetSec * 1000).toISOString();
+  const courseTitle = "【團報功能體驗課・非真實開課】進階脊椎徒手評估工作坊（示範沙盒）";
+  const courseUrl = "https://pt.wiwilab.com/#demo-group-try";
+
+  // Clean up any user-created temporary demo groups + reset all 3 seed pools
+  const { results: existingDemo } = await db
+    .prepare(`SELECT id FROM groups WHERE course_id = ?`)
+    .bind(DEMO_COURSE_ID)
+    .all();
+
+  const stmts = [];
+  for (const r of existingDemo || []) {
+    stmts.push(db.prepare(`DELETE FROM group_members WHERE group_id = ?`).bind(r.id));
+    if (!DEMO_SEED_IDS.includes(r.id)) {
+      stmts.push(db.prepare(`DELETE FROM groups WHERE id = ?`).bind(r.id));
+    }
+  }
+
+  const upsertGroupSql = `INSERT INTO groups
+    (id, course_id, course_title, course_date, course_url, source_name, target_size, discount_note, payment_mode, deadline, status, leader_token_hash, created_at, matched_at)
+    VALUES (?, ?, ?, '2099-12-31', ?, 'WIWILAB 體驗沙盒', ?, ?, ?, '', ?, ?, ?, ?)
+    ON CONFLICT(id) DO UPDATE SET
+      course_title = excluded.course_title,
+      target_size = excluded.target_size,
+      discount_note = excluded.discount_note,
+      payment_mode = excluded.payment_mode,
+      status = excluded.status,
+      leader_token_hash = excluded.leader_token_hash,
+      created_at = excluded.created_at,
+      matched_at = excluded.matched_at`;
+
+  const insertMemSql = `INSERT INTO group_members
+    (id, group_id, nickname, contact, note, role, confirmed, token_hash, joined_at, confirmed_at)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`;
+
+  // Pool 1: 2/3 recruiting (1 seat left -> instant match + contact unlock!)
+  stmts.push(
+    db.prepare(upsertGroupSql).bind(
+      "grp_demo_sandbox",
+      DEMO_COURSE_ID,
+      courseTitle,
+      courseUrl,
+      3,
+      "3 人早鳥團報省 $3,500（差 1 人即成團解鎖）",
+      "self_pay",
+      "recruiting",
+      "demo_seed_p1_leader",
+      iso(3),
+      ""
+    ),
+    db.prepare(insertMemSql).bind(
+      "mem_demo_p1_1", "grp_demo_sandbox", "小林 PT（示範）", "LINE: demo_lin_pt（測試假資料）",
+      "台北骨科診所 PT，差 1 位湊滿 3 人早鳥團報！", "leader", 0, "demo_seed_p1_leader", iso(0), ""
+    ),
+    db.prepare(insertMemSql).bind(
+      "mem_demo_p1_2", "grp_demo_sandbox", "小陳 PT（示範）", "LINE: demo_chen_pt（測試假資料）",
+      "新竹治療所 PT，時間確認 OK 等最後 1 位", "member", 0, "demo_seed_p1_2", iso(1), ""
+    )
+  );
+
+  // Pool 2: 4/6 recruiting (high-discount 6-person pool -> test privacy still locked before match!)
+  stmts.push(
+    db.prepare(upsertGroupSql).bind(
+      "grp_demo_sandbox_6p",
+      DEMO_COURSE_ID,
+      courseTitle,
+      courseUrl,
+      6,
+      "6 人大團省 $5,000（體驗未滿團隱私鎖定）",
+      "self_pay",
+      "recruiting",
+      "demo_seed_p2_leader",
+      iso(2),
+      ""
+    ),
+    db.prepare(insertMemSql).bind(
+      "mem_demo_p2_1", "grp_demo_sandbox_6p", "阿凱 PT（示範）", "LINE: demo_kai_pt（測試假資料）",
+      "湊 6 人大團每人省五千，已有 4 位！", "leader", 0, "demo_seed_p2_leader", iso(0), ""
+    ),
+    db.prepare(insertMemSql).bind(
+      "mem_demo_p2_2", "grp_demo_sandbox_6p", "小芸 PT（示範）", "LINE: demo_yun_pt（測試假資料）",
+      "台中物理治療師，已確認排休", "member", 0, "demo_seed_p2_2", iso(1), ""
+    ),
+    db.prepare(insertMemSql).bind(
+      "mem_demo_p2_3", "grp_demo_sandbox_6p", "大維 PT（示範）", "LINE: demo_wei_pt（測試假資料）",
+      "高雄自費治療所，想一起湊 6 人價", "member", 0, "demo_seed_p2_3", iso(2), ""
+    ),
+    db.prepare(insertMemSql).bind(
+      "mem_demo_p2_4", "grp_demo_sandbox_6p", "怡君 PT（示範）", "LINE: demo_chun_pt（測試假資料）",
+      "北投 PT，成團馬上各自報名匯款", "member", 0, "demo_seed_p2_4", iso(3), ""
+    )
+  );
+
+  // Pool 3: 2/2 matched (full quick pool -> test waitlist queuing!)
+  stmts.push(
+    db.prepare(upsertGroupSql).bind(
+      "grp_demo_sandbox_full",
+      DEMO_COURSE_ID,
+      courseTitle,
+      courseUrl,
+      2,
+      "2 人同行省 $2,000（已成團・可體驗排隊候補）",
+      "self_pay",
+      "matched",
+      "demo_seed_p3_leader",
+      iso(1),
+      iso(1)
+    ),
+    db.prepare(insertMemSql).bind(
+      "mem_demo_p3_1", "grp_demo_sandbox_full", "美玲 PT（示範）", "LINE: demo_ling_pt（測試假資料）",
+      "2 人快閃團已滿，如有人臨時退出將自動遞補", "leader", 1, "demo_seed_p3_leader", iso(0), iso(1)
+    ),
+    db.prepare(insertMemSql).bind(
+      "mem_demo_p3_2", "grp_demo_sandbox_full", "家豪 PT（示範）", "LINE: demo_hao_pt（測試假資料）",
+      "已和團主確認共用代表人報名中", "member", 0, "demo_seed_p3_2", iso(1), ""
+    )
+  );
+
+  await db.batch(stmts);
 }
 
 async function ensureDemoGroup(db) {
-  const row = await db
-    .prepare(`SELECT status, matched_at FROM groups WHERE id = ?`)
-    .bind(DEMO_GROUP_ID)
-    .first();
-  if (!row || row.status === "cancelled") {
-    await resetDemoGroup(db);
-    return;
+  const { results: rows } = await db
+    .prepare(`SELECT id, status, matched_at FROM groups WHERE id IN (?, ?, ?)`)
+    .bind(...DEMO_SEED_IDS)
+    .all();
+
+  const found = new Map((rows || []).map((r) => [r.id, r]));
+  for (const sid of DEMO_SEED_IDS) {
+    const r = found.get(sid);
+    if (!r || r.status === "cancelled") {
+      await resetDemoGroup(db);
+      return;
+    }
   }
-  if (row.status !== "recruiting" && row.matched_at) {
-    const elapsed = Date.now() - Date.parse(row.matched_at);
+
+  // Auto-reset if primary 2/3 pool was matched more than 30 minutes ago
+  const p1 = found.get("grp_demo_sandbox");
+  if (p1 && p1.status !== "recruiting" && p1.matched_at) {
+    const elapsed = Date.now() - Date.parse(p1.matched_at);
     if (!Number.isNaN(elapsed) && elapsed > 30 * 60 * 1000) {
       await resetDemoGroup(db);
     }

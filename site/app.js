@@ -39,8 +39,8 @@
     eligibility: { doctor_only: false, student_ok: true },
     is_free: false,
     price_member_free: false,
-    price_min: 9600,
-    price_raw: '原價 $12,000・3 人團報 $9,600（體驗示範）',
+    price_min: 9500,
+    price_raw: '原價 $14,500・2/3/6 人多階團報（體驗示範）',
   };
 
   function isDemoHidden() {
@@ -60,16 +60,19 @@
     const starred = state.stars.has(DEMO_COURSE.id);
     const bmCount = getBookmarkCount(DEMO_COURSE.id);
     const grpStat = window.PTGroups ? window.PTGroups.getCourseCount(DEMO_COURSE.id) : null;
-    const grpBtnLabel = grpStat
-      ? grpStat.recruiting > 0
-        ? `揪團 ${grpStat.best_filled}/${grpStat.best_target}`
-        : '已成團（可重置）'
-      : '揪團 2/3';
+    const totalPools = grpStat ? (grpStat.recruiting + grpStat.matched) : 3;
+    const grpBtnLabel = totalPools >= 2
+      ? `揪團（${totalPools} 團）`
+      : grpStat && grpStat.recruiting > 0
+      ? `揪團 ${grpStat.best_filled}/${grpStat.best_target}`
+      : '已成團（可重置）';
     const grpPillHtml = grpStat
       ? grpStat.recruiting > 0
-        ? `<button type="button" class="tag tag-group" data-group-course="demo-group-try">揪團 ${grpStat.best_filled}/${grpStat.best_target}・差 ${grpStat.min_needed} 人即成團</button>`
-        : '<button type="button" class="tag tag-group-matched" data-group-course="demo-group-try">已成團・點我查看或重置再試</button>'
-      : '<button type="button" class="tag tag-group" data-group-course="demo-group-try">揪團 2/3・差 1 人即成團</button>';
+        ? totalPools >= 2
+          ? `<button type="button" class="tag tag-group" data-group-course="demo-group-try">${totalPools} 團進行中・最快差 ${grpStat.min_needed} 人成團</button>`
+          : `<button type="button" class="tag tag-group" data-group-course="demo-group-try">揪團 ${grpStat.best_filled}/${grpStat.best_target}・差 ${grpStat.min_needed} 人即成團</button>`
+        : `<button type="button" class="tag tag-group-matched" data-group-course="demo-group-try">${totalPools} 團皆已成團・點我體驗候補或重置</button>`
+      : '<button type="button" class="tag tag-group" data-group-course="demo-group-try">3 團進行中・最快差 1 人成團</button>';
     const starTip = bmCount > 0
       ? `已有 ${bmCount} 人測試收藏・點擊${starred ? '取消' : '試用收藏'}`
       : '試點星號收藏，立即看全站熱門度計數變化';
@@ -77,7 +80,7 @@
     return `
       <section class="month-group demo-section" aria-label="功能體驗沙盒">
         <div class="month-head demo-head">
-          <h2>功能體驗課（歡迎試用揪團與收藏）</h2>
+          <h2>功能體驗課（歡迎試用同課多團湊人與收藏熱度）</h2>
           <button type="button" class="link-btn" id="hideDemoBtn">暫時隱藏</button>
         </div>
         <div class="list-sheet demo-sheet">
@@ -100,13 +103,13 @@
               </h3>
               <div class="row-meta">
                 <span class="tag tag-credit">PT 12 點（示範）</span>
-                <span class="meta-item">原價 $12,000・3 人團報 $9,600</span>
+                <span class="meta-item">原價 $14,500・2/3/6 人多階團報</span>
                 ${grpPillHtml}
               </div>
-              <p class="row-summary" style="white-space:normal">點右側「揪團」隨意填寫暱稱與測試 LINE ID 上車，即可直接體驗 2/3 → 3/3 自動成團解鎖聯絡方式；隨時可一鍵重置恢復 2/3 重覆展示。</p>
+              <p class="row-summary" style="white-space:normal">模擬真實 PT 社團「同課多團並存」情境：點右側「揪團（${totalPools} 團）」可分別試用 2/3（立即成團解鎖）、4/6（未滿團隱私保護）、2/2（滿團候補）與自開新團，隨時可一鍵重置。</p>
             </div>
             <div class="row-actions">
-              <button type="button" class="act-group has-group" data-group-course="demo-group-try" data-tip="點我體驗上車成團解鎖流程" aria-label="體驗團報湊人">${SVG.users}<span>${escHtml(grpBtnLabel)}</span></button>
+              <button type="button" class="act-group has-group" data-group-course="demo-group-try" data-tip="點我查看本課 3 種體驗團並試用" aria-label="體驗團報湊人">${SVG.users}<span>${escHtml(grpBtnLabel)}</span></button>
               <button type="button" class="act-icon act-star ${starred ? 'starred' : ''} ${bmCount > 0 ? 'has-count' : ''}" data-star="demo-group-try" data-tip="${escHtml(starTip)}" aria-label="試用收藏課程">${SVG.star}${bmCount > 0 ? `<span class="star-cnt">${bmCount}</span>` : ''}<span class="act-lbl">${starred ? '已收藏' : '收藏'}</span></button>
             </div>
           </article>
@@ -767,17 +770,24 @@
     }
 
     const grpStat = window.PTGroups ? window.PTGroups.getCourseCount(it.id) : null;
+    const totalPools = grpStat ? (grpStat.recruiting + grpStat.matched) : 0;
     if (grpStat) {
       if (grpStat.recruiting > 0) {
-        metaNodes.push(`<button type="button" class="tag tag-group" data-group-course="${escHtml(it.id)}">揪團 ${grpStat.best_filled}/${grpStat.best_target}・差 ${grpStat.min_needed} 人</button>`);
+        const pillTxt = totalPools >= 2
+          ? `${totalPools} 團進行中・最快差 ${grpStat.min_needed} 人`
+          : `揪團 ${grpStat.best_filled}/${grpStat.best_target}・差 ${grpStat.min_needed} 人`;
+        metaNodes.push(`<button type="button" class="tag tag-group" data-group-course="${escHtml(it.id)}">${pillTxt}</button>`);
       } else if (grpStat.matched > 0) {
-        metaNodes.push(`<button type="button" class="tag tag-group-matched" data-group-course="${escHtml(it.id)}">團報已成團（可候補）</button>`);
+        const pillTxt = totalPools >= 2 ? `${totalPools} 團皆已成團（可候補／開新團）` : '團報已成團（可候補）';
+        metaNodes.push(`<button type="button" class="tag tag-group-matched" data-group-course="${escHtml(it.id)}">${pillTxt}</button>`);
       }
     }
 
     const canGroup = !past && !it.is_free && !elig.doctor_only;
     const grpBtnLabel = grpStat
-      ? grpStat.recruiting > 0
+      ? totalPools >= 2
+        ? `揪團（${totalPools} 團）`
+        : grpStat.recruiting > 0
         ? `揪團 ${grpStat.best_filled}/${grpStat.best_target}`
         : '已成團'
       : '揪團';
