@@ -1055,7 +1055,7 @@
       if (!v) {
         urlHint.textContent = mode === 'source'
           ? '優先支援有公開課程列表頁、RSS、KKTIX 或 WordPress 網站的機構。'
-          : '支援 Google 表單（forms.gle）、KKTIX、Accupass、學會或機構官網網址。';
+          : '支援學會官網（如 TPTA）、Google 表單（forms.gle）、KKTIX、Accupass 或機構公開頁面。';
         return;
       }
       if (/forms\.gle\/|docs\.google\.com\/forms/i.test(v)) {

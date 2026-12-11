@@ -44,8 +44,8 @@ from .tpta import TPTASource
 def get_all_sources() -> List[BaseSource]:
     return [
         # 全國與地方物理治療公會／學會（北中南東＋全國）
-        NFAPTSource(),
         TPTASource(),
+        NFAPTSource(),
         TLPTASource(),
         TASPTSource(),
         TaipeiPTSource(),

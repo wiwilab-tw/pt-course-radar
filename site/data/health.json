@@ -2,21 +2,6 @@
   "generated_at": "2026-12-11T13:17:03+08:00",
   "sources": [
     {
-      "source_id": "nfapt",
-      "source_name": "PT 全聯會",
-      "source_type": "association",
-      "home_url": "https://www.pt.org.tw/course/list",
-      "status": "ok",
-      "count": 24,
-      "course_count": 12,
-      "notice_count": 12,
-      "doctor_only_filtered": 0,
-      "duration_ms": 501,
-      "checked_at": "2026-12-11T13:17:03+08:00",
-      "error": "",
-      "icon": "assets/icons/nfapt.png"
-    },
-    {
       "source_id": "tpta",
       "source_name": "臺灣物理治療學會 TPTA",
       "source_type": "association",
@@ -30,6 +15,21 @@
       "checked_at": "2026-12-11T13:17:03+08:00",
       "error": "",
       "icon": "assets/icons/tpta.ico"
+    },
+    {
+      "source_id": "nfapt",
+      "source_name": "PT 全聯會",
+      "source_type": "association",
+      "home_url": "https://www.pt.org.tw/course/list",
+      "status": "ok",
+      "count": 24,
+      "course_count": 12,
+      "notice_count": 12,
+      "doctor_only_filtered": 0,
+      "duration_ms": 501,
+      "checked_at": "2026-12-11T13:17:03+08:00",
+      "error": "",
+      "icon": "assets/icons/nfapt.png"
     },
     {
       "source_id": "tlpta",

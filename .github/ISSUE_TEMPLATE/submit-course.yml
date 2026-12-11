@@ -19,20 +19,20 @@ body:
   - type: input
     id: url
     attributes:
-      label: 課程網址或報名表單連結（forms.gle / 官網 / KKTIX 等）
-      placeholder: "https://forms.gle/..."
+      label: 課程網址或報名表單連結（TPTA / 學會官網 / forms.gle / KKTIX 等）
+      placeholder: "https://www.tpta.org.tw/... 或 https://forms.gle/..."
     validations:
       required: true
   - type: input
     id: course_title
     attributes:
       label: 課程名稱（若填 Google 表單網址可留白自動抓取）
-      placeholder: "例：2027 LTA 骨盆與腰椎臨床推理工作坊"
+      placeholder: "例：TPTA 骨科物理治療臨床推理與徒手介入工作坊"
   - type: input
     id: organizer
     attributes:
       label: 開課單位或講師
-      placeholder: "例：癒健物理治療所／某醫學會"
+      placeholder: "例：臺灣物理治療學會 TPTA／某醫學會"
   - type: input
     id: event_date
     attributes:

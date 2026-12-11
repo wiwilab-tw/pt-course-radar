@@ -15,16 +15,6 @@
   },
   "sources": [
     {
-      "id": "nfapt",
-      "name": "PT 全聯會",
-      "type": "association",
-      "home_url": "https://www.pt.org.tw/course/list",
-      "icon": "assets/icons/nfapt.png",
-      "count": 24,
-      "course_count": 12,
-      "status": "ok"
-    },
-    {
       "id": "tpta",
       "name": "臺灣物理治療學會 TPTA",
       "type": "association",
@@ -32,6 +22,16 @@
       "icon": "assets/icons/tpta.ico",
       "count": 20,
       "course_count": 20,
+      "status": "ok"
+    },
+    {
+      "id": "nfapt",
+      "name": "PT 全聯會",
+      "type": "association",
+      "home_url": "https://www.pt.org.tw/course/list",
+      "icon": "assets/icons/nfapt.png",
+      "count": 24,
+      "course_count": 12,
       "status": "ok"
     },
     {
