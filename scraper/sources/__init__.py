@@ -7,11 +7,14 @@ from .base import BaseSource
 from .capht import CAPHTSource
 from .chanpyon import ChanpyonSource
 from .chpt import ChanghuaPTSource
+from .community import CommunitySubmittedSource
 from .hnl import HNLSource
 from .lta_empower import LTAEmpowerSource
+from .newtaipeipt import NewTaipeiPTSource
 from .nfapt import NFAPTSource
 from .nkt import NKTTaiwanSource
 from .pmr_pt import TAPMRPTCuratedSource
+from .pt_org_api import HualienPTSource, KaohsiungPTSource, YilanPTSource
 from .sfaa_at import SFAAAssistiveSource
 from .somategrity import SomategritySource
 from .str_health import STRHealthSource
@@ -21,6 +24,7 @@ from .taei import TAEISource
 from .tagg import TAGGSource
 from .taipeipt import TaipeiPTSource
 from .tapedpmr import TAPEDPMRSource
+from .taspt import TASPTSource
 from .tcpt import TaichungPTSource
 from .tifar import TIFARSource
 from .tlpta import TLPTASource
@@ -32,14 +36,19 @@ from .tpta import TPTASource
 
 def get_all_sources() -> List[BaseSource]:
     return [
-        # 全國與地方物理治療公會／學會（北中南＋全國）
+        # 全國與地方物理治療公會／學會（北中南東＋全國）
         NFAPTSource(),
         TPTASource(),
         TLPTASource(),
+        TASPTSource(),
         TaipeiPTSource(),
+        NewTaipeiPTSource(),
         TaichungPTSource(),
         ChanghuaPTSource(),
         TainanPTSource(),
+        KaohsiungPTSource(),
+        YilanPTSource(),
+        HualienPTSource(),
         # 台灣指標 PT 實戰、貼紮與國際認證開課機構
         LTAEmpowerSource(),
         TIFARSource(),
@@ -60,4 +69,6 @@ def get_all_sources() -> List[BaseSource]:
         TMDSSource(),
         TAGGSource(),
         TADTaiwanSource(),
+        # 社群熱心投稿（自動讀取 GitHub approved 標籤課程）
+        CommunitySubmittedSource(),
     ]

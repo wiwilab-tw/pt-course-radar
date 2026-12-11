@@ -37,10 +37,12 @@ def _load_previous_items() -> Dict[str, Dict[str, Any]]:
 
 def _normalize_title_key(title: str) -> str:
     """Normalize title for cross-association sibling detection (same online CE co-hosted by multiple county unions)."""
-    s = re.sub(r"^\s*【[^】]*網路繼續教育[^】]*】\s*", "", title)
-    s = re.sub(r"^\s*\d{1,2}\s*月份網路課程[\s_\-－]*", "", s)
+    s = re.sub(r"^\s*[（(]第[一二三]次報名用[)）]\s*", "", title)
+    s = re.sub(r"^\s*【[^】]*(?:網路繼續教育|藍海\d+)[^】]*】\s*", "", s)
+    s = re.sub(r"^\s*\d{1,2}\s*月份?網路課程[\s_\-－]*", "", s)
+    s = re.sub(r"^\s*\d{1,2}\s*月[\s_\-－]+", "", s)
     s = re.sub(r"^\s*(?:1\d{2}|20\d{2})\s*[年./-]\s*\d{1,2}\s*[月./-]?(?:\d{1,2}\s*日?)?[_－\-\s]*", "", s)
-    s = re.sub(r"[（(][^）)]*(?:網路繼續教育|第二階段|報名|場次)[^）)]*[)）]", "", s)
+    s = re.sub(r"[（(][^）)]*(?:網路繼續教育|線上|第二階段|報名|場次)[^）)]*[)）]", "", s)
     s = re.sub(r"[\s:：\-_—–/／,，、。!！?？「」『』《》【】()（）]+", "", s).lower()
     return s[:40]
 
@@ -154,7 +156,7 @@ def run_pipeline(site_url: str = SITE_URL) -> Dict[str, Any]:
 
             course_cnt = sum(1 for x in src_dicts if x["kind"] == "course")
             notice_cnt = sum(1 for x in src_dicts if x["kind"] == "notice")
-            status = "ok" if src_dicts else "degraded"
+            status = "ok" if (src_dicts or getattr(src, "allow_empty", False)) else "degraded"
             health = SourceHealth(
                 source_id=src.source_id,
                 source_name=src.source_name,

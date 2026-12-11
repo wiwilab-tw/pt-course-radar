@@ -1,0 +1,45 @@
+name: 投稿漏網 PT 課程或推薦開課單位
+description: 提供台灣物理治療師繼續教育課程連結、Google 報名表單或推薦開課單位，審核加上 approved 標籤後自動上架至 pt.wiwilab.com。
+title: "[投稿] "
+labels: ["course-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感謝熱心物理治療師投稿！只要貼上公開課程頁面或 Google 報名表單連結，站長加上 `approved` 標籤後，系統會在下次每 6 小時排程自動解析簡章、費用、PT 積分與額滿狀態並上架。
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 投稿類型
+      options:
+        - 投稿單堂課程
+        - 推薦開課單位／固定追蹤來源
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: 課程網址或報名表單連結（forms.gle / 官網 / KKTIX 等）
+      placeholder: "https://forms.gle/..."
+    validations:
+      required: true
+  - type: input
+    id: course_title
+    attributes:
+      label: 課程名稱（若填 Google 表單網址可留白自動抓取）
+      placeholder: "例：2027 LTA 骨盆與腰椎臨床推理工作坊"
+  - type: input
+    id: organizer
+    attributes:
+      label: 開課單位或講師
+      placeholder: "例：癒健物理治療所／某醫學會"
+  - type: input
+    id: event_date
+    attributes:
+      label: 開課日期（選填，格式 YYYY-MM-DD 或區間）
+      placeholder: "例：2027-06-12 ~ 2027-06-13"
+  - type: textarea
+    id: notes
+    attributes:
+      label: 補充資訊（地點、費用、PT／長照積分或備註，選填）
+      placeholder: "可貼上簡章重點、是否申請物理治療師繼續教育積分或長照積分"

@@ -122,7 +122,10 @@ def _candidate_icon_urls(home_url: str, session: requests.Session) -> List[str]:
 
     for page_url in dict.fromkeys([home_url, origin]):
         try:
-            r = session.get(page_url, timeout=10)
+            try:
+                r = session.get(page_url, timeout=10)
+            except requests.exceptions.SSLError:
+                r = session.get(page_url, timeout=10, verify=False)
             if r.status_code != 200:
                 continue
             soup = BeautifulSoup(r.text, "lxml")
@@ -185,7 +188,10 @@ def fetch_icon_for_source(source_id: str, source_name: str, home_url: str, force
 
     for icon_url in _candidate_icon_urls(home_url, session):
         try:
-            r = session.get(icon_url, timeout=10, headers={"Referer": origin_ref})
+            try:
+                r = session.get(icon_url, timeout=10, headers={"Referer": origin_ref})
+            except requests.exceptions.SSLError:
+                r = session.get(icon_url, timeout=10, headers={"Referer": origin_ref}, verify=False)
             if r.status_code != 200 or len(r.content) > 800_000:
                 continue
             ext = _detect_ext(r.content, r.headers.get("Content-Type", ""), icon_url)

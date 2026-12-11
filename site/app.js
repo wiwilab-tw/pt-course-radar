@@ -415,7 +415,10 @@
       if (hintEl) hintEl.textContent = setObj.size ? `已選 ${setObj.size}` : '';
     };
 
-    fill('#chipsSources', (DATA.sources || []).map(s => ({ id: s.id, label: s.name, icon: s.icon })), state.sources,
+    const visibleSources = (DATA.sources || []).filter(
+      s => s.id !== 'community' || (DATA.items || []).some(x => x.source_id === 'community')
+    );
+    fill('#chipsSources', visibleSources.map(s => ({ id: s.id, label: s.name, icon: s.icon })), state.sources,
       id => pool.filter(x => x.source_id === id).length, 'sources', true);
     fill('#chipsDomains', DATA.taxonomy?.domains || [], state.domains,
       id => pool.filter(x => (x.domains || []).includes(id)).length, 'domains');
@@ -746,10 +749,17 @@
       listMount.innerHTML = `
         <div class="empty-box">
           <p style="margin:0 0 12px;color:var(--ink-2)">找不到符合目前條件的課程</p>
-          <button type="button" class="btn-solid" id="emptyClearBtn">重設篩選條件</button>
+          <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+            <button type="button" class="btn-solid" id="emptyClearBtn">重設篩選條件</button>
+            <button type="button" class="btn-outline" id="emptySubmitBtn">投稿漏網課程</button>
+          </div>
         </div>
       `;
       $('#emptyClearBtn')?.addEventListener('click', () => clearAllFilters(true));
+      $('#emptySubmitBtn')?.addEventListener('click', () => {
+        const m = $('#submitModal');
+        if (m) m.hidden = false;
+      });
       return;
     }
 
@@ -999,12 +1009,146 @@
     });
   }
 
+  /* ---------- Community Submission Modal ---------- */
+  function initSubmitModal() {
+    const modal = $('#submitModal');
+    if (!modal) return;
+    let mode = 'course';
+
+    const urlIn = $('#subUrl');
+    const urlHint = $('#subUrlHint');
+    const titleIn = $('#subTitle');
+    const orgIn = $('#subOrg');
+    const dateIn = $('#subDate');
+    const notesIn = $('#subNotes');
+    const titleWrap = $('#subTitleWrap');
+    const dateWrap = $('#subDateWrap');
+    const urlLabel = $('#subUrlLabel');
+    const orgLabel = $('#subOrgLabel');
+
+    const open = () => {
+      modal.hidden = false;
+      setTimeout(() => urlIn?.focus(), 40);
+    };
+    const close = () => { modal.hidden = true; };
+
+    $('#submitBtn')?.addEventListener('click', open);
+    $('#footerSubmitBtn')?.addEventListener('click', open);
+    $('#submitClose')?.addEventListener('click', close);
+    modal.addEventListener('click', e => { if (e.target === modal) close(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) close(); });
+
+    const setMode = next => {
+      mode = next;
+      $$('#submitModeSeg button').forEach(b => {
+        const act = b.dataset.mode === mode;
+        b.classList.toggle('active', act);
+        b.setAttribute('aria-selected', String(act));
+      });
+      const isSource = mode === 'source';
+      if (titleWrap) titleWrap.hidden = isSource;
+      if (dateWrap) dateWrap.hidden = isSource;
+      if (urlLabel) urlLabel.textContent = isSource ? '開課單位官網／課程頁／KKTIX 網址（必填）' : '課程或 Google 報名表單網址（必填）';
+      if (orgLabel) orgLabel.textContent = isSource ? '開課單位名稱（必填）' : '開課單位／講師';
+      updateUrlHint();
+    };
+
+    const updateUrlHint = () => {
+      if (!urlHint || !urlIn) return;
+      const v = urlIn.value.trim();
+      urlHint.className = 'field-hint';
+      if (!v) {
+        urlHint.textContent = mode === 'source'
+          ? '優先支援有公開課程列表頁、RSS、KKTIX 或 WordPress 網站的機構。'
+          : '支援 Google 表單（forms.gle）、KKTIX、Accupass、學會或機構官網網址。';
+        return;
+      }
+      if (/forms\.gle\/|docs\.google\.com\/forms/i.test(v)) {
+        urlHint.classList.add('ok');
+        urlHint.textContent = '已偵測到 Google 表單：審核後系統會自動同步標題、費用、PT 積分與額滿狀態。';
+      } else if (/instagram\.com|facebook\.com|fb\.me|threads\.net|threads\.com/i.test(v)) {
+        urlHint.classList.add('warn');
+        urlHint.textContent = '社群貼文需登入才能讀取，建議一併在下方補充 Google 表單或簡章網址會更完整。';
+      } else if (/^https?:\/\/.+/i.test(v)) {
+        urlHint.classList.add('ok');
+        urlHint.textContent = '網址格式正確，送出後將建立結構化投稿。';
+      } else {
+        urlHint.classList.add('warn');
+        urlHint.textContent = '請輸入以 https:// 開頭的完整網址。';
+      }
+    };
+
+    $('#submitModeSeg')?.addEventListener('click', e => {
+      const btn = e.target.closest('button[data-mode]');
+      if (btn) setMode(btn.dataset.mode);
+    });
+    urlIn?.addEventListener('input', updateUrlHint);
+
+    const readPayload = () => {
+      const url = (urlIn?.value || '').trim();
+      const title = (titleIn?.value || '').trim();
+      const org = (orgIn?.value || '').trim();
+      const date = (dateIn?.value || '').trim();
+      const notes = (notesIn?.value || '').trim();
+      if (!url || !/^https?:\/\/.+/i.test(url)) {
+        showToast('請先填寫正確的 https:// 網址');
+        urlIn?.focus();
+        return null;
+      }
+      if (mode === 'source' && !org) {
+        showToast('請填寫推薦的開課單位名稱');
+        orgIn?.focus();
+        return null;
+      }
+      return { url, title, org, date, notes };
+    };
+
+    $('#subGitHubBtn')?.addEventListener('click', () => {
+      const p = readPayload();
+      if (!p) return;
+      const issueTitle = mode === 'source'
+        ? `[推薦來源] ${p.org}`
+        : `[投稿] ${p.title || p.org || 'PT 繼續教育課程'}`;
+      const qs = new URLSearchParams({
+        template: 'submit-course.yml',
+        title: issueTitle,
+        kind: mode === 'source' ? '推薦開課單位／固定追蹤來源' : '投稿單堂課程',
+        url: p.url,
+        course_title: p.title,
+        organizer: p.org,
+        event_date: p.date,
+        notes: p.notes,
+      });
+      window.open(`https://github.com/wiwilab-tw/pt-course-radar/issues/new?${qs.toString()}`, '_blank', 'noopener');
+      showToast('已開啟 GitHub 投稿頁，按下 Submit 即可完成');
+    });
+
+    $('#subCopyBtn')?.addEventListener('click', () => {
+      const p = readPayload();
+      if (!p) return;
+      const lines = [
+        mode === 'source' ? '【PT 進修雷達｜推薦開課單位】' : '【PT 進修雷達｜投稿漏網課程】',
+        `網址：${p.url}`,
+        p.title ? `課名：${p.title}` : '',
+        p.org ? `單位：${p.org}` : '',
+        p.date ? `日期：${p.date}` : '',
+        p.notes ? `備註：${p.notes}` : '',
+      ].filter(Boolean).join('\n');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(lines).then(() => showToast('已複製投稿內容，可直接貼給站長'));
+      } else {
+        showToast('請手動複製表單內容');
+      }
+    });
+  }
+
   /* ---------- Bootstrap ---------- */
   async function boot() {
     initTheme();
     loadState();
     wireEvents();
     initTracker();
+    initSubmitModal();
 
     try {
       const res = await fetch('data/courses.json', { cache: 'no-cache' });

@@ -5,6 +5,7 @@ import unittest
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
+from scraper.sources.community import _find_first_url, _parse_issue_form_fields
 from scraper.taxonomy import (
     classify_course,
     extract_credits,
@@ -93,6 +94,18 @@ class TestPTTaxonomy(unittest.TestCase):
         self.assertIn("sports", doms)
         self.assertIn("taping", mets)
 
+    def test_community_issue_form_parser(self) -> None:
+        sample = (
+            "### 投稿類型\n\n投稿單堂課程\n\n"
+            "### 課程網址或報名表單連結\n\nhttps://forms.gle/1QD6UCfPK9DmFknN9\n\n"
+            "### 課程名稱\n\n_No response_\n\n"
+            "### 開課單位或講師\n\n癒健物理治療所\n"
+        )
+        parsed = _parse_issue_form_fields(sample)
+        self.assertEqual(parsed["投稿類型"], "投稿單堂課程")
+        self.assertNotIn("課程名稱", parsed)
+        self.assertEqual(_find_first_url(parsed["課程網址或報名表單連結"]), "https://forms.gle/1QD6UCfPK9DmFknN9")
+
 
 class TestBuiltSiteOutputs(unittest.TestCase):
     def test_courses_json_and_artifacts_exist_and_clean(self) -> None:
@@ -109,12 +122,12 @@ class TestBuiltSiteOutputs(unittest.TestCase):
         self.assertTrue(share_dir.is_dir())
 
         data = json.loads(courses_path.read_text(encoding="utf-8"))
-        self.assertGreaterEqual(data["stats"]["sources_count"], 25)
-        self.assertGreaterEqual(data["stats"]["total_courses"], 220)
+        self.assertGreaterEqual(data["stats"]["sources_count"], 30)
+        self.assertGreaterEqual(data["stats"]["total_courses"], 260)
 
         source_ids = {s["id"] for s in data["sources"]}
-        self.assertIn("lta_empower", source_ids)
-        self.assertIn("tlpta", source_ids)
+        for required_sid in ("lta_empower", "tlpta", "newtaipeipt", "kaohsiungpt", "yilanpt", "hualienpt", "taspt", "community"):
+            self.assertIn(required_sid, source_ids)
         lta_2027 = [it for it in data["items"] if it["source_id"] == "lta_empower" and it.get("event_date", "") >= "2027-01-01"]
         self.assertGreaterEqual(len(lta_2027), 12)
 

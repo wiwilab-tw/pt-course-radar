@@ -29,9 +29,10 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Run 25-source PT scraper pipeline & build static site
+      - name: Run 30+ source PT scraper pipeline & build static site
         env:
           SITE_URL: ${{ vars.SITE_URL || 'https://pt.wiwilab.com' }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           python -m scraper.pipeline
           python -m scraper.build_site
