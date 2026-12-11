@@ -278,7 +278,7 @@ def build_site(site_url: str = "https://pt.wiwilab.com") -> None:
         stats = payload.get("stats", {})
         intro_html = (
             f"<h2>物理治療師進修雷達是什麼？</h2>"
-            f"<p>專為台灣物理治療師打造的繼續教育課程彙整站。定期自動巡查 <strong>{stats.get('sources_count', 0)}</strong> 個物理治療核心公會、學會與專業機構，"
+            f"<p>專為台灣物理治療師打造的繼續教育課程彙整站。每 6 小時自動巡查（台灣時間 00:15、06:15、12:15、18:15）<strong>{stats.get('sources_count', 0)}</strong> 個物理治療核心公會、學會與專業機構，"
             f"目前已收錄 <strong>{stats.get('total_courses', 0)}</strong> 堂 PT 相關課程（其中 <strong>{stats.get('upcoming_courses', 0)}</strong> 場尚未舉行），"
             f"並自動標記<strong>物理治療積分</strong>、<strong>品質／倫理／法規（感控、性別）</strong>、<strong>長照積分</strong>、<strong>會員免費</strong>與<strong>學生可報</strong>，"
             f"同時自動幫你過濾「限醫師」課程。</p>"
