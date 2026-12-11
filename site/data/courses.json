@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-11T09:56:55+08:00",
+  "generated_at": "2026-12-11T11:46:30+08:00",
   "today": "2026-12-11",
   "stats": {
-    "total_items": 289,
-    "total_courses": 276,
-    "upcoming_courses": 162,
+    "total_items": 305,
+    "total_courses": 292,
+    "upcoming_courses": 164,
     "notices_count": 12,
     "doctor_only_count": 1,
-    "sources_count": 23,
+    "sources_count": 25,
     "pt_credit_courses": 46,
     "mandatory_courses": 9,
-    "ltc_courses": 7
+    "ltc_courses": 8
   },
   "sources": [
     {
@@ -32,6 +32,16 @@
       "icon": "assets/icons/tpta.ico",
       "count": 20,
       "course_count": 20,
+      "status": "ok"
+    },
+    {
+      "id": "tlpta",
+      "name": "臺灣長照物治學會 TLPTA",
+      "type": "association",
+      "home_url": "https://www.ltcpta.org.tw/product.html",
+      "icon": "assets/icons/tlpta.png",
+      "count": 5,
+      "course_count": 5,
       "status": "ok"
     },
     {
@@ -75,6 +85,16 @@
       "status": "ok"
     },
     {
+      "id": "lta_empower",
+      "name": "LTA 邏輯思考策略／癒健",
+      "type": "academy",
+      "home_url": "https://empowerphysioclinic.com/",
+      "icon": "assets/icons/lta_empower.webp",
+      "count": 11,
+      "course_count": 11,
+      "status": "ok"
+    },
+    {
       "id": "tifar",
       "name": "宏甫 TIFAR",
       "type": "academy",
@@ -100,8 +120,8 @@
       "type": "academy",
       "home_url": "https://www.tmsa-taiwan.com/",
       "icon": "assets/icons/tmsa.ico",
-      "count": 9,
-      "course_count": 9,
+      "count": 8,
+      "course_count": 8,
       "status": "ok"
     },
     {
@@ -469,7 +489,7 @@
       "summary": "",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:44+08:00",
-      "last_seen_at": "2026-12-11T09:56:58+08:00",
+      "last_seen_at": "2026-12-11T11:46:35+08:00",
       "related_sources": []
     },
     {
@@ -526,7 +546,7 @@
       "summary": "高齡醫療、肌少衰弱與整合照護學術研討會與季會課程。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:57:09+08:00",
-      "last_seen_at": "2026-12-11T09:57:09+08:00",
+      "last_seen_at": "2026-12-11T11:46:45+08:00",
       "related_sources": []
     },
     {
@@ -584,7 +604,7 @@
       "summary": "",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:38:07+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": []
     },
     {
@@ -640,7 +660,7 @@
       "summary": "因應住宿型機構住民高齡、失智及疾病所造成的咀嚼吞嚥問題，台灣咀嚼吞嚥障礙醫學學會規劃 24小時照護培訓課程(3天・12堂課) ，以住宿型機構實際照護情境為核心，培養照服員安全進食、吞嚥照護與異常辨識等實務能力。課程涵蓋進食前準備、飲食質地、餵食技巧、進食觀察、異常辨識、紀錄與回報，並透過示範、實作及情境演練，協助學員將所學應用於日常照護。 課程特色 跨專業團隊設計 ｜整合醫療與",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:38:08+08:00",
-      "last_seen_at": "2026-12-11T09:57:09+08:00",
+      "last_seen_at": "2026-12-11T11:46:45+08:00",
       "related_sources": []
     },
     {
@@ -697,7 +717,62 @@
       "summary": "高齡醫療、肌少衰弱與整合照護學術研討會與季會課程。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:57:09+08:00",
-      "last_seen_at": "2026-12-11T09:57:09+08:00",
+      "last_seen_at": "2026-12-11T11:46:45+08:00",
+      "related_sources": []
+    },
+    {
+      "id": "15b5b173bd41",
+      "source_id": "tlpta",
+      "source_name": "臺灣長照物治學會 TLPTA",
+      "source_type": "association",
+      "kind": "course",
+      "title": "【直播視訊場】115年度長期照顧專業課程 (Level II) 積分課程",
+      "url": "https://www.ltcpta.org.tw/product_1719985.html",
+      "course_code": "",
+      "brochure_url": "",
+      "event_date": "",
+      "event_end_date": "",
+      "date_text": "詳見課程頁",
+      "reg_start_date": "",
+      "reg_end_date": "",
+      "reg_status": "open",
+      "location_raw": "線上直播",
+      "location_tags": [
+        "online"
+      ],
+      "price_raw": "NT$ 4,000",
+      "price_min": 4000,
+      "price_member_free": false,
+      "is_free": false,
+      "credits": {
+        "pt_total": null,
+        "pt_pro": null,
+        "pt_quality": null,
+        "pt_ethics": null,
+        "pt_law": null,
+        "ltc_points": null,
+        "has_pt_credit": true,
+        "has_mandatory_category": false,
+        "has_ltc_credit": true,
+        "is_online_ce": false,
+        "credit_text": "含長照相關積分"
+      },
+      "eligibility": {
+        "doctor_only": false,
+        "student_ok": false,
+        "pt_target": true,
+        "note": ""
+      },
+      "domains": [
+        "ltc"
+      ],
+      "methods": [],
+      "lecturer": "",
+      "organizer": "社團法人臺灣長期照顧物理治療學會",
+      "summary": "終於等到了!】115年長照 Level II 線上視訊場 隆重登場!",
+      "published_at": "",
+      "first_seen_at": "2026-12-11T11:46:30+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": []
     },
     {
@@ -754,7 +829,7 @@
       "summary": "詮邦國際專業動作與皮拉提斯國際認證培訓課程（梯次日期詳見報名表單）。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:39:35+08:00",
-      "last_seen_at": "2026-12-11T09:57:03+08:00",
+      "last_seen_at": "2026-12-11T11:46:38+08:00",
       "related_sources": []
     },
     {
@@ -812,7 +887,7 @@
       "summary": "詮邦國際專業動作與皮拉提斯國際認證培訓課程（梯次日期詳見報名表單）。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:39:35+08:00",
-      "last_seen_at": "2026-12-11T09:57:03+08:00",
+      "last_seen_at": "2026-12-11T11:46:38+08:00",
       "related_sources": []
     },
     {
@@ -870,7 +945,7 @@
       "summary": "詮邦國際專業動作與皮拉提斯國際認證培訓課程（梯次日期詳見報名表單）。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:39:35+08:00",
-      "last_seen_at": "2026-12-11T09:57:03+08:00",
+      "last_seen_at": "2026-12-11T11:46:38+08:00",
       "related_sources": []
     },
     {
@@ -928,7 +1003,7 @@
       "summary": "PAK系列，共分為8個主題，並規劃以 PAK-1、PAK-2、 PAK-3、 PAK-4這 4門課程完成。若無法一次上完，要上過 PAK-1，未來才能繼續往下上 PAK-2、 PAK-3、 PAK-4 PAK-4 的最後一天課程，可選擇加考術科考試，然後再考筆試，完成術科與筆試，就是通過認證了。 每門課，費用為29800元。 一次報名四門課，每門課為28800元，總計28800*4=115200。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:50+08:00",
-      "last_seen_at": "2026-12-11T09:57:05+08:00",
+      "last_seen_at": "2026-12-11T11:46:39+08:00",
       "related_sources": []
     },
     {
@@ -986,7 +1061,7 @@
       "summary": "PAK系列，共分為8個主題，並規劃以 PAK-1、PAK-2、 PAK-3、 PAK-4這 4門課程完成。若無法一次上完，要上過 PAK-1，未來才能繼續往下上 PAK-2、 PAK-3、 PAK-4 PAK-4 的最後一天課程，可選擇加考術科考試，然後再考筆試，完成術科與筆試，就是通過認證了。 每門課，費用為29800元。 一次報名四門課，每門課為28800元，總計28800*4=115200。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:51+08:00",
-      "last_seen_at": "2026-12-11T09:57:05+08:00",
+      "last_seen_at": "2026-12-11T11:46:39+08:00",
       "related_sources": []
     },
     {
@@ -1044,7 +1119,7 @@
       "summary": "PAK系列，共分為8個主題，並規劃以 PAK-1、PAK-2、 PAK-3、 PAK-4這 4門課程完成。若無法一次上完，要上過 PAK-1，未來才能繼續往下上 PAK-2、 PAK-3、 PAK-4 PAK-4 的最後一天課程，可選擇加考術科考試，然後再考筆試，完成術科與筆試，就是通過認證了。 每門課，費用為29800元。 一次報名四門課，每門課為28800元，總計28800*4=115200。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:50+08:00",
-      "last_seen_at": "2026-12-11T09:57:05+08:00",
+      "last_seen_at": "2026-12-11T11:46:39+08:00",
       "related_sources": []
     },
     {
@@ -1101,7 +1176,7 @@
       "summary": "詮邦國際專業動作與皮拉提斯國際認證培訓課程（梯次日期詳見報名表單）。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:39:35+08:00",
-      "last_seen_at": "2026-12-11T09:57:03+08:00",
+      "last_seen_at": "2026-12-11T11:46:38+08:00",
       "related_sources": []
     },
     {
@@ -1158,7 +1233,7 @@
       "summary": "詮邦國際專業動作與皮拉提斯國際認證培訓課程（梯次日期詳見報名表單）。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:39:35+08:00",
-      "last_seen_at": "2026-12-11T09:57:03+08:00",
+      "last_seen_at": "2026-12-11T11:46:38+08:00",
       "related_sources": []
     },
     {
@@ -1205,7 +1280,7 @@
         "note": ""
       },
       "domains": [
-        "ltc"
+        "general"
       ],
       "methods": [
         "exercise"
@@ -1215,7 +1290,7 @@
       "summary": "詮邦國際專業動作與皮拉提斯國際認證培訓課程（梯次日期詳見報名表單）。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:39:35+08:00",
-      "last_seen_at": "2026-12-11T09:57:03+08:00",
+      "last_seen_at": "2026-12-11T11:46:38+08:00",
       "related_sources": []
     },
     {
@@ -1272,7 +1347,7 @@
       "summary": "詮邦國際專業動作與皮拉提斯國際認證培訓課程（梯次日期詳見報名表單）。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:39:35+08:00",
-      "last_seen_at": "2026-12-11T09:57:03+08:00",
+      "last_seen_at": "2026-12-11T11:46:38+08:00",
       "related_sources": []
     },
     {
@@ -1331,7 +1406,7 @@
       "summary": "詮邦國際專業動作與皮拉提斯國際認證培訓課程（梯次日期詳見報名表單）。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:39:35+08:00",
-      "last_seen_at": "2026-12-11T09:57:03+08:00",
+      "last_seen_at": "2026-12-11T11:46:38+08:00",
       "related_sources": []
     },
     {
@@ -1388,7 +1463,7 @@
       "summary": "詮邦國際專業動作與皮拉提斯國際認證培訓課程（梯次日期詳見報名表單）。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:39:35+08:00",
-      "last_seen_at": "2026-12-11T09:57:03+08:00",
+      "last_seen_at": "2026-12-11T11:46:38+08:00",
       "related_sources": []
     },
     {
@@ -1445,7 +1520,7 @@
       "summary": "詮邦國際專業動作與皮拉提斯國際認證培訓課程（梯次日期詳見報名表單）。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:39:35+08:00",
-      "last_seen_at": "2026-12-11T09:57:03+08:00",
+      "last_seen_at": "2026-12-11T11:46:38+08:00",
       "related_sources": []
     },
     {
@@ -1502,7 +1577,7 @@
       "summary": "詮邦國際專業動作與皮拉提斯國際認證培訓課程（梯次日期詳見報名表單）。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:39:35+08:00",
-      "last_seen_at": "2026-12-11T09:57:03+08:00",
+      "last_seen_at": "2026-12-11T11:46:38+08:00",
       "related_sources": []
     },
     {
@@ -1559,7 +1634,7 @@
       "summary": "詮邦國際專業動作與皮拉提斯國際認證培訓課程（梯次日期詳見報名表單）。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:39:35+08:00",
-      "last_seen_at": "2026-12-11T09:57:03+08:00",
+      "last_seen_at": "2026-12-11T11:46:38+08:00",
       "related_sources": []
     },
     {
@@ -1616,7 +1691,7 @@
       "summary": "詮邦國際專業動作與皮拉提斯國際認證培訓課程（梯次日期詳見報名表單）。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:39:35+08:00",
-      "last_seen_at": "2026-12-11T09:57:03+08:00",
+      "last_seen_at": "2026-12-11T11:46:38+08:00",
       "related_sources": []
     },
     {
@@ -1674,7 +1749,7 @@
       "summary": "詮邦國際專業動作與皮拉提斯國際認證培訓課程（梯次日期詳見報名表單）。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:39:35+08:00",
-      "last_seen_at": "2026-12-11T09:57:03+08:00",
+      "last_seen_at": "2026-12-11T11:46:38+08:00",
       "related_sources": []
     },
     {
@@ -1732,7 +1807,7 @@
       "summary": "中華健體技術學會主辦之物理治療相關認證工作坊（詳見簡章與報名連結）。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:42+08:00",
-      "last_seen_at": "2026-12-11T09:57:03+08:00",
+      "last_seen_at": "2026-12-11T11:46:40+08:00",
       "related_sources": []
     },
     {
@@ -1790,7 +1865,7 @@
       "summary": "DNS Strength Training _DNS 肌力訓練系列概述 DNS Strength Training 系列介紹 DNS 是一套全面性解釋動作與功能的理論體系。其原則、運動及評估方法在臨床領域中具有高度成效。然而，DNS 在運動表現及肌力訓練領域中，同樣具有強大的應用價值。 DNS 肌力訓練系列課程旨在協助教練、運動員及醫療專業人員，有效地將 DNS 應用於肌力訓練領域。這些課程適合所",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:51+08:00",
-      "last_seen_at": "2026-12-11T09:57:06+08:00",
+      "last_seen_at": "2026-12-11T11:46:40+08:00",
       "related_sources": []
     },
     {
@@ -1849,7 +1924,7 @@
       "summary": "課程概述 一、神經引流療法（ Nerve Drainage Therapy ） 這門課是以實作為主的專業進修課程，將探討神經循環的解剖學與生理學、軸突運輸、周邊神經病變、慢性神經嵌壓性病變，以及神經引流療法（ NDT ）所採用的治療方法。學員將學習如何運用溫和且具有針對性的徒手技術，處理神經的不同層次，以讓神經能發揮最佳功能。 本課程強調健康的神經體液流動對組織營養供應的重要性，以及物理性嵌壓與代",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:51+08:00",
-      "last_seen_at": "2026-12-11T09:57:06+08:00",
+      "last_seen_at": "2026-12-11T11:46:40+08:00",
       "related_sources": []
     },
     {
@@ -1908,7 +1983,7 @@
       "summary": "課程概述 一、神經引流療法（ Nerve Drainage Therapy ） 這門課是以實作為主的專業進修課程，將探討神經循環的解剖學與生理學、軸突運輸、周邊神經病變、慢性神經嵌壓性病變，以及神經引流療法（ NDT ）所採用的治療方法。學員將學習如何運用溫和且具有針對性的徒手技術，處理神經的不同層次，以讓神經能發揮最佳功能。 本課程強調健康的神經體液流動對組織營養供應的重要性，以及物理性嵌壓與代",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:52+08:00",
-      "last_seen_at": "2026-12-11T09:57:07+08:00",
+      "last_seen_at": "2026-12-11T11:46:40+08:00",
       "related_sources": []
     },
     {
@@ -1965,7 +2040,7 @@
       "summary": "中華健體技術學會主辦之物理治療相關認證工作坊（詳見簡章與報名連結）。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:42+08:00",
-      "last_seen_at": "2026-12-11T09:57:03+08:00",
+      "last_seen_at": "2026-12-11T11:46:40+08:00",
       "related_sources": []
     },
     {
@@ -2023,7 +2098,7 @@
       "summary": "本課程專為皮拉提斯指導員專業人員所精心設計。旨在幫助學員 將 DNS 技術融入 皮拉提斯 運動，讓 皮拉提斯 運動更安全、更有效能 。 對於想將皮拉提斯運動融入治療流程的醫療人員，本課程能提供極為紮實的訓練 ， 融合了 DNS 關節軸心化技術、特殊的動態穩定技術 (Stabilization with mobility) ，因此對於 皮拉提斯指導員 來說也是一種 完美的訓練策略 。 【課程大綱】 ",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:45+08:00",
-      "last_seen_at": "2026-12-11T09:56:58+08:00",
+      "last_seen_at": "2026-12-11T11:46:33+08:00",
       "related_sources": []
     },
     {
@@ -2081,7 +2156,7 @@
       "summary": "本課程專為皮拉提斯指導員專業人員所精心設計。旨在幫助學員 將 DNS 技術融入 皮拉提斯 運動，讓 皮拉提斯 運動更安全、更有效能 。 對於想將皮拉提斯運動融入治療流程的醫療人員，本課程能提供極為紮實的訓練 ， 融合了 DNS 關節軸心化技術、特殊的動態穩定技術 (Stabilization with mobility) ，因此對於 皮拉提斯指導員 來說也是一種 完美的訓練策略 。 【課程大綱】 ",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:44+08:00",
-      "last_seen_at": "2026-12-11T09:56:58+08:00",
+      "last_seen_at": "2026-12-11T11:46:33+08:00",
       "related_sources": []
     },
     {
@@ -2139,7 +2214,7 @@
       "summary": "本課程專為皮拉提斯指導員專業人員所精心設計。旨在幫助學員 將 DNS 技術融入 皮拉提斯 運動，讓 皮拉提斯 運動更安全、更有效能 。 對於想將皮拉提斯運動融入治療流程的醫療人員，本課程能提供極為紮實的訓練 ， 融合了 DNS 關節軸心化技術、特殊的動態穩定技術 (Stabilization with mobility) ，因此對於 皮拉提斯指導員 來說也是一種 完美的訓練策略 。 【課程大綱】 ",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:44+08:00",
-      "last_seen_at": "2026-12-11T09:56:57+08:00",
+      "last_seen_at": "2026-12-11T11:46:33+08:00",
       "related_sources": []
     },
     {
@@ -2196,7 +2271,7 @@
       "summary": "中華健體技術學會主辦之物理治療相關認證工作坊（詳見簡章與報名連結）。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:42+08:00",
-      "last_seen_at": "2026-12-11T09:57:03+08:00",
+      "last_seen_at": "2026-12-11T11:46:40+08:00",
       "related_sources": []
     },
     {
@@ -2253,7 +2328,7 @@
       "summary": "",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:44+08:00",
-      "last_seen_at": "2026-12-11T09:56:58+08:00",
+      "last_seen_at": "2026-12-11T11:46:35+08:00",
       "related_sources": []
     },
     {
@@ -2308,7 +2383,7 @@
       "summary": "感覺器官骨病學整合療法 Osteopathic treatment of sense organs in Osteopathy 本工作坊從心身整骨觀點，深入探討感覺器官。學員將探究這些重要感覺器官的解剖、功能，以及相關的整骨治療方法與技術，並將其與慢性疾病、肌肉骨骼系統障礙相連結，同時整合 「軀體－生理－經驗－情境－動力學框架」 的角色。學員將從心身觀點全面了解感覺器官，並學習實用技能，以改善這些",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:47+08:00",
-      "last_seen_at": "2026-12-11T09:57:01+08:00",
+      "last_seen_at": "2026-12-11T11:46:35+08:00",
       "related_sources": []
     },
     {
@@ -2365,7 +2440,7 @@
       "summary": "「改造大腦」 已是未來復健治療與運動訓練的新趨勢，透過重設與矯正 (Reset and Correct) 大腦功能，可以達到提升運動控制能力 (Motor control) 、平衡身體張力、促進生理系統功能，強化運動表現、預防運動傷害等多重目的。在所有「大腦改造技術」中，動態神經肌肉穩定術 (Dynamic Neuromuscular Stabilization, DNS) 無疑是最重要的技術。 ",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:47+08:00",
-      "last_seen_at": "2026-12-11T09:57:02+08:00",
+      "last_seen_at": "2026-12-11T11:46:36+08:00",
       "related_sources": []
     },
     {
@@ -2423,7 +2498,7 @@
       "summary": "Pediatric course part 3 4 days course (24 contact hours) Cerebral palsy: development, classification CP forms, kinesiology aspects, way of treatment Peripheral paresis – Obstetrical brachial plexus pa",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:44+08:00",
-      "last_seen_at": "2026-12-11T09:56:57+08:00",
+      "last_seen_at": "2026-12-11T11:46:32+08:00",
       "related_sources": []
     },
     {
@@ -2480,7 +2555,7 @@
       "summary": "DNS Skills Course on Scoliosis and postural asymmetry with a special focus on trunk mobilization and soft tissue techniques ► ► Course objectives: DNS functional tests to assess individuals with scoli",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:48+08:00",
-      "last_seen_at": "2026-12-11T09:57:02+08:00",
+      "last_seen_at": "2026-12-11T11:46:36+08:00",
       "related_sources": []
     },
     {
@@ -2537,7 +2612,7 @@
       "summary": "中華健體技術學會主辦之物理治療相關認證工作坊（詳見簡章與報名連結）。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:42+08:00",
-      "last_seen_at": "2026-12-11T09:57:03+08:00",
+      "last_seen_at": "2026-12-11T11:46:40+08:00",
       "related_sources": []
     },
     {
@@ -2594,7 +2669,7 @@
       "summary": "Course Objectives •Demonstrate an understanding of the basic principles of developmental kinesiology with an emphasison development during the first year of life. Basic sagittal stabilization, postura",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:43+08:00",
-      "last_seen_at": "2026-12-11T09:56:57+08:00",
+      "last_seen_at": "2026-12-11T11:46:32+08:00",
       "related_sources": []
     },
     {
@@ -2652,7 +2727,7 @@
       "summary": "「 改造大腦 」已是未來復健治療與運動訓練的新趨勢，透過重設與矯正 (Reset and Correct) 大腦功能，可以達到提升運動控制能力 (Motor control) 、平衡身體張力、促進生理系統功能，強化運動表現、預防運動傷害等多重目的。在所有「大腦改造技術」中，動態神經肌肉穩定術 (Dynamic Neuromuscular Stabilization, DNS) 無疑是最重要的技術。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:46+08:00",
-      "last_seen_at": "2026-12-11T09:57:01+08:00",
+      "last_seen_at": "2026-12-11T11:46:35+08:00",
       "related_sources": []
     },
     {
@@ -2711,7 +2786,7 @@
       "summary": "",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:44+08:00",
-      "last_seen_at": "2026-12-11T09:56:58+08:00",
+      "last_seen_at": "2026-12-11T11:46:35+08:00",
       "related_sources": []
     },
     {
@@ -2768,7 +2843,7 @@
       "summary": "「 改造大腦 」已是未來復健治療與運動訓練的新趨勢，透過重設與矯正 (Reset and Correct) 大腦功能，可以達到提升運動控制能力 (Motor control) 、平衡身體張力、促進生理系統功能，強化運動表現、預防運動傷害等多重目的。在所有「大腦改造技術」中，動態神經肌肉穩定術 (Dynamic Neuromuscular Stabilization, DNS) 無疑是最重要的技術。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:46+08:00",
-      "last_seen_at": "2026-12-11T09:57:00+08:00",
+      "last_seen_at": "2026-12-11T11:46:34+08:00",
       "related_sources": []
     },
     {
@@ -2823,7 +2898,7 @@
       "summary": "課程簡介 生物動力骨骼療法由加拿大骨病學醫師斯騰塞爾 (Scott Sternthal) 所提出。 BST 是一項結合「生命力 (Potence) 」與「生物動力節律 (Biodynamic Rhythms) 」，用來改善肌骨、顱薦、神經、內臟系統，以及情緒與壓力相關問題的徒手治療技術。 所有能藉由觸診所辨識的生理律動，統稱為「生物動力節律 (Biodynamic Rhythms) 」。頭顱骨病學",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:48+08:00",
-      "last_seen_at": "2026-12-11T09:57:03+08:00",
+      "last_seen_at": "2026-12-11T11:46:37+08:00",
       "related_sources": []
     },
     {
@@ -2880,7 +2955,7 @@
       "summary": "",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:44+08:00",
-      "last_seen_at": "2026-12-11T09:56:58+08:00",
+      "last_seen_at": "2026-12-11T11:46:35+08:00",
       "related_sources": []
     },
     {
@@ -2937,7 +3012,7 @@
       "summary": "高齡醫療、肌少衰弱與整合照護學術研討會與季會課程。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:57:09+08:00",
-      "last_seen_at": "2026-12-11T09:57:09+08:00",
+      "last_seen_at": "2026-12-11T11:46:45+08:00",
       "related_sources": []
     },
     {
@@ -2995,7 +3070,7 @@
       "summary": "",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:44+08:00",
-      "last_seen_at": "2026-12-11T09:56:58+08:00",
+      "last_seen_at": "2026-12-11T11:46:35+08:00",
       "related_sources": []
     },
     {
@@ -3053,7 +3128,7 @@
       "summary": "",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:44+08:00",
-      "last_seen_at": "2026-12-11T09:56:58+08:00",
+      "last_seen_at": "2026-12-11T11:46:35+08:00",
       "related_sources": []
     },
     {
@@ -3111,7 +3186,7 @@
       "summary": "",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:44+08:00",
-      "last_seen_at": "2026-12-11T09:56:58+08:00",
+      "last_seen_at": "2026-12-11T11:46:35+08:00",
       "related_sources": []
     },
     {
@@ -3166,7 +3241,7 @@
       "summary": "課程內容依照ACE國際課程為藍本設計，透過動作範例，你將會學到較好的運動形式，包括【如何對客戶解釋】、【使用較好的技巧】與【協助他們進行運動】。當然也可以運用在自己運動上。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:56:55+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:31+08:00",
       "related_sources": []
     },
     {
@@ -3224,7 +3299,7 @@
       "summary": "中華健體技術學會主辦之物理治療相關認證工作坊（詳見簡章與報名連結）。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:42+08:00",
-      "last_seen_at": "2026-12-11T09:57:03+08:00",
+      "last_seen_at": "2026-12-11T11:46:40+08:00",
       "related_sources": []
     },
     {
@@ -3281,7 +3356,7 @@
       "summary": "",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:44+08:00",
-      "last_seen_at": "2026-12-11T09:56:58+08:00",
+      "last_seen_at": "2026-12-11T11:46:35+08:00",
       "related_sources": []
     },
     {
@@ -3340,7 +3415,7 @@
       "summary": "",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:44+08:00",
-      "last_seen_at": "2026-12-11T09:56:58+08:00",
+      "last_seen_at": "2026-12-11T11:46:35+08:00",
       "related_sources": []
     },
     {
@@ -3398,7 +3473,7 @@
       "summary": "本課程將介紹多種針對 眼睛 、 顱內腦膜 ，以及 顱腔內三個不同區域之腦脊髓液（CSF） 的治療方法與技術，包括 類淋巴系統（Glymphatic System）的流動路徑及腦池（Cisterns） 。 1. 中樞神經系統與視覺傳導路徑 首先，我們將協助平衡整個中樞神經系統（CNS），接著特別針對視覺傳導路徑（Optic Pathways）進行處理。針對眼睛與視覺傳導路徑的技術，採用非侵入性的體液",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:52+08:00",
-      "last_seen_at": "2026-12-11T09:57:07+08:00",
+      "last_seen_at": "2026-12-11T11:46:41+08:00",
       "related_sources": []
     },
     {
@@ -3457,7 +3532,7 @@
       "summary": "NeuroKinetic Therapy 神經動能療法官方國際認證課程，透過精準肌力測試找出動作代償與神經控制根源。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:38:15+08:00",
-      "last_seen_at": "2026-12-11T09:57:03+08:00",
+      "last_seen_at": "2026-12-11T11:46:38+08:00",
       "related_sources": []
     },
     {
@@ -3515,7 +3590,7 @@
       "summary": "",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:44+08:00",
-      "last_seen_at": "2026-12-11T09:56:58+08:00",
+      "last_seen_at": "2026-12-11T11:46:35+08:00",
       "related_sources": []
     },
     {
@@ -3574,7 +3649,7 @@
       "summary": "NeuroKinetic Therapy 神經動能療法官方國際認證課程，透過精準肌力測試找出動作代償與神經控制根源。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:38:15+08:00",
-      "last_seen_at": "2026-12-11T09:57:03+08:00",
+      "last_seen_at": "2026-12-11T11:46:38+08:00",
       "related_sources": []
     },
     {
@@ -3632,7 +3707,7 @@
       "summary": "",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:44+08:00",
-      "last_seen_at": "2026-12-11T09:56:58+08:00",
+      "last_seen_at": "2026-12-11T11:46:35+08:00",
       "related_sources": []
     },
     {
@@ -3691,7 +3766,7 @@
       "summary": "",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:44+08:00",
-      "last_seen_at": "2026-12-11T09:56:58+08:00",
+      "last_seen_at": "2026-12-11T11:46:35+08:00",
       "related_sources": []
     },
     {
@@ -3748,7 +3823,7 @@
       "summary": "「 改造大腦 」已是未來復健治療與運動訓練的新趨勢，透過重設與矯正 (Reset and Correct) 大腦功能，可以達到提升運動控制能力 (Motor control) 、平衡身體張力、促進生理系統功能，強化運動表現、預防運動傷害等多重目的。在所有「大腦改造技術」中，動態神經肌肉穩定術 (Dynamic Neuromuscular Stabilization, DNS) 無疑是最重要的技術。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:49+08:00",
-      "last_seen_at": "2026-12-11T09:57:04+08:00",
+      "last_seen_at": "2026-12-11T11:46:38+08:00",
       "related_sources": []
     },
     {
@@ -3805,7 +3880,7 @@
       "summary": "「 改造大腦 」已是未來復健治療與運動訓練的新趨勢，透過重設與矯正 (Reset and Correct) 大腦功能，可以達到提升運動控制能力 (Motor control) 、平衡身體張力、促進生理系統功能，強化運動表現、預防運動傷害等多重目的。在所有「大腦改造技術」中，動態神經肌肉穩定術 (Dynamic Neuromuscular Stabilization, DNS) 無疑是最重要的技術。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:49+08:00",
-      "last_seen_at": "2026-12-11T09:57:04+08:00",
+      "last_seen_at": "2026-12-11T11:46:38+08:00",
       "related_sources": []
     },
     {
@@ -3862,7 +3937,7 @@
       "summary": "「 改造大腦 」已是未來復健治療與運動訓練的新趨勢，透過重設與矯正 (Reset and Correct) 大腦功能，可以達到提升運動控制能力 (Motor control) 、平衡身體張力、促進生理系統功能，強化運動表現、預防運動傷害等多重目的。在所有「大腦改造技術」中，動態神經肌肉穩定術 (Dynamic Neuromuscular Stabilization, DNS) 無疑是最重要的技術。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:45+08:00",
-      "last_seen_at": "2026-12-11T09:57:00+08:00",
+      "last_seen_at": "2026-12-11T11:46:34+08:00",
       "related_sources": []
     },
     {
@@ -3921,7 +3996,7 @@
       "summary": "",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:44+08:00",
-      "last_seen_at": "2026-12-11T09:56:58+08:00",
+      "last_seen_at": "2026-12-11T11:46:35+08:00",
       "related_sources": []
     },
     {
@@ -3979,7 +4054,7 @@
       "summary": "",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:44+08:00",
-      "last_seen_at": "2026-12-11T09:56:58+08:00",
+      "last_seen_at": "2026-12-11T11:46:35+08:00",
       "related_sources": []
     },
     {
@@ -4034,7 +4109,7 @@
       "summary": "課程內容依照ACE國際課程為藍本設計，透過動作範例，你將會學到較好的運動形式，包括【如何對客戶解釋】、【使用較好的技巧】與【協助他們進行運動】。當然也可以運用在自己運動上。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:56:55+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:31+08:00",
       "related_sources": []
     },
     {
@@ -4091,7 +4166,7 @@
       "summary": "【國際學術盛事在台北｜AOCPRM 2027 暨台灣復健醫學會年會，早鳥優惠倒數中！】 第十屆亞大復健醫學會大會（AOCPRM 2027）將與台灣復健醫學會第 55 屆年會盛大聯合舉辦， 不用出國就能在台北與亞太及國際頂尖學者零距離交流！ 除了豐富的大會議程，本次更推出 12 場臨床實作工作坊 ，其中 Workshop 6：內視鏡吞嚥檢查（FEES） ，集結台、星、日、 泰四國",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:38:08+08:00",
-      "last_seen_at": "2026-12-11T09:57:09+08:00",
+      "last_seen_at": "2026-12-11T11:46:45+08:00",
       "related_sources": []
     },
     {
@@ -4150,7 +4225,7 @@
       "summary": "高度資訊化的21世紀， 3C產品已佔據了現代人大部分的時間，工作繁重的你，是否曾在電腦前坐一整天後覺得腰背痠痛，但卻不知道如何緩解？ 週末假日想外出登山、慢跑，卻因長期的靜態生活與缺乏適當的暖身與收操，造成運動傷害而不知所措？ 熱愛運動的你，是否忽略了適量運動及運用正確動作模式的重要性？當各種症狀產生時，除了仰賴藥物外還有其他方法嗎？ 肌能系貼紮技術 是使用不含藥物的彈性貼布進行介入，其核心觀念是",
       "published_at": "",
       "first_seen_at": "2026-12-11T08:35:02+08:00",
-      "last_seen_at": "2026-12-11T09:57:02+08:00",
+      "last_seen_at": "2026-12-11T11:46:38+08:00",
       "related_sources": []
     },
     {
@@ -4209,7 +4284,7 @@
       "summary": "與大綱】 本體感覺神經肌肉誘發技術(Proprioceptive Neuromuscular Facilitation, PNF)的基本概念以及在動作訓練的應用 Proprioceptive Neuromuscular Facilitation本體感覺神經肌肉誘發技術，簡稱PNF，是一套由Dr. Herman Kabat在1940年代提出的理論，目標是發展一套徒手(Hands-on)的治療和評估系",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:42+08:00",
-      "last_seen_at": "2026-12-11T09:56:56+08:00",
+      "last_seen_at": "2026-12-11T11:46:32+08:00",
       "related_sources": []
     },
     {
@@ -4266,7 +4341,7 @@
       "summary": "",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:38:07+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": []
     },
     {
@@ -4325,7 +4400,7 @@
       "summary": "精密的人體足部結構，在正確排列下能有效支撐身體重量、分散壓力，提供緩衝並提升動態與靜態的穩定和平衡。然而，一旦排列與力學結構出現偏差，長期累積的代償往往會轉化為各種症狀： 慢性下背痛： 可能源自足踝過度旋前或旋後，或因長短腳造成骨盆歪斜 膝關節疼痛： 可能有著後足過度外翻、下肢內轉導致的膝蓋局部壓力過大有關 足跟後外側疼痛： 可能由於前足外翻、造成踝關節過度旋後並引發足底筋膜的慢性撕裂 若忽視足踝",
       "published_at": "",
       "first_seen_at": "2026-12-11T08:35:02+08:00",
-      "last_seen_at": "2026-12-11T09:57:02+08:00",
+      "last_seen_at": "2026-12-11T11:46:38+08:00",
       "related_sources": []
     },
     {
@@ -4383,7 +4458,7 @@
       "summary": "與大綱】 BAK已開立100場以上，顯見最基礎的解剖到肌肉動力學是需要好好深度學習，及受到更多人的重視，不管是新近的物理治療師，教練，中醫師，甚至芳療師，推拿師，運動按摩師，運動愛好者都適合來參加，BAK課程歡迎您的加入。 非醫療人員上完BAK四個課程之後，可以參加進階的CAK 臨床進階肌肉動力學課程。 -- 『肌動學』的重要性，是物理治療師臨床上學習新的評估技術的基礎，也是在 探索人體動作奧秘的",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:42+08:00",
-      "last_seen_at": "2026-12-11T09:56:56+08:00",
+      "last_seen_at": "2026-12-11T11:46:32+08:00",
       "related_sources": []
     },
     {
@@ -4441,7 +4516,7 @@
       "summary": "青少年網路成癮與拒學問題，往往在孩子面臨巨大課業壓力、同儕關係挫折或心理困擾時逐漸顯現。許多家長與老師起初容易誤以為是孩子叛逆、沉迷娛樂或逃避責任，導致問題未能及時介入。日積月累之下，親子關係的張力持續攀升，不僅嚴重影響青少年的身心發展、自信心與自我效能感，更對家庭功能、學校適應乃至社區支持帶來深遠的考驗。 本課程特別邀請了多位跨領域專家進行深度探討： 國泰綜合醫院精神科 陳劭芊醫師 ：針對「青少",
       "published_at": "",
       "first_seen_at": "2026-12-11T08:35:02+08:00",
-      "last_seen_at": "2026-12-11T09:57:02+08:00",
+      "last_seen_at": "2026-12-11T11:46:38+08:00",
       "related_sources": []
     },
     {
@@ -4499,7 +4574,7 @@
       "summary": "青少年網路成癮與拒學問題，往往在孩子面臨巨大課業壓力、同儕關係挫折或心理困擾時逐漸顯現。許多家長與老師起初容易誤以為是孩子叛逆、沉迷娛樂或逃避責任，導致問題未能及時介入。日積月累之下，親子關係的張力持續攀升，不僅嚴重影響青少年的身心發展、自信心與自我效能感，更對家庭功能、學校適應乃至社區支持帶來深遠的考驗。 本課程特別邀請了多位跨領域專家進行深度探討： 國泰綜合醫院精神科 陳劭芊醫師 ：針對「青少",
       "published_at": "",
       "first_seen_at": "2026-12-11T08:35:02+08:00",
-      "last_seen_at": "2026-12-11T09:57:02+08:00",
+      "last_seen_at": "2026-12-11T11:46:38+08:00",
       "related_sources": []
     },
     {
@@ -4557,7 +4632,7 @@
       "summary": "",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:44+08:00",
-      "last_seen_at": "2026-12-11T09:56:58+08:00",
+      "last_seen_at": "2026-12-11T11:46:35+08:00",
       "related_sources": []
     },
     {
@@ -4614,7 +4689,7 @@
       "summary": "中華健體技術學會主辦之物理治療相關認證工作坊（詳見簡章與報名連結）。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:42+08:00",
-      "last_seen_at": "2026-12-11T09:57:03+08:00",
+      "last_seen_at": "2026-12-11T11:46:40+08:00",
       "related_sources": []
     },
     {
@@ -4672,7 +4747,7 @@
       "summary": "",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:44+08:00",
-      "last_seen_at": "2026-12-11T09:56:58+08:00",
+      "last_seen_at": "2026-12-11T11:46:35+08:00",
       "related_sources": []
     },
     {
@@ -4730,7 +4805,7 @@
       "summary": "「改造大腦」 已是未來復健治療與運動訓練的新趨勢，透過重設與矯正 (Reset and Correct) 大腦功能，可以達到提升運動控制能力 (Motor control) 、平衡身體張力、促進生理系統功能，強化運動表現、預防運動傷害等多重目的。在所有「大腦改造技術」中，動態神經肌肉穩定術 (Dynamic Neuromuscular Stabilization, DNS) 無疑是最重要的技術。 ",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:46+08:00",
-      "last_seen_at": "2026-12-11T09:57:01+08:00",
+      "last_seen_at": "2026-12-11T11:46:35+08:00",
       "related_sources": []
     },
     {
@@ -4788,7 +4863,7 @@
       "summary": "",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:38:07+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": []
     },
     {
@@ -4845,7 +4920,7 @@
       "summary": "系統性手法治療(STMT)為手法治療師提供一個結構化且全面的框架，幫助評估並治療個案，專注於全身因素，而非僅僅處理局部症狀。 在為期四天的實體講座中，您首先將學習如何進行 全身篩查檢查（Total Body Screening Examination, TBSE） ，以判斷治療應該集中在全身還是局部。接著，您將學習並應用 系統性評估（Systemic Evaluation, STEV） ，用於區分",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:44+08:00",
-      "last_seen_at": "2026-12-11T09:56:58+08:00",
+      "last_seen_at": "2026-12-11T11:46:35+08:00",
       "related_sources": []
     },
     {
@@ -4903,7 +4978,7 @@
       "summary": "如果「身體感知」不夠好，常常會出現這些狀況： ! 明明什麼都沒做，卻老是覺得肌肉緊繃、痠痛。 ! 走路或做事容易東撞西撞，身上常有不明原因的瘀青。 ! 運動或重訓效果不佳，感覺不到自己的肌肉在出力，想練的動作總是練不到位。 透過治療師精心設計的器材，搭配截然不同的操作方式，帶你從身體掃描開始，進入到筋膜伸展、肌力訓練與平衡訓練。 在提升身體感知的過程，進而增加運動訓練技巧，讓你更清晰感知到身體的每",
       "published_at": "",
       "first_seen_at": "2026-12-11T08:35:02+08:00",
-      "last_seen_at": "2026-12-11T09:57:02+08:00",
+      "last_seen_at": "2026-12-11T11:46:38+08:00",
       "related_sources": []
     },
     {
@@ -4961,7 +5036,7 @@
       "summary": "藍海學苑專業實務課程（台中場）",
       "published_at": "",
       "first_seen_at": "2026-12-11T08:35:02+08:00",
-      "last_seen_at": "2026-12-11T09:57:02+08:00",
+      "last_seen_at": "2026-12-11T11:46:38+08:00",
       "related_sources": []
     },
     {
@@ -5020,7 +5095,7 @@
       "summary": "貼紮是非侵入性、亦無藥性的自然保健良方，它運用彈性貼布獨有的物理性質，與人體組織交互作用後進而促進自然癒合過程，支持肌肉並保護關節。貼紮所帶來的治療性與復健性效益，正是現代人所追求的一股自我保健新趨勢！ 三小時紮實完整的『肌能系貼紮技巧實務班』將讓您了解： 壹、貼紮前必備，基礎貼紮應用原理上手！ • 肌能系貼布為什麼能達到傷害處理及預防的效果？它的組成與特性為何？ • 如何決定貼布拉力、肢體擺位來",
       "published_at": "",
       "first_seen_at": "2026-12-11T08:35:02+08:00",
-      "last_seen_at": "2026-12-11T09:57:02+08:00",
+      "last_seen_at": "2026-12-11T11:46:38+08:00",
       "related_sources": []
     },
     {
@@ -5078,7 +5153,7 @@
       "summary": "『SMaRT自我肌筋膜放鬆技巧』是一種省力又有效率的自我肌肉痠痛處理技巧。 傳統的滾筒按摩僅使用單一工具，對一些特定部位無法有效且安全的施作；SMaRT自我肌筋膜放鬆技巧運用Mr. Roller綜合性肌筋膜處理工具，可以更精確針對組織，達到肌筋膜放鬆之目的。 本課程特點： 1. 系統性的教導全身常見肌肉筋膜處理技巧，讓您徹底了解如何調整不同的操作強度 2. 著重實際操作，有充足的助理講師協助每一位",
       "published_at": "",
       "first_seen_at": "2026-12-11T08:35:02+08:00",
-      "last_seen_at": "2026-12-11T09:57:02+08:00",
+      "last_seen_at": "2026-12-11T11:46:38+08:00",
       "related_sources": []
     },
     {
@@ -5137,7 +5212,7 @@
       "summary": "先了解(筋膜)、(肌肉)在緊繃沾黏的情況下，會造成運動表現下降、關節活動受限、動作不協調、穩定性變差…等影響身體的狀況與運動效能。再透過 Feedback Fasical Tools 利用每隻 fasical tools 搭配各種手法、主動動作、擺位與伸展等技巧來去改善筋膜緊繃、沾黏、關節活動度受限等問題，及學習現代運動科學最重要的一環<恢復系統>，而藉由徒手運動按摩來了解{解",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:56:55+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:31+08:00",
       "related_sources": []
     },
     {
@@ -5192,7 +5267,7 @@
       "summary": "課程內容依照ACE國際證照C級健身指導員培訓為藍本設計，透過動作範例，包括【基礎解剖學】、【運動能量系統】與【基礎運動技巧】，協助客戶更好的進行運動當然也可以運用在自主訓練上。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:56:55+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:31+08:00",
       "related_sources": []
     },
     {
@@ -5249,7 +5324,7 @@
       "summary": "「 改造大腦 」已是未來復健治療與運動訓練的新趨勢，透過重設與矯正 (Reset and Correct) 大腦功能，可以達到提升運動控制能力 (Motor control) 、平衡身體張力、促進生理系統功能，強化運動表現、預防運動傷害等多重目的。在所有「大腦改造技術」中，動態神經肌肉穩定術 (Dynamic Neuromuscular Stabilization, DNS) 無疑是最重要的技術。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:49+08:00",
-      "last_seen_at": "2026-12-11T09:57:04+08:00",
+      "last_seen_at": "2026-12-11T11:46:38+08:00",
       "related_sources": []
     },
     {
@@ -5306,7 +5381,7 @@
       "summary": "與大綱】 1. 小針刀療法概論 小針刀源起 小針刀治療效應 適應症 禁忌症 小針刀基礎理論 小針刀操作步驟 小針刀手法 術前準前步驟 術後注意事項 2. 小針刀治療點的選點思路 中醫經絡學說 肌動學 筋膜學 病理解剖定位 3. 腰椎專病各論 -- 【學習目標】 小針刀的源流概論及小針刀臨症時的思路，腰椎專病概論以及選穴選點的規律。 「注意事項」： ● 本課程會有肢體碰觸 如無法接受 請告知 ● 請",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:42+08:00",
-      "last_seen_at": "2026-12-11T09:56:56+08:00",
+      "last_seen_at": "2026-12-11T11:46:32+08:00",
       "related_sources": []
     },
     {
@@ -5363,7 +5438,7 @@
       "summary": "中華健體技術學會主辦之物理治療相關認證工作坊（詳見簡章與報名連結）。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:42+08:00",
-      "last_seen_at": "2026-12-11T09:57:03+08:00",
+      "last_seen_at": "2026-12-11T11:46:40+08:00",
       "related_sources": []
     },
     {
@@ -5422,7 +5497,7 @@
       "summary": "與大綱】 BAK已開立100場以上，顯見最基礎的解剖到肌肉動力學是需要好好深度學習，及受到更多人的重視，不管是新近的物理治療師，教練，中醫師，甚至芳療師，推拿師，運動按摩師，運動愛好者都適合來參加，BAK課程歡迎您的加入。 非醫療人員上完BAK四個課程之後，可以參加進階的CAK 臨床進階肌肉動力學課程。 -- 『肌動學』的重要性，是物理治療師臨床上學習新的評估技術的基礎，也是在 探索人體動作奧秘的",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:42+08:00",
-      "last_seen_at": "2026-12-11T09:56:56+08:00",
+      "last_seen_at": "2026-12-11T11:46:32+08:00",
       "related_sources": []
     },
     {
@@ -5479,7 +5554,7 @@
       "summary": "「 改造大腦 」已是未來復健治療與運動訓練的新趨勢，透過重設與矯正 (Reset and Correct) 大腦功能，可以達到提升運動控制能力 (Motor control) 、平衡身體張力、促進生理系統功能，強化運動表現、預防運動傷害等多重目的。在所有「大腦改造技術」中，動態神經肌肉穩定術 (Dynamic Neuromuscular Stabilization, DNS) 無疑是最重要的技術。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:45+08:00",
-      "last_seen_at": "2026-12-11T09:57:00+08:00",
+      "last_seen_at": "2026-12-11T11:46:34+08:00",
       "related_sources": []
     },
     {
@@ -5536,7 +5611,7 @@
       "summary": "本課程由基隆市輔具資源中心朱仲麟物理治療師主講，聚焦臨床治療 師在面對輔具評估時最常遇到的實務挑戰。課程將以「盤點評估表」作為 開場，協助學員快速掌握評估流程與必要資訊，並系統性複習個人行動輔 具與轉移位的臨床判斷架構，強化治療師在不同情境下的輔具選擇能力。 課程亦將深入解析「輔具報告書」的撰寫邏輯，說明如何讓報告內容 與市售產品規格一致，使民眾能依報告書順利找到合適輔具。進一步介紹 輔",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:38:07+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": [
         {
           "id": "6ddc8b9007f2",
@@ -5600,7 +5675,7 @@
       "summary": "本課程由基隆市輔具資源中心朱仲麟物理治療師主講，聚焦臨床治療師在面對輔具評估時最常遇到的實務挑戰。課程將以「盤點評估表」作為開場，協助學員快速掌握評估流程與必要資訊，並系統性複習個人行動輔具與轉移位的臨床判斷架構，強化治療師在不同情境下的輔具選擇能力。 課程亦將深入解析「輔具報告書」的撰寫邏輯，說明如何讓報告內容與市售產品規格一致，使民眾能依報告書順利找到合適輔具。進一步介紹輔具資源中心的多元服務",
       "published_at": "",
       "first_seen_at": "2026-12-11T08:34:54+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": [
         {
           "id": "df65932d1718",
@@ -5609,6 +5684,64 @@
           "url": "https://www.chpt.org.tw/sign_up_step_1.php?id=66"
         }
       ]
+    },
+    {
+      "id": "09efd7d2c68c",
+      "source_id": "tifar",
+      "source_name": "宏甫 TIFAR",
+      "source_type": "academy",
+      "kind": "course",
+      "title": "DNS臨床應用課程_腰椎、骨盆與髖關節_林珮瑜物理治療師 (需具備DNS任一系列的LV-1)_限20人",
+      "url": "https://www.fascia.com.tw/register_detail.php?nwno=709",
+      "course_code": "",
+      "brochure_url": "",
+      "event_date": "2027-01-31",
+      "event_end_date": "2027-01-31",
+      "date_text": "2027.1.31",
+      "reg_start_date": "",
+      "reg_end_date": "",
+      "reg_status": "open",
+      "location_raw": "宏甫台北國際中心(台北市松山區南京東路三段259號11樓)",
+      "location_tags": [
+        "taipei"
+      ],
+      "price_raw": "",
+      "price_min": null,
+      "price_member_free": false,
+      "is_free": false,
+      "credits": {
+        "pt_total": null,
+        "pt_pro": null,
+        "pt_quality": null,
+        "pt_ethics": null,
+        "pt_law": null,
+        "ltc_points": null,
+        "has_pt_credit": false,
+        "has_mandatory_category": false,
+        "has_ltc_credit": false,
+        "is_online_ce": false,
+        "credit_text": ""
+      },
+      "eligibility": {
+        "doctor_only": false,
+        "student_ok": false,
+        "pt_target": true,
+        "note": ""
+      },
+      "domains": [
+        "ortho",
+        "pediatric"
+      ],
+      "methods": [
+        "exercise"
+      ],
+      "lecturer": "林珮瑜物理治療師",
+      "organizer": "宏甫顧問有限公司、台灣復健發展學會",
+      "summary": "從治療原理來看， DNS 的核心概念其實相當簡單：只要掌握幾個關鍵要素 ── 適當的腹內壓、良好的結構排列、關節的中軸化，再施以適當的動作挑戰，便能促進中樞神經系統重新組織動作控制策略，進而優化身體功能、提升動作品質，並降低傷害風險。 然而，原理簡單並不代應用也簡單！這是因為愈簡單的技術，愈需要靈活的思維，才能徹底駕馭 。 如何精準地找出問題、選擇適當的發展姿勢、設定有效的動作挑戰，並根據個案的反",
+      "published_at": "",
+      "first_seen_at": "2026-12-11T11:46:31+08:00",
+      "last_seen_at": "2026-12-11T11:46:31+08:00",
+      "related_sources": []
     },
     {
       "id": "ef0d988b9103",
@@ -5665,7 +5798,7 @@
       "summary": "藍海學苑專業實務課程（台中場）",
       "published_at": "",
       "first_seen_at": "2026-12-11T08:35:02+08:00",
-      "last_seen_at": "2026-12-11T09:57:02+08:00",
+      "last_seen_at": "2026-12-11T11:46:38+08:00",
       "related_sources": []
     },
     {
@@ -5724,7 +5857,7 @@
       "summary": "從治療原理來看， DNS 的核心概念其實相當簡單：只要掌握幾個關鍵要素 ── 適當的腹內壓、良好的結構排列、關節的中軸化，再施以適當的動作挑戰，便能促進中樞神經系統重新組織動作控制策略，進而優化身體功能、提升動作品質，並降低傷害風險。 然而，原理簡單並不代應用也簡單！這是因為愈簡單的技術，愈需要靈活的思維，才能徹底駕馭 。 如何精準地找出問題、選擇適當的發展姿勢、設定有效的動作挑戰，並根據個案的反",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:43+08:00",
-      "last_seen_at": "2026-12-11T09:56:56+08:00",
+      "last_seen_at": "2026-12-11T11:46:32+08:00",
       "related_sources": []
     },
     {
@@ -5779,7 +5912,7 @@
       "summary": "課程內容依照ACE國際證照C級健身指導員培訓為藍本設計，透過動作範例，包括【基礎解剖學】、【運動能量系統】與【基礎運動技巧】，協助客戶更好的進行運動當然也可以運用在自主訓練上。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:56:55+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:31+08:00",
       "related_sources": []
     },
     {
@@ -5837,7 +5970,7 @@
       "summary": "與大綱】 本課程講授呼吸的基礎原理, 配合解剖學以及肌肉動力學學去分析呼吸相關的動作異常, 以及如何在活動中配合正確的呼吸 。呼吸是人體自然學習的第一個動作, 也是所有動作模式的源頭. 在現代化的生活模式之下, 許多人的呼吸動作是由代償產生, 在這項基礎之下所進行的各種活動與鍛練都會造成身體額外的負擔與錯誤的動作執行, 此課程將會從基礎的呼吸知識開始, 學習不同情況下的呼吸觀察評估, 以及如何促進",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:42+08:00",
-      "last_seen_at": "2026-12-11T09:56:56+08:00",
+      "last_seen_at": "2026-12-11T11:46:32+08:00",
       "related_sources": []
     },
     {
@@ -5892,7 +6025,7 @@
       "summary": "課程內容依照ACE國際課程為藍本設計，透過動作範例，你將會學到較好的運動形式，包括【如何對客戶解釋】、【使用較好的技巧】與【協助他們進行運動】。當然也可以運用在自己運動上。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:56:55+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:31+08:00",
       "related_sources": []
     },
     {
@@ -5950,7 +6083,7 @@
       "summary": "MLD徒手淋巴引流-Level I課程內容： 包含 實體課程32小時 （四天）及 20–45小時線上理論課程 。 實體課程日期： 2027年1月28日(四)09:00-18:00 2027年1月29日(五)09:00-18:00 2027年1月30日(六)09:00-18:00 2027年1月31日(日)09:00-18:00 實體課程地點：西區市府路39號5樓之2(近台中火車",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:50+08:00",
-      "last_seen_at": "2026-12-11T09:57:00+08:00",
+      "last_seen_at": "2026-12-11T11:46:35+08:00",
       "related_sources": []
     },
     {
@@ -6008,7 +6141,67 @@
       "summary": "",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:44+08:00",
-      "last_seen_at": "2026-12-11T09:56:58+08:00",
+      "last_seen_at": "2026-12-11T11:46:35+08:00",
+      "related_sources": []
+    },
+    {
+      "id": "fa13a88f8385",
+      "source_id": "lta_empower",
+      "source_name": "LTA 邏輯思考策略／癒健",
+      "source_type": "academy",
+      "kind": "course",
+      "title": "CRAFTA® Foundations Course + Online Module 台灣首場!!頭痛、顳顎關節障礙與顱顏疼痛國際認證課程",
+      "url": "https://allevents.in/taipei/crafta-foundations-course-online-module-台灣首場頭痛、顳顎關節障礙與顱顏疼痛國際認證課程/200030855300614",
+      "course_code": "",
+      "brochure_url": "",
+      "event_date": "2027-01-28",
+      "event_end_date": "2027-02-01",
+      "date_text": "2027-01-28 ~ 2027-02-01",
+      "reg_start_date": "",
+      "reg_end_date": "",
+      "reg_status": "open",
+      "location_raw": "LTA大腦極限基地：台北市大同區承德路一段8號4樓",
+      "location_tags": [
+        "online",
+        "taipei"
+      ],
+      "price_raw": "",
+      "price_min": null,
+      "price_member_free": false,
+      "is_free": false,
+      "credits": {
+        "pt_total": null,
+        "pt_pro": null,
+        "pt_quality": null,
+        "pt_ethics": null,
+        "pt_law": null,
+        "ltc_points": null,
+        "has_pt_credit": false,
+        "has_mandatory_category": false,
+        "has_ltc_credit": false,
+        "is_online_ce": false,
+        "credit_text": ""
+      },
+      "eligibility": {
+        "doctor_only": false,
+        "student_ok": false,
+        "pt_target": true,
+        "note": ""
+      },
+      "domains": [
+        "tmj_foot",
+        "ortho"
+      ],
+      "methods": [
+        "manual",
+        "education_mgmt"
+      ],
+      "lecturer": "Prof. Dr. Harry von Piekartz, PhD, MSc,BSc, PT, MT(OMPT)",
+      "organizer": "邏輯思考策略 LTA®／癒健物理治療所",
+      "summary": "頭痛、顳顎關節障礙、顏面疼痛、耳顳區域不適、頸椎相關症狀與顱神經相關問題，是臨床上常見卻高度複雜的個案類型。 許多患者並不是單純只有「顳顎關節痛」或「頭痛」，而是同時牽涉頸椎、顱顏組織、顳顎關節、神經動力、疼痛機制、姿勢動作適應、口腔功能與心理社會因素。對臨床治療師而言，真正困難的不是學會單一技術，而是如何建立一套能夠評估、鑑別、推理與介入的完整系統。 因此，我們非常期待首度完",
+      "published_at": "",
+      "first_seen_at": "2026-12-11T11:46:30+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": []
     },
     {
@@ -6063,7 +6256,7 @@
       "summary": "",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:38:07+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": []
     },
     {
@@ -6120,7 +6313,7 @@
       "summary": "現代物理治療中的超音波影像強調在動態下進行超音波掃描，並觀察組織的動態移動、形變以及與相鄰結構的關係。動態 物理治療超音波 是一種即時身體檢查的輔助手段， 利用組織的型態力學 (morphomechanics) 觀察 動態下特定組織的特徵，這些特徵可以用來協助物理治療師來判斷傷害形成的原因以及位置並作為治療決策的參考。動態超音波掃描亦可搭配物理治療臨床指引 ( Physical therapy c",
       "published_at": "",
       "first_seen_at": "2026-12-11T08:34:54+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": []
     },
     {
@@ -6179,7 +6372,7 @@
       "summary": "2027第五屆 TIFAR宏甫物治戰鬥營 未來的職場就是人生另一場戰鬥的開始，而技術就是我們的武器，唯有把自己的武器準備好，才能在瞬息萬變的職場，百戰百勝。宏甫物治戰鬥營，主要分成兩大徒手技術 ♦ SCS拮抗鬆弛術 ♦ DNS動態神經肌肉穩定術 這些技術在臨床中都是不可或缺的，在這次的戰鬥營我們有 最強的臨床導師及最精實的實戰演練 ，三天兩夜的課程絕對物超所值 ►時間:2027.1.23-25 （",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:53+08:00",
-      "last_seen_at": "2026-12-11T09:57:08+08:00",
+      "last_seen_at": "2026-12-11T11:46:42+08:00",
       "related_sources": []
     },
     {
@@ -6237,7 +6430,7 @@
       "summary": "",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:42+08:00",
-      "last_seen_at": "2026-12-11T09:56:56+08:00",
+      "last_seen_at": "2026-12-11T11:46:32+08:00",
       "related_sources": []
     },
     {
@@ -6294,7 +6487,7 @@
       "summary": "",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:44+08:00",
-      "last_seen_at": "2026-12-11T09:56:58+08:00",
+      "last_seen_at": "2026-12-11T11:46:35+08:00",
       "related_sources": []
     },
     {
@@ -6352,7 +6545,7 @@
       "summary": "「改造大腦」 已是未來復健治療與運動訓練的新趨勢，透過重設與矯正 (Reset and Correct) 大腦功能，可以達到提升運動控制能力 (Motor control) 、平衡身體張力、促進生理系統功能，強化運動表現、預防運動傷害等多重目的。在所有「大腦改造技術」中，動態神經肌肉穩定術 (Dynamic Neuromuscular Stabilization, DNS) 無疑是最重要的技術。 ",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:48+08:00",
-      "last_seen_at": "2026-12-11T09:57:03+08:00",
+      "last_seen_at": "2026-12-11T11:46:37+08:00",
       "related_sources": []
     },
     {
@@ -6410,7 +6603,7 @@
       "summary": "振動刺激 緣起於古羅馬時代，近幾年來有越來越多人與不同族群，大量地運用在 筋膜放鬆、緊繃舒緩、疼痛緩解與促進運動表現 等領域。雖然振動刺激對於人體的作用廣泛，但是其原理與相關研究，則較少統整性的資料。針對不同的效益目的，其背後的 生理機制 是什麼？實際操作時，該如何 調整參數與操作技巧 ？在臨床應用時，又如何 與其它治療相互配合 ，以達到最佳的治療效果？本課程集結不同專業的臨床經驗與手法，並整合不",
       "published_at": "",
       "first_seen_at": "2026-12-11T08:35:02+08:00",
-      "last_seen_at": "2026-12-11T09:57:02+08:00",
+      "last_seen_at": "2026-12-11T11:46:38+08:00",
       "related_sources": []
     },
     {
@@ -6465,7 +6658,7 @@
       "summary": "課程內容依照ACE國際證照C級健身指導員培訓為藍本設計，透過動作範例，包括【基礎解剖學】、【運動能量系統】與【基礎運動技巧】，協助客戶更好的進行運動當然也可以運用在自主訓練上。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:56:55+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:31+08:00",
       "related_sources": []
     },
     {
@@ -6523,7 +6716,7 @@
       "summary": "與大綱】 BAK已開立100場以上，顯見最基礎的解剖到肌肉動力學是需要好好深度學習，及受到更多人的重視，不管是新近的物理治療師，教練，中醫師，甚至芳療師，推拿師，運動按摩師，運動愛好者都適合來參加，BAK課程歡迎您的加入。 非醫療人員上完BAK四個課程之後，可以參加進階的CAK 臨床進階肌肉動力學課程。 -- 『肌動學』的重要性，是物理治療師臨床上學習新的評估技術的基礎，也是在 探索人體動作奧秘的",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:42+08:00",
-      "last_seen_at": "2026-12-11T09:56:56+08:00",
+      "last_seen_at": "2026-12-11T11:46:32+08:00",
       "related_sources": []
     },
     {
@@ -6582,7 +6775,7 @@
       "summary": "身體組織失衡所造成的各種問題症狀，陸續證實與淺層的皮膚、筋膜組織，有著密不可分的關聯。 有別於處理肌肉、關節等深層組織的貼紮方式，跳脫以往框架的 淺層軟組織與神經介入貼紮技術 ， 堪為臨床貼紮應用的一大突破！ 結合正確的剪裁技巧、張力控制、貼布特性等等要素，才能恰如其分地針對 淺層軟組織、 神經系統 給予介入與刺激。人體的深、淺層組織連結密切，構造獨立又互相依存的運行，淺層軟組織與神經介入貼紮技術",
       "published_at": "",
       "first_seen_at": "2026-12-11T08:35:02+08:00",
-      "last_seen_at": "2026-12-11T09:57:02+08:00",
+      "last_seen_at": "2026-12-11T11:46:38+08:00",
       "related_sources": []
     },
     {
@@ -6638,7 +6831,7 @@
       "summary": "本課程由骨科楊鎮源醫師、陳彥志醫師與陳譽仁物理治療師主講，內容聚焦於臨床上常見的骨科手術介紹、手術後的物理治療與透過多專業合作與臨床照護的重要性，協助學員建立系統化且具實證基礎的骨科術後治療思維。 第一部分為三角纖維軟骨複合體手術：由楊鎮源醫師說明 手腕 三角纖維軟骨複合體的解剖、功能、診斷與治療，並分享實際案例，分享病人於復健科、骨科與物理治療師之間互相銜接的治療模式。 第二部分為旋轉肌群重建：",
       "published_at": "",
       "first_seen_at": "2026-12-11T08:34:54+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": []
     },
     {
@@ -6693,7 +6886,7 @@
       "summary": "",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:44+08:00",
-      "last_seen_at": "2026-12-11T09:56:58+08:00",
+      "last_seen_at": "2026-12-11T11:46:35+08:00",
       "related_sources": []
     },
     {
@@ -6751,7 +6944,7 @@
       "summary": "肩關節疼痛與功能障礙，是臨床上最常見且具挑戰性的問題之一。唯有深入了解肩關節與其周邊結構的 整體肌動學與生物力學運作機制 ，才能真正掌握問題根源，並制定更具針對性與長效性的治療策略。 本課程以 整合性臨床思維 為主軸，從評估架構切入，帶領學員系統性地理解肩關節及肩胛胸廓複合體的運動控制、代償模式與常見病理變化，進一步解析臨床症狀背後的生物力學關鍵。實作部分結合多元介入方式，包括 徒手治療技巧與關節",
       "published_at": "",
       "first_seen_at": "2026-12-11T08:35:02+08:00",
-      "last_seen_at": "2026-12-11T09:57:02+08:00",
+      "last_seen_at": "2026-12-11T11:46:38+08:00",
       "related_sources": []
     },
     {
@@ -6806,7 +6999,7 @@
       "summary": "選擇性緘默症不僅是言語的停頓，更是孩子內心深切焦慮的展現。為了協助一線工作者 有效解碼沉默，本課程特別針對兩大核心主軸進行深度探討：第一部分聚焦於「選擇性緘 默症的鑑別診斷、共病評估與藥物介入時機」，帶領學員由臨床醫學與基礎心理出發，頗析 緘默背後的成因，並釐清與何時需提供藥物的協助。第二部分則著眼實務面，解析「選擇 性緘默症的行為形塑」，透過跨專業的介入經驗，分享系統性的行為引導，不給",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:38:07+08:00",
-      "last_seen_at": "2026-12-11T09:57:05+08:00",
+      "last_seen_at": "2026-12-11T11:46:41+08:00",
       "related_sources": []
     },
     {
@@ -6864,7 +7057,7 @@
       "summary": "選擇性緘默症不僅是言語的停頓，更是孩子內心深切焦慮的展現。 為了協助一線工作者有效解碼沉默，本課程特別針對兩大核心主軸進行深度探討：第一部分聚焦於「選擇性緘默症的鑑別診斷、共病評估與藥物介入時機」，帶領學員由臨床醫學與基礎心理出發，頗析緘默背後的成因，並釐清與何時需提供藥物的協助。第二部分則著眼實務面，解析「選擇性緘默症的行為形塑」，透過跨專業的介入經驗，分享系統性的行為引導，不給予壓力的條件下為",
       "published_at": "",
       "first_seen_at": "2026-12-11T08:35:02+08:00",
-      "last_seen_at": "2026-12-11T09:57:02+08:00",
+      "last_seen_at": "2026-12-11T11:46:38+08:00",
       "related_sources": []
     },
     {
@@ -6921,7 +7114,7 @@
       "summary": "中華健體技術學會主辦之物理治療相關認證工作坊（詳見簡章與報名連結）。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:42+08:00",
-      "last_seen_at": "2026-12-11T09:57:03+08:00",
+      "last_seen_at": "2026-12-11T11:46:40+08:00",
       "related_sources": []
     },
     {
@@ -6980,7 +7173,7 @@
       "summary": "身體組織失衡所造成的各種問題症狀，陸續證實與淺層的皮膚、筋膜組織，有著密不可分的關聯。 有別於處理肌肉、關節等深層組織的貼紮方式，跳脫以往框架的 淺層軟組織與神經介入貼紮技術 ， 堪為臨床貼紮應用的一大突破！ 結合正確的剪裁技巧、張力控制、貼布特性等等要素，才能恰如其分地針對 淺層軟組織、 神經系統 給予介入與刺激。人體的深、淺層組織連結密切，構造獨立又互相依存的運行，淺層軟組織與神經介入貼紮技術",
       "published_at": "",
       "first_seen_at": "2026-12-11T08:35:02+08:00",
-      "last_seen_at": "2026-12-11T09:57:02+08:00",
+      "last_seen_at": "2026-12-11T11:46:38+08:00",
       "related_sources": []
     },
     {
@@ -7037,7 +7230,7 @@
       "summary": "沒有任何基礎也可以來參加，講師會從肌肉的解剖學講起，兩天的肌內效貼紮實作課程學什麼：認識肌內效貼布和身體的主要肌肉群，實地練習貼紮方式及了解貼紮原因，研習完小測試，通過後會頒發中華肌內效協會的『認證證書』",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:56:55+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:31+08:00",
       "related_sources": []
     },
     {
@@ -7095,7 +7288,7 @@
       "summary": "藍海學苑專業實務課程（台南場）",
       "published_at": "",
       "first_seen_at": "2026-12-11T08:35:02+08:00",
-      "last_seen_at": "2026-12-11T09:57:02+08:00",
+      "last_seen_at": "2026-12-11T11:46:38+08:00",
       "related_sources": []
     },
     {
@@ -7150,7 +7343,7 @@
       "summary": "課程時間：116年1月9日(六)09:30 至 16:30 課程地點： 生生優動學院教室(台北市中正區福州街10號2F) 主辦單位：生生優動學院 適合對象：物理治療師 ( 本課程報名資格限已通過物理治療師高考，並取得物理治療師證書者報名 ) 想從健保轉往自費領域在職的物理治療師 對自費領域還沒有畫面，想先瞭解的物理治療師 剛取得證照，正在思考第一份工作方向的新手物理治療師 已在",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:50+08:00",
-      "last_seen_at": "2026-12-11T09:57:00+08:00",
+      "last_seen_at": "2026-12-11T11:46:35+08:00",
       "related_sources": []
     },
     {
@@ -7208,7 +7401,7 @@
       "summary": "本講座由國際知名治療師 Jeffrey Burch 導師 親授。 不同於其他的內臟課程， Jeffrey 導師以他獨創且其他課程無法學習到的高效能【功能療法】為基礎，整合了 Jean-Pierre Barral、Alain Croibier 和 Alain Gehin 等大師的精華，深入理解內臟與全身力學之間的複雜關係。 Jeffrey 導師 等於是把多位大師的精華作為食材，以他創新的烹調方式(功",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:44+08:00",
-      "last_seen_at": "2026-12-11T09:56:58+08:00",
+      "last_seen_at": "2026-12-11T11:46:35+08:00",
       "related_sources": []
     },
     {
@@ -7267,7 +7460,7 @@
       "summary": "M.A.E.S. Therapy ( 動作分析與教育策略 ) 為一著重於全人且強調腦部技能發展的 治療方式，適用於腦性麻痺、早產兒、神經發展疾患、基因疾病等族群。 M.A.E.S. 透過仔細的觀察與分析孩子的動作與行為，找出何種關鍵的腦部技能需 要發展，透過既柔軟又能支托孩子的徒手引導、精確的指令與細緻的環境調整， 在治療過程有效率協助孩子學習，引導家長跟學校老師瞭解孩子的困難，支持孩 ",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:38:07+08:00",
-      "last_seen_at": "2026-12-11T09:57:05+08:00",
+      "last_seen_at": "2026-12-11T11:46:41+08:00",
       "related_sources": []
     },
     {
@@ -7324,7 +7517,7 @@
       "summary": "沒有任何基礎也可以來參加，講師會從肌肉的解剖學講起，兩天的肌內效貼紮實作課程學什麼：認識肌內效貼布和身體的主要肌肉群，實地練習貼紮方式及了解貼紮原因，研習完小測試，通過後會頒發中華肌內效協會的『認證證書』",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:56:55+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:31+08:00",
       "related_sources": []
     },
     {
@@ -7381,7 +7574,7 @@
       "summary": "「功能療法 (Functional Methods)」融合多種評估與治療技術，是徒手治療領域中一套細緻、強效且柔和的技術系統。當中最常見的手法包括「解旋（Unwinding）」與「功能性間接法（Functional-Indirect）」，能協助治療師溫和但深層地調整組織狀態、促進整體平衡。 這門為期四天的講座為三個講座系列中的第二場，將教授 6 種評估方法與 8 種治療技術 ，內容完整、系統化，幫",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:44+08:00",
-      "last_seen_at": "2026-12-11T09:56:58+08:00",
+      "last_seen_at": "2026-12-11T11:46:35+08:00",
       "related_sources": []
     },
     {
@@ -7440,7 +7633,7 @@
       "summary": "先了解(筋膜)、(肌肉)在緊繃沾黏的情況下，會造成運動表現下降、關節活動受限、動作不協調、穩定性變差…等影響身體的狀況與運動效能。再透過 Feedback Fasical Tools 利用每隻 fasical tools 搭配各種手法、主動動作、擺位與伸展等技巧來去改善筋膜緊繃、沾黏、關節活動度受限等問題，及學習現代運動科學最重要的一環<恢復系統>，而藉由徒手運動按摩來了解{解",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:56:55+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:31+08:00",
       "related_sources": []
     },
     {
@@ -7496,7 +7689,7 @@
       "summary": "",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:38:07+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": [
         {
           "id": "4d8e0e39e0ee",
@@ -7572,7 +7765,7 @@
       "summary": "本課程聚焦復健場域高頻率皮膚與設備接觸的感染危機，透過實證醫 學剖析手部衛生執行的臨床痛點及落實的重要性，同時引入「精準手部衛 生」及AI/數位化監控手部衛生遵從性/正確性之概念，期能形塑物理治療 師知行合一之洗手職場文化，全面達到安全復健的使命。 二、上課時間：約50分鐘，請報名錄取者於116年1月1日至1月31日之 間，自行安排時間上網參加線上課程並完成課後測驗。 三、上課方式：此為",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:38:07+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": [
         {
           "id": "4d8e0e39e0ee",
@@ -7648,7 +7841,7 @@
       "summary": "本課程聚焦復健場域高頻率皮膚與設備接觸的感染危機，透過實證醫學剖析手部衛生執行的臨床痛點及落實的重要性，同時引入「精準手部衛生」及AI/數位化監控手部衛生遵從性/正確性之概念，期能形塑物理治療師知行合一之洗手職場文化，全面達到安全復健的使命。 三、上課時間：約50分鐘，請報名錄取者於11 6 年1月1日至1月31日之間，自行安排時間上網參加線上課程並完成課後測驗。 四、上課方式： 此為預錄式網路繼",
       "published_at": "",
       "first_seen_at": "2026-12-11T08:34:54+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": [
         {
           "id": "4d8e0e39e0ee",
@@ -7724,7 +7917,7 @@
       "summary": "「改造大腦」 已是未來復健治療與運動訓練的新趨勢，透過重設與矯正 (Reset and Correct) 大腦功能，可以達到提升運動控制能力 (Motor control) 、平衡身體張力、促進生理系統功能，強化運動表現、預防運動傷害等多重目的。在所有「大腦改造技術」中，動態神經肌肉穩定術 (Dynamic Neuromuscular Stabilization, DNS) 無疑是最重要的技術。 ",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:47+08:00",
-      "last_seen_at": "2026-12-11T09:57:02+08:00",
+      "last_seen_at": "2026-12-11T11:46:36+08:00",
       "related_sources": []
     },
     {
@@ -7781,7 +7974,7 @@
       "summary": "由 宏恩醫療財團法人宏恩綜合醫院復健科 主辦（收錄自復健醫學會跨專業活動公告，PT 積分認定詳見簡章）。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:57:04+08:00",
-      "last_seen_at": "2026-12-11T09:57:04+08:00",
+      "last_seen_at": "2026-12-11T11:46:40+08:00",
       "related_sources": []
     },
     {
@@ -7839,7 +8032,7 @@
       "summary": "藍海學苑專業實務課程（台北場）",
       "published_at": "",
       "first_seen_at": "2026-12-11T08:35:02+08:00",
-      "last_seen_at": "2026-12-11T09:57:02+08:00",
+      "last_seen_at": "2026-12-11T11:46:38+08:00",
       "related_sources": []
     },
     {
@@ -7897,7 +8090,7 @@
       "summary": "後天性成人吶語症（Dysarthria）與言語失用症（Apraxia of Speech, AOS）為神經系統受損後常見的運動言語障礙。患者常因構音失調或言語動作規劃困難，深陷社交與日常溝通的困境。臨床上，如何精準的區分診斷並釐清不同病因下的核心障礙，是提升臨床實務解決能力的關鍵。 本工作坊特邀 李瑜真語言治療師 親臨授課，課程規劃從臨床個案評估的框架，到常見的個案類別介入分析，以及實際臨床問題的",
       "published_at": "",
       "first_seen_at": "2026-12-11T08:35:02+08:00",
-      "last_seen_at": "2026-12-11T09:57:02+08:00",
+      "last_seen_at": "2026-12-11T11:46:38+08:00",
       "related_sources": []
     },
     {
@@ -7952,7 +8145,7 @@
       "summary": "",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:44+08:00",
-      "last_seen_at": "2026-12-11T09:56:58+08:00",
+      "last_seen_at": "2026-12-11T11:46:35+08:00",
       "related_sources": []
     },
     {
@@ -8009,7 +8202,7 @@
       "summary": "",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:38:07+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": []
     },
     {
@@ -8066,7 +8259,7 @@
       "summary": "沒有任何基礎也可以來參加，講師會從肌肉的解剖學講起，兩天的肌內效貼紮實作課程學什麼：認識肌內效貼布和身體的主要肌肉群，實地練習貼紮方式及了解貼紮原因，研習完小測試，通過後會頒發中華肌內效協會的『認證證書』",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:56:55+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:31+08:00",
       "related_sources": []
     },
     {
@@ -8124,7 +8317,7 @@
       "summary": "走路，是除了呼吸與進食外最重要的人體動作，讓我們獲得移動的自由。然而在現代的生活型態之下，許多人開始慢慢地失去了這項能力，或者更精準的說，失去了執行最基礎走路模式的能力。 步態的分析，同時包含了全身性的活動以及各個平面上的動作，因此光從走路姿勢我們就可以獲得許多有用的資訊；然而另一方面，過大的資訊量帶來的問題就是分析難度的上升，所以如何能有效地針對這麼多的訊息進行有效的處理是一大挑戰。 步態分析I",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:42+08:00",
-      "last_seen_at": "2026-12-11T09:56:56+08:00",
+      "last_seen_at": "2026-12-11T11:46:32+08:00",
       "related_sources": []
     },
     {
@@ -8179,7 +8372,7 @@
       "summary": "面對陌生的醫療環境與治療過程，孩子往往難以用言語表達內心的焦慮與不安。本工作坊以「兒童 友善醫療」為核心，集結「藝術治療」、「音樂治療」與「舞蹈動作治療」三大創造性藝術治療師資 陣容，帶領學員從孩子的視角出發，重新看見藝術媒材在臨床照護中的療癒力量。透過專題總論與 三場沉浸式實作工作坊的輪替體驗，讓每一位參與者在創作、節奏與肢體律動中，親身感受藝術如 何撫平病童的醫療恐懼、建立醫病信任，",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:38:07+08:00",
-      "last_seen_at": "2026-12-11T09:57:05+08:00",
+      "last_seen_at": "2026-12-11T11:46:41+08:00",
       "related_sources": []
     },
     {
@@ -8238,7 +8431,7 @@
       "summary": "課程日期：115年12月19(六)09:30 至 下午16:30 課程地點： 生生優動學院教室(台北市中正區福州街10號2F) 物理治療師繼續教育學分：6學分 主辦單位：臺灣功能性動作健康促進協會、生生優動學院 報名資格: 物理治療師及醫師(其他對象若有興趣，請聯繫生生優動學院) 招收名額：20位(額滿為止) 課程介紹：懷孕與產後婦女因身體賀爾蒙改變及疾速的身體變化，容易有肌肉",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:50+08:00",
-      "last_seen_at": "2026-12-11T09:57:00+08:00",
+      "last_seen_at": "2026-12-11T11:46:35+08:00",
       "related_sources": []
     },
     {
@@ -8295,7 +8488,7 @@
       "summary": "由 台灣運動醫學學會 主辦（收錄自復健醫學會跨專業活動公告，PT 積分認定詳見簡章）。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:57:04+08:00",
-      "last_seen_at": "2026-12-11T09:57:04+08:00",
+      "last_seen_at": "2026-12-11T11:46:40+08:00",
       "related_sources": []
     },
     {
@@ -8352,7 +8545,7 @@
       "summary": "可合購NHE (運動按摩放鬆師+SCM 運動拔罐放鬆師)：",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:56:55+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:31+08:00",
       "related_sources": []
     },
     {
@@ -8411,7 +8604,7 @@
       "summary": "臨床上常見的中樞神經疾患、兒童個案，因其特殊的病理機轉、特性與病程進展皆可能有不同的臨床表徵與影響。治療介入方式除了思考改善其疾病本身造成的功能問題，如移行轉位、動作協調、感覺異常、日常生活等，也須衡量其他可能影響的因素，如循環、代謝、皮膚等系統性問題。因此在介入處置上需要運用搭配多種介入方式，以期達到患者最大功能提升。 肌能系貼紮技術 是使用不含藥物的彈性貼布進行介入，其核心觀念是藉由貼布的力學",
       "published_at": "",
       "first_seen_at": "2026-12-11T08:35:02+08:00",
-      "last_seen_at": "2026-12-11T09:57:02+08:00",
+      "last_seen_at": "2026-12-11T11:46:38+08:00",
       "related_sources": []
     },
     {
@@ -8469,7 +8662,7 @@
       "summary": "肌筋膜疼痛的臨床處理，不應只針對有症狀的痛點進行處理，更重要的是透過系統性評估與臨床推理，釐清疼痛來源，並建立具目的性的治療策略，才能有效解除反覆發生的緊繃與疼痛問題。 本次課程特別邀請 歐首物理治療所 胡世銓院長，胡院長將分享他從業多年來對肌筋膜系統、解剖學以及肌動學的研究心得，引導學員進行症狀痛點與肌筋膜系統間深度的鑑別診斷，並以肌筋膜治療的臨床應用為核心，從最常見的上肢、下肢問題，延伸介紹治",
       "published_at": "",
       "first_seen_at": "2026-12-11T08:35:02+08:00",
-      "last_seen_at": "2026-12-11T09:57:02+08:00",
+      "last_seen_at": "2026-12-11T11:46:38+08:00",
       "related_sources": [
         {
           "id": "fa3f03a03f0f",
@@ -8533,7 +8726,7 @@
       "summary": "由 宏恩醫療財團法人宏恩綜合醫院復健科 主辦（收錄自復健醫學會跨專業活動公告，PT 積分認定詳見簡章）。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:57:04+08:00",
-      "last_seen_at": "2026-12-11T09:57:04+08:00",
+      "last_seen_at": "2026-12-11T11:46:40+08:00",
       "related_sources": [
         {
           "id": "03f8c829319e",
@@ -8595,7 +8788,7 @@
       "summary": "",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:38:07+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": []
     },
     {
@@ -8652,7 +8845,7 @@
       "summary": "沒有任何基礎也可以來參加，講師會從肌肉的解剖學講起，兩天的肌內效貼紮實作課程學什麼：認識肌內效貼布和身體的主要肌肉群，實地練習貼紮方式及了解貼紮原因，研習完小測試，通過後會頒發中華肌內效協會的『認證證書』",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:56:55+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:31+08:00",
       "related_sources": []
     },
     {
@@ -8710,63 +8903,7 @@
       "summary": "振動刺激 緣起於古羅馬時代，近幾年來有越來越多人與不同族群，大量地運用在 筋膜放鬆、緊繃舒緩、疼痛緩解與促進運動表現 等領域。雖然振動刺激對於人體的作用廣泛，但是其原理與相關研究，則較少統整性的資料。針對不同的效益目的，其背後的 生理機制 是什麼？實際操作時，該如何 調整參數與操作技巧 ？在臨床應用時，又如何 與其它治療相互配合 ，以達到最佳的治療效果？本課程集結不同專業的臨床經驗與手法，並整合不",
       "published_at": "",
       "first_seen_at": "2026-12-11T08:35:02+08:00",
-      "last_seen_at": "2026-12-11T09:57:02+08:00",
-      "related_sources": []
-    },
-    {
-      "id": "9e0f32bcf39e",
-      "source_id": "tmsa",
-      "source_name": "動作專家協會 TMSA",
-      "source_type": "academy",
-      "kind": "course",
-      "title": "TMJ初階顳顎關節評估與介入【台北場】",
-      "url": "https://www.tmsa-taiwan.com/class_page.php?id=329",
-      "course_code": "",
-      "brochure_url": "",
-      "event_date": "2026-12-12",
-      "event_end_date": "2026-12-12",
-      "date_text": "2026/12/12",
-      "reg_start_date": "",
-      "reg_end_date": "",
-      "reg_status": "open",
-      "location_raw": "台灣動作專家協會",
-      "location_tags": [
-        "taipei"
-      ],
-      "price_raw": "NT$ 13,000 ~ 14,000",
-      "price_min": 13000,
-      "price_member_free": false,
-      "is_free": false,
-      "credits": {
-        "pt_total": null,
-        "pt_pro": null,
-        "pt_quality": null,
-        "pt_ethics": null,
-        "pt_law": null,
-        "ltc_points": null,
-        "has_pt_credit": true,
-        "has_mandatory_category": false,
-        "has_ltc_credit": false,
-        "is_online_ce": false,
-        "credit_text": "物理治療學分"
-      },
-      "eligibility": {
-        "doctor_only": false,
-        "student_ok": false,
-        "pt_target": true,
-        "note": ""
-      },
-      "domains": [
-        "tmj_foot",
-        "ortho"
-      ],
-      "methods": [],
-      "lecturer": "劉育銓--物理治療師",
-      "organizer": "動作專家協會 TMSA",
-      "summary": "顳顎關節扮演一個重要的中樞角色，鏈接我們的下頷骨及頭顱，在日常生活中，不管進行講話或進食的活動時，皆需要將嘴巴打開，此時顳顎關節則要進行滑動及轉動的動作，以及周圍的肌肉鍊，如：顳肌、咬肌、翼內肌、翼外肌……等皆要出來幫忙運作，同時關節中的關節盤進行潤滑的動作，協助整個動作完美的運行。但常常天公不作美，有時因為一個哈欠導致 顳顎關節脫臼或者因很愛咀嚼口香糖或珍珠而導致顳顎關節使用過多，進而使顳顎關節",
-      "published_at": "",
-      "first_seen_at": "2026-12-11T09:09:42+08:00",
-      "last_seen_at": "2026-12-11T09:56:56+08:00",
+      "last_seen_at": "2026-12-11T11:46:38+08:00",
       "related_sources": []
     },
     {
@@ -8825,7 +8962,7 @@
       "summary": "先了解(筋膜)、(肌肉)在緊繃沾黏的情況下，會造成運動表現下降、關節活動受限、動作不協調、穩定性變差…等影響身體的狀況與運動效能。再透過 Feedback Fasical Tools 利用每隻 fasical tools 搭配各種手法、主動動作、擺位與伸展等技巧來去改善筋膜緊繃、沾黏、關節活動度受限等問題，及學習現代運動科學最重要的一環<恢復系統>，而藉由徒手運動按摩來了解{解",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:56:55+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:31+08:00",
       "related_sources": []
     },
     {
@@ -8883,7 +9020,7 @@
       "summary": "",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:44+08:00",
-      "last_seen_at": "2026-12-11T09:56:58+08:00",
+      "last_seen_at": "2026-12-11T11:46:35+08:00",
       "related_sources": []
     },
     {
@@ -8940,7 +9077,7 @@
       "summary": "【課程大綱】 Outline 【課程資訊】 Course information 課程編碼 Course Code: PAKP1 報名起始日 Registration start date： 2026-10-24 報名截止日 Registration deadline： 2026-12-06 報名費： 1,000 元(新台幣New Taiwan Dollar) 簡章下載 Download Flye",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:52+08:00",
-      "last_seen_at": "2026-12-11T09:57:07+08:00",
+      "last_seen_at": "2026-12-11T11:46:41+08:00",
       "related_sources": []
     },
     {
@@ -8998,7 +9135,7 @@
       "summary": "筋膜放鬆是一個關鍵的自我護理技術，對於跑者或健身者而言，都是提升運動表現、加速恢復和預防受傷的重要組成部分。定期實施筋膜放鬆能夠幫助運動者在激烈的訓練中保持最佳狀態，持續進步。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:56:55+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:31+08:00",
       "related_sources": []
     },
     {
@@ -9053,7 +9190,7 @@
       "summary": "📣【增稠劑如何幫助高齡吞嚥困難者工作坊】 如何正確使用增稠劑，讓高齡吞嚥困難者吃得更安全、更安心？ 本次工作坊從「吞嚥困難、IDDSI」到「增稠劑實際應用」，並安排質地調配實作與小組情境討論，帶您將專業知識真正運用於照護現場！ 📅 12/5（六）13:00–18:00 📍 林口長庚國際會議中心2樓簡報室（桃園市龜山區復興街7號） 👥 限額48名，額滿採候補 📜 申請相關繼續教育",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:38:08+08:00",
-      "last_seen_at": "2026-12-11T09:57:09+08:00",
+      "last_seen_at": "2026-12-11T11:46:45+08:00",
       "related_sources": []
     },
     {
@@ -9110,7 +9247,7 @@
       "summary": "本課程由法學博士紀博倫老師主講，聚焦於「職業安全衛生法」近期重大修正後，醫療機構必須採取的關鍵因應作為。隨著醫療環境高度專業化、風險多元化，法規更新不僅提升雇主責任，也強化醫療人員的安全保障。本課程將以最新修法內容為核心，解析醫療院所常見的職安風險、主管機關檢查重點，以及未符合法規可能面臨的法律責任。 課程內容涵蓋：醫療機構必備的職安管理制度、危害辨識與風險評估流程、勞工作業安全指引、教",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:38:07+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": [
         {
           "id": "cbb78a8769ec",
@@ -9184,7 +9321,7 @@
       "summary": "讀書會日期 ：115年12月3日(四)19:00 至 20:30(請預留30分鐘的彈性結束時間) 讀書會地點 ： 實體場：生生優動學院教室(台北市中正區福州街10號2F) 直播場：Google Meet會議室，直播連結將於課前 14 日寄發。 主辦單位 ：生生優動學院 報名資格： 對讀書會主題有興趣之物理治療師 讀書會介紹： 病人一坐下來說：「我的肩膀痛兩個月了。」身為物理治療",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:50+08:00",
-      "last_seen_at": "2026-12-11T09:57:00+08:00",
+      "last_seen_at": "2026-12-11T11:46:35+08:00",
       "related_sources": []
     },
     {
@@ -9243,7 +9380,7 @@
       "summary": "課程時間：115年12月3日(四)09:30 至 16:30 課程地點： 生生優動學院教室(台北市中正區福州街10號2F) 物理治療師繼續教育學分：6學分 (申請中) 主辦單位：臺灣創新健康照護協會、生生優動學院 報名資格: 物理治療師 招收名額：25位(額滿為止) 課程介紹：劍橋大學工程學教授、動作控制研究者 Daniel Wolpert 有一句話:“We have a br",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:50+08:00",
-      "last_seen_at": "2026-12-11T09:57:00+08:00",
+      "last_seen_at": "2026-12-11T11:46:35+08:00",
       "related_sources": []
     },
     {
@@ -9300,7 +9437,7 @@
       "summary": "高齡醫療、肌少衰弱與整合照護學術研討會與季會課程。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:57:09+08:00",
-      "last_seen_at": "2026-12-11T09:57:09+08:00",
+      "last_seen_at": "2026-12-11T11:46:45+08:00",
       "related_sources": []
     },
     {
@@ -9357,7 +9494,7 @@
       "summary": "",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:38:07+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": [
         {
           "id": "cbb78a8769ec",
@@ -9433,7 +9570,7 @@
       "summary": "本課程由法學博士紀博倫老師主講，聚焦於「職業安全衛生法」近期重大修正後，醫療機構必須採取的關鍵因應作為。隨著醫療環境高度專業化、風險多元化，法規更新不僅提升雇主責任，也強化醫療人員的安全保障。本課程將以最新修法內容為核心，解析醫療院所常見的職安風險、主管機關檢查重點，以及未符合法規可能面臨的法律責任。 課程內容涵蓋：醫療機構必備的職安管理制度、危害辨識與風險評估流程、勞工作業安全指引、教育訓練規範",
       "published_at": "",
       "first_seen_at": "2026-12-11T08:34:54+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": [
         {
           "id": "cbb78a8769ec",
@@ -9507,7 +9644,7 @@
       "summary": "協助醫療專業人員理解醫療與教育評估在目的、內容、判定方式及結果運用上 的差異。醫療評估著重兒童發展、診斷、功能限制及治療需求；教育評估則關注其 對學習、參與、適應及特殊教育需求的影響，兩者相關但不能相互取代。課程並介 紹 IEP 個別化教育計畫會議規定、參與成員、會前準備、能力現況、需求討論、年 度目標、支持服務、會議決議及後續追蹤，說明如何將醫療評估結果轉化為具體、 功能性且可執行的建",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:38:07+08:00",
-      "last_seen_at": "2026-12-11T09:57:05+08:00",
+      "last_seen_at": "2026-12-11T11:46:41+08:00",
       "related_sources": []
     },
     {
@@ -9565,7 +9702,7 @@
       "summary": "日本專家來台授課｜支持「由口進食」的進食支持實務與體系建構 高齡者「吃不下、吃不夠、吃不安全」，該如何從照護現場真正改善？ 台灣咀嚼吞嚥障礙醫學學會特別邀請日本專家 芳村直美老師（Naomi Yoshimura） 來台，分享日本臨床與照護現場的進食支持經驗，從 「跨專業x營業x進食支援」 三大面向，帶領學員建立安全、舒適且可持續的「由口進食」支持模式。 🔹 建立進食支持體系 從",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:38:08+08:00",
-      "last_seen_at": "2026-12-11T09:57:09+08:00",
+      "last_seen_at": "2026-12-11T11:46:45+08:00",
       "related_sources": []
     },
     {
@@ -9623,7 +9760,7 @@
       "summary": "介紹學齡前幼兒語言理解、表達與溝通互動的發展歷程，說 明日常觀察、語言篩檢與專業評估，並練習辨識需進一步關注的表現及記錄方式。課 程示範跟隨幼兒興趣、等待回應、擴展語句、提供選擇及共讀等技巧，協助教保員將 語言促進策略融入遊戲與生活作息，並介紹與家長溝通及轉介的原則。發展遲緩個案之初篩轉介、臨床評估及通報課程會由講 0-3 歲， 3-6 歲兒童整體發展圖 像，以個案觀察方式引導參與課程臨",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:38:07+08:00",
-      "last_seen_at": "2026-12-11T09:57:05+08:00",
+      "last_seen_at": "2026-12-11T11:46:41+08:00",
       "related_sources": []
     },
     {
@@ -9681,7 +9818,7 @@
       "summary": "1. 熟悉兒童肌肉骨骼超音波的特有構造與常見檢查部位 2. 熟悉兒童肌肉骨骼常見疾病及其影像特徵 3. 實際操作並掌握兒童肌肉骨骼超音波之常見檢查部位 4. 瞭解如何將超音波檢查應用於臨床評估與診斷 二、課程日期： 115 年 12 月 19 三、講師 : 林家瑋醫師 - 臺大醫院 復健部 主治醫師 楊舒媚醫師 - 臺大醫院 復健部 主治醫師 劉怡均醫師 - 國泰綜合醫院 復健科 主治醫",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:38:07+08:00",
-      "last_seen_at": "2026-12-11T09:57:05+08:00",
+      "last_seen_at": "2026-12-11T11:46:41+08:00",
       "related_sources": []
     },
     {
@@ -9737,7 +9874,7 @@
       "summary": "阻塞型睡眠呼吸中止症（ Obstructive Sleep Apnea Syndrome, OSAS ）為常見的睡眠 呼吸障礙疾病，可能影響患者的睡眠品質、日常生活及整體健康。本次課程將由耳 鼻喉科醫師及語言治療師共同分享，介紹 OSAS 的臨床表現、診斷評估及常見治療 方式，並說明手術適應症、術前評估、手術治療及術後照護等相關內容。此外，針 對 OSAS 術後可能出現的吞嚥、發聲、共鳴",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:38:07+08:00",
-      "last_seen_at": "2026-12-11T09:57:05+08:00",
+      "last_seen_at": "2026-12-11T11:46:41+08:00",
       "related_sources": []
     },
     {
@@ -9794,7 +9931,7 @@
       "summary": "台灣腦中風學會跨專業學術研討會與臨床照護活動。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:57:08+08:00",
-      "last_seen_at": "2026-12-11T09:57:08+08:00",
+      "last_seen_at": "2026-12-11T11:46:42+08:00",
       "related_sources": []
     },
     {
@@ -9853,7 +9990,7 @@
       "summary": "本課程將從兒童姿勢與動作品質的臨床觀察出發，探討姿勢控制、動作控制 與體適能之間的關聯，並結合兒童常見動作表現與臨床案例，說明如何從評 估結果進行臨床推理與介入目標設定。課程進一步介紹如何將肌力、肌耐 力、平衡、協調及動作控制等體適能元素融入功能性活動與遊戲，並透過姿 勢引導、活動調整及實務演練，提升兒童參與活動與動作品質。 二、課程日期： 115 年 11 月 22 日 09:0O 至",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:38:07+08:00",
-      "last_seen_at": "2026-12-11T09:57:05+08:00",
+      "last_seen_at": "2026-12-11T11:46:41+08:00",
       "related_sources": []
     },
     {
@@ -9910,66 +10047,7 @@
       "summary": "",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:38:07+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
-      "related_sources": []
-    },
-    {
-      "id": "bedb9ff110f2",
-      "source_id": "tifar",
-      "source_name": "宏甫 TIFAR",
-      "source_type": "academy",
-      "kind": "course",
-      "title": "Counterstrain拮抗鬆弛術基礎班_2026.11.22，台北(日)",
-      "url": "https://www.fascia.com.tw/register_detail.php?nwno=658",
-      "course_code": "",
-      "brochure_url": "https://www.fascia.com.tw/upload/register/download_658_179073781350.pdf",
-      "event_date": "2026-11-22",
-      "event_end_date": "2026-11-22",
-      "date_text": "2026.11.22",
-      "reg_start_date": "",
-      "reg_end_date": "",
-      "reg_status": "open",
-      "location_raw": "台北市松山區南京東路三段259號11樓",
-      "location_tags": [
-        "taipei"
-      ],
-      "price_raw": "",
-      "price_min": null,
-      "price_member_free": false,
-      "is_free": false,
-      "credits": {
-        "pt_total": null,
-        "pt_pro": null,
-        "pt_quality": null,
-        "pt_ethics": null,
-        "pt_law": null,
-        "ltc_points": null,
-        "has_pt_credit": false,
-        "has_mandatory_category": false,
-        "has_ltc_credit": false,
-        "is_online_ce": false,
-        "credit_text": ""
-      },
-      "eligibility": {
-        "doctor_only": false,
-        "student_ok": false,
-        "pt_target": true,
-        "note": ""
-      },
-      "domains": [
-        "neuro",
-        "sports"
-      ],
-      "methods": [
-        "education_mgmt",
-        "taping"
-      ],
-      "lecturer": "蕭宏裕 物理治療師",
-      "organizer": "宏甫顧問有限公司、台灣復健發展學會",
-      "summary": "●課程大要 拮抗鬆弛術基礎班(Basic Strain Counterstrain)是為推廣拮抗鬆弛術，讓更多人感受90秒解除疼痛的震撼，蕭宏裕治療師將舉辦SCS基礎課班。蕭老師不僅是「拮抗鬆弛術」的譯者，更是將SCS引進亞洲的先驅。從2016年起，蕭老師伴隨Randall Kusunose的每一場講習，是最能傳達SCS精神與精髓的弟子。本課程精彩內容包括如何在90秒內治療梨狀肌、網球肘、板機指、",
-      "published_at": "",
-      "first_seen_at": "2026-12-11T09:09:54+08:00",
-      "last_seen_at": "2026-12-11T09:57:09+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": []
     },
     {
@@ -10024,7 +10102,7 @@
       "summary": "高齡醫療、肌少衰弱與整合照護學術研討會與季會課程。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:57:09+08:00",
-      "last_seen_at": "2026-12-11T09:57:09+08:00",
+      "last_seen_at": "2026-12-11T11:46:45+08:00",
       "related_sources": []
     },
     {
@@ -10081,7 +10159,7 @@
       "summary": "",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:38:07+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": []
     },
     {
@@ -10139,7 +10217,65 @@
       "summary": "課程時間：115年11月21日(六) 09:30 至 16:30 課程地點：獵鷹工作室(高雄市小港區漢民路616號3樓) 物理治療師繼續教育學分：6學分 運動防護員繼續教育時數：5小時 主辦單位：臺灣創新健康照護協會、生生優動學院 報名資格: 物理治療師、運動防護員、運動按摩師、醫師、運動員、運動教練等對運動醫學有興趣之人士 招收名額：25位(額滿為止) 課程介紹：TRX 懸吊",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:50+08:00",
-      "last_seen_at": "2026-12-11T09:57:00+08:00",
+      "last_seen_at": "2026-12-11T11:46:35+08:00",
+      "related_sources": []
+    },
+    {
+      "id": "8a9c74c3f39b",
+      "source_id": "lta_empower",
+      "source_name": "LTA 邏輯思考策略／癒健",
+      "source_type": "academy",
+      "kind": "course",
+      "title": "Logical Thinking Approach(LTA)® -Lumbopelvic Region（台北加開場）",
+      "url": "https://allevents.in/taipei/logical-thinking-approachlta-lumbopelvic-region（台北加開場）/200030813571923",
+      "course_code": "",
+      "brochure_url": "",
+      "event_date": "2026-11-21",
+      "event_end_date": "2026-11-21",
+      "date_text": "2026-11-21",
+      "reg_start_date": "",
+      "reg_end_date": "",
+      "reg_status": "open",
+      "location_raw": "癒健物理治療所 Empower Physiotherapy Clinic",
+      "location_tags": [
+        "taipei"
+      ],
+      "price_raw": "",
+      "price_min": null,
+      "price_member_free": false,
+      "is_free": false,
+      "credits": {
+        "pt_total": null,
+        "pt_pro": null,
+        "pt_quality": null,
+        "pt_ethics": null,
+        "pt_law": null,
+        "ltc_points": null,
+        "has_pt_credit": false,
+        "has_mandatory_category": false,
+        "has_ltc_credit": false,
+        "is_online_ce": false,
+        "credit_text": ""
+      },
+      "eligibility": {
+        "doctor_only": false,
+        "student_ok": false,
+        "pt_target": true,
+        "note": ""
+      },
+      "domains": [
+        "ortho"
+      ],
+      "methods": [
+        "manual",
+        "exercise"
+      ],
+      "lecturer": "楊宛青物理治療師／LTA 講師群",
+      "organizer": "邏輯思考策略 LTA®／癒健物理治療所",
+      "summary": "由癒健物理治療所楊宛青院長創辦之 LTA® 臨床推理、鑑別診斷與國際認證課程（LTA 大腦極限基地）。",
+      "published_at": "",
+      "first_seen_at": "2026-12-11T11:46:30+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": []
     },
     {
@@ -10198,7 +10334,7 @@
       "summary": "Counterstrain拮抗鬆弛術基礎課程，是為推廣拮抗鬆弛術，讓更多人感受90秒解除疼痛的震撼，蕭宏裕治療師自2018年已經持續5年辦理Counterstrain拮抗鬆弛術基礎課班。蕭老師不僅是「拮抗鬆弛術」的譯者，更是將Counterstrain引進亞洲的先驅。從2016年起至今，蕭老師伴隨Randall Kusunose在亞洲的每一場講習，是最能傳達Counterstrain拮抗鬆弛術精神",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:53+08:00",
-      "last_seen_at": "2026-12-11T09:57:08+08:00",
+      "last_seen_at": "2026-12-11T11:46:42+08:00",
       "related_sources": []
     },
     {
@@ -10256,7 +10392,7 @@
       "summary": "讀書會日期 ：115年11月19日(四)19:00 至 20:30 讀書會地點 ： 實體場：生生優動學院教室(台北市中正區福州街10號2F) 直播場：Google Meet會議室，直播連結將於課前 14 日寄發。 主辦單位 ：生生優動學院 報名資格： 對讀書會主題有興趣之物理治療師 讀書會介紹： 在臨床工作中，我們經常遇到「腫」——可能是骨科術後、急性創傷、癌症治療後，或是長期",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:50+08:00",
-      "last_seen_at": "2026-12-11T09:57:00+08:00",
+      "last_seen_at": "2026-12-11T11:46:35+08:00",
       "related_sources": []
     },
     {
@@ -10312,7 +10448,7 @@
       "summary": "開始時間：13:00 ~ 結束時間：16:30 115 年度臺灣早期療育學會工作坊議程表 工作坊名稱: 守護兒童「高」成長-實戰篇：以家庭為中心的運動處方工作坊 活動日期: 民國 115 年 11 月 14 日 (六) 下午 13:00-16:30 活動地點: 台大景福館一樓會議廳 指導單位: 教育部大學社會責任推動中心、 衛生福利部國民健康署 主辦單位:",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:38:08+08:00",
-      "last_seen_at": "2026-12-11T09:57:05+08:00",
+      "last_seen_at": "2026-12-11T11:46:42+08:00",
       "related_sources": []
     },
     {
@@ -10368,7 +10504,7 @@
       "summary": "",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:38:07+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": []
     },
     {
@@ -10423,7 +10559,7 @@
       "summary": "壹、工作坊介紹｜Workshop Introduction 這場 自律神經反應測試(Autonomic Response Testing, A.R.T.®)1 & 2 初階與中階培訓課程，將帶領你一步步學會如何熟練運用 A.R.T. 技術進行測試，透過指導練習與實作修正，全面提升你的治療與診斷能力。這是一場密集式的工作坊，特別為初學者與已修過 A.R.T. 課程或正在使用 A.R.T. 的臨床人員",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:53+08:00",
-      "last_seen_at": "2026-12-11T09:57:08+08:00",
+      "last_seen_at": "2026-12-11T11:46:41+08:00",
       "related_sources": []
     },
     {
@@ -10481,7 +10617,7 @@
       "summary": "開始時間：08:30 ~ 結束時間：12:00 115 年度臺灣早期療育學會第四次研討會議程表 研討會名稱 : 3C 世代下以家庭為中心守護策略 — 從腦神經發展到成癮預防的家庭因應之道 研討會 日期 : 民國 115 年 11 月 14 日 ( 六 ) 上午 08:30-12:00 研討會地點 : 台大景福館一樓會議廳 指導單位 : 教育部大學社會責任推",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:38:08+08:00",
-      "last_seen_at": "2026-12-11T09:57:05+08:00",
+      "last_seen_at": "2026-12-11T11:46:42+08:00",
       "related_sources": []
     },
     {
@@ -10538,7 +10674,7 @@
       "summary": "課程日期：115年11月11日(三)至11月12日(四) 09:00至17:00 課程時間：上午09:00 至 下午17:00 課程地點：生生優動學院教室 (台北市中正區福州街10號2F) 物理治療師繼續教育學分：14學分 (申請中) 主辦單位：臺灣創新健康照護協會、生生優動學院 報名資格：物理治療師 招收名額：30位(額滿為止) 課程介紹： This 2-day clinic",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:50+08:00",
-      "last_seen_at": "2026-12-11T09:57:00+08:00",
+      "last_seen_at": "2026-12-11T11:46:35+08:00",
       "related_sources": []
     },
     {
@@ -10595,7 +10731,7 @@
       "summary": "與說明： 為讓治療師以及相關從業人員了解機構中感控、性別、倫理及法規之需求，進而提升其醫療品質，特辦理此課程希望透過講師講解後，了解這些課程對於品質提升以及病人安全之重要性。 此外，並配合各政府機關要求茲列如下：依照醫事人員執業登記及繼續教育辦法要求應每六年接受下列繼續教育之課程積分達一百二十點以上，其中專業品質、專業倫理、專業相關法規，合計至少十二點，其中應包括感染管制及性別議題之課程；超過二十",
       "published_at": "",
       "first_seen_at": "2026-12-11T08:34:54+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": []
     },
     {
@@ -10652,7 +10788,7 @@
       "summary": "",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:38:07+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": []
     },
     {
@@ -10711,7 +10847,7 @@
       "summary": "課程時間：115年11月7日(六)09:30 至16:30 課程地點： 生生優動學院教室(台北市中正區福州街10號2F) 物理治療師繼續教育學分：6學分 (申請中) 主辦單位：臺灣創新健康照護協會、生生優動學院 協辦單位：華碩聯合科技股份有限公司、倍可有限公司 報名資格: 物理治療師及醫師 招收名額：18位(額滿為止) 課程目標 精準掌握小腿與踝關節之基礎超音波掃描技巧與標準化",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:50+08:00",
-      "last_seen_at": "2026-12-11T09:57:00+08:00",
+      "last_seen_at": "2026-12-11T11:46:35+08:00",
       "related_sources": []
     },
     {
@@ -10769,7 +10905,7 @@
       "summary": "",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:38:07+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": [
         {
           "id": "8117858f9686",
@@ -10835,7 +10971,7 @@
       "summary": "本課程為前次課程之延續，以實證為核心，針對人工膝髖關節置換實證物 理治療，結合國際指引與第一線實務，帶領學員建立從術前到社區的完整照護 路徑，並理解每項介入「為什麼這樣做、證據到什麼程度」。涵蓋五大主軸： 1.術前評估與預備性訓練：以 TUG、30 秒坐站、KOOS 等工具評估，搭配 實證運動處方（TKA 五大核心運動、THA 床上運動），並說明術前訓 練的助益與侷限。 2.急性期與住院",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:38:07+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": [
         {
           "id": "1ce0bef4574f",
@@ -10897,7 +11033,7 @@
       "summary": "台灣腦中風學會跨專業學術研討會與臨床照護活動。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:57:08+08:00",
-      "last_seen_at": "2026-12-11T09:57:08+08:00",
+      "last_seen_at": "2026-12-11T11:46:42+08:00",
       "related_sources": []
     },
     {
@@ -10955,7 +11091,7 @@
       "summary": "課程時間：115年10月29日(四)09:30 至 16:30 課程地點： 生生優動學院教室(台北市中正區福州街10號2F) 物理治療師繼續教育學分：6學分 (申請中) 主辦單位：臺灣創新健康照護協會、生生優動學院 報名資格: 物理治療師及醫師 招收名額：20位(額滿為止) 課程介紹：肩關節為人體活動度最高的關節之一，其疼痛與功能障礙常涉及多重結構與動作控制問題。臨床上，許多治",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:50+08:00",
-      "last_seen_at": "2026-12-11T09:57:00+08:00",
+      "last_seen_at": "2026-12-11T11:46:35+08:00",
       "related_sources": []
     },
     {
@@ -11010,7 +11146,7 @@
       "summary": "高齡醫療、肌少衰弱與整合照護學術研討會與季會課程。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:57:09+08:00",
-      "last_seen_at": "2026-12-11T09:57:09+08:00",
+      "last_seen_at": "2026-12-11T11:46:45+08:00",
       "related_sources": []
     },
     {
@@ -11066,7 +11202,7 @@
       "summary": "",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:38:07+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": []
     },
     {
@@ -11125,7 +11261,65 @@
       "summary": "課程時間：115年10月24日(六) 09:30 至 16:30 課程地點： 生生優動學院教室(台北市中正區福州街10號2F) 物理治療師繼續教育學分：6學分 (申請中) 運動防護員繼續教育時數：5-6小時(申請中) 主辦單位：臺灣創新健康照護協會、生生優動學院 報名資格: 物理治療師、運動防護員、運動按摩師、醫師、運動員、運動教練等對運動醫學有興趣之人士 招收名額：25位(額",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:50+08:00",
-      "last_seen_at": "2026-12-11T09:57:00+08:00",
+      "last_seen_at": "2026-12-11T11:46:35+08:00",
+      "related_sources": []
+    },
+    {
+      "id": "e7885e161c0a",
+      "source_id": "lta_empower",
+      "source_name": "LTA 邏輯思考策略／癒健",
+      "source_type": "academy",
+      "kind": "course",
+      "title": "Logical Thinking Approach(LTA)® II 進階課程-高位頸椎相關的頭痛與暈眩物理治療 (台北場）",
+      "url": "https://allevents.in/taipei/logical-thinking-approachlta-ii-進階課程-高位頸椎相關的頭痛與暈眩物理治療-台北場）/200030520140657",
+      "course_code": "",
+      "brochure_url": "",
+      "event_date": "2026-10-24",
+      "event_end_date": "2026-10-24",
+      "date_text": "2026-10-24",
+      "reg_start_date": "",
+      "reg_end_date": "",
+      "reg_status": "open",
+      "location_raw": "癒健物理治療所 Empower Physiotherapy Clinic",
+      "location_tags": [
+        "taipei"
+      ],
+      "price_raw": "",
+      "price_min": null,
+      "price_member_free": false,
+      "is_free": false,
+      "credits": {
+        "pt_total": null,
+        "pt_pro": null,
+        "pt_quality": null,
+        "pt_ethics": null,
+        "pt_law": null,
+        "ltc_points": null,
+        "has_pt_credit": false,
+        "has_mandatory_category": false,
+        "has_ltc_credit": false,
+        "is_online_ce": false,
+        "credit_text": ""
+      },
+      "eligibility": {
+        "doctor_only": false,
+        "student_ok": false,
+        "pt_target": true,
+        "note": ""
+      },
+      "domains": [
+        "ortho"
+      ],
+      "methods": [
+        "manual",
+        "exercise"
+      ],
+      "lecturer": "楊宛青物理治療師／LTA 講師群",
+      "organizer": "邏輯思考策略 LTA®／癒健物理治療所",
+      "summary": "由癒健物理治療所楊宛青院長創辦之 LTA® 臨床推理、鑑別診斷與國際認證課程（LTA 大腦極限基地）。",
+      "published_at": "",
+      "first_seen_at": "2026-12-11T11:46:30+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": []
     },
     {
@@ -11182,7 +11376,7 @@
       "summary": "",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:38:07+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": []
     },
     {
@@ -11240,7 +11434,7 @@
       "summary": "📖【《守護吞嚥力》全民系列講座｜第四講精彩回顧】 從疾病認識吞嚥，也從照護守護每一口 吞嚥，是一件每天都在做的事。 但當疾病改變了吞嚥功能，我們又該如何理解、陪伴與照顧？ ✨ 在第四講中，我們一起從中風、帕金森氏症、失智症等常見疾病出發，認識疾病與吞嚥功能之間的關係，也了解面對不同吞嚥問題時，可以如何提供適當的照護。 謝謝大家一起參與，也謝謝蕭醫師的專業分享，讓吞嚥照護不只是醫",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:38:08+08:00",
-      "last_seen_at": "2026-12-11T09:57:09+08:00",
+      "last_seen_at": "2026-12-11T11:46:45+08:00",
       "related_sources": []
     },
     {
@@ -11298,7 +11492,7 @@
       "summary": "台中市物理治療師公會主辦課程",
       "published_at": "",
       "first_seen_at": "2026-12-11T08:34:54+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": []
     },
     {
@@ -11356,7 +11550,7 @@
       "summary": "讀書會日期 ：115年10月17日(六)09:30 至 12:00 讀書會地點 ： 實體場：生生優動學院教室(台北市中正區福州街10號2F) 直播場：Google Meet會議室，直播連結將於課前 14 日寄發。 主辦單位 ：生生優動學院 報名資格： 對讀書會主題有興趣之物理治療師 讀書會介紹： 義大利筋膜手法（Fascial Manipulation, FM）」是義大利物理治",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:50+08:00",
-      "last_seen_at": "2026-12-11T09:57:00+08:00",
+      "last_seen_at": "2026-12-11T11:46:35+08:00",
       "related_sources": []
     },
     {
@@ -11414,7 +11608,7 @@
       "summary": "課程時間：115年10月17日(六)09:30至16:30 課程地點：Sunday Morning Bar(407臺中市西屯區西屯路二段90-23號4樓) 主辦單位：生生優動學院 報名資格：對貼紮有興趣之一般民眾 招收名額：20位(額滿為止) 課程介紹： 著運動風氣盛行與疫情解封後的活動增加，最近五年國民參與運動的人數年年創造新高，運動更加深入到我們的生活當中，運動傷害也隨之增",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:50+08:00",
-      "last_seen_at": "2026-12-11T09:57:00+08:00",
+      "last_seen_at": "2026-12-11T11:46:35+08:00",
       "related_sources": []
     },
     {
@@ -11471,7 +11665,7 @@
       "summary": "】 在準備文獻報告、個案討論或病患衛教內容等簡報時，最耗我們時間的通常是：資料太多，不知道怎麼整理；內容太專業，不知道怎麼說明；投影片字太多，不知道怎麼視覺化。而且平常臨床工作就很忙，能準備簡報或衛教資料的時間往往十分零碎。本次課程將為你解決上述問題，全方位提升你的簡報實力。 課程中將與你分享完整的簡報實戰框架，包含資料整理、觀眾分析、架構規劃、視覺化、聚焦方法等實用技巧，並說",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:38:07+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": []
     },
     {
@@ -11527,7 +11721,7 @@
       "summary": "",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:38:07+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": []
     },
     {
@@ -11584,7 +11778,7 @@
       "summary": "台灣腦中風學會跨專業學術研討會與臨床照護活動。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:57:08+08:00",
-      "last_seen_at": "2026-12-11T09:57:08+08:00",
+      "last_seen_at": "2026-12-11T11:46:42+08:00",
       "related_sources": []
     },
     {
@@ -11639,7 +11833,7 @@
       "summary": "治療師在臨床工作中，除了提供專業的評估與治療外，經常有機會接觸兒童、青少年及其家庭，因此對於兒少基本權利、照顧安全、保護通報及相關法律規範，亦應具備基本的認識與敏感度。 本課程從《兒童權利公約》（ Convention on the Rights of the Child, CRC ）及我國《兒童及少年福利與權益保障法》出發，介紹禁止歧視、兒童最佳利益、生存及發展權，以及尊重兒少表意權等兒童權利公",
       "published_at": "",
       "first_seen_at": "2026-12-11T08:34:54+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": []
     },
     {
@@ -11696,7 +11890,7 @@
       "summary": "隨著物理治療所經營模式日益多元，除提供專業治療服務外，亦逐漸延伸至對外授課、運動課程、商品販售等不同型態，使治療所面臨的帳務處理及稅務申報問題也更加多樣。若對相關財稅規範不熟悉，或未能隨著營運模式適時調整帳務及申報方式，可能增加補稅、裁罰及經營管理上的風險。 本課程以物理治療所實際經營需求為出發點，從治療所設立與日常營運開始，帶領學員了解應注意的財稅規範及帳務處理重點，並結合國稅局常見查核項目與實",
       "published_at": "",
       "first_seen_at": "2026-12-11T08:34:54+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": []
     },
     {
@@ -11754,7 +11948,7 @@
       "summary": "課程日期：115年10月3日(六)09:30 至16:30 課程地點： Sunday Morning Bar(臺中市西屯區西屯路二段90-23號4樓) 物理治療師繼續教育學分：6學分 (申請中) 主辦單位：臺灣功能性動作健康促進協會、生生優動學院 協辦單位：華碩聯合科技股份有限公司、倍可有限公司 報名資格: 物理治療師及醫師 招收名額：18位(額滿為止) 課程介紹：超音波檢查已",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:50+08:00",
-      "last_seen_at": "2026-12-11T09:57:00+08:00",
+      "last_seen_at": "2026-12-11T11:46:35+08:00",
       "related_sources": []
     },
     {
@@ -11809,7 +12003,7 @@
       "summary": "讀書會日期 ：115年10月1日(四)19:00 至 20:30 讀書會地點 ： 實體場：生生優動學院教室(台北市中正區福州街10號2F) 直播場：Google Meet會議室，直播連結將於課前 14 日寄發。 主辦單位 ：生生優動學院 報名資格： 對讀書會主題有興趣之物理治療師 讀書會介紹： 本次讀書會選讀《Traumatic Scar Tissue Management: ",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:50+08:00",
-      "last_seen_at": "2026-12-11T09:57:00+08:00",
+      "last_seen_at": "2026-12-11T11:46:35+08:00",
       "related_sources": []
     },
     {
@@ -11867,7 +12061,7 @@
       "summary": "",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:38:07+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": [
         {
           "id": "8cfb05661ac8",
@@ -11935,7 +12129,7 @@
       "summary": "相同 ****課程日期、講師及場地如有必要調整，以主辦單位最新公告為準。報名資訊 < 報名費用 > 免費 、有供應午餐 < 認證時數 > 物理治療學分、長照學分申請中 < 報名期間 > 9月9日起開放報名至9月25日或額滿為止 < 錄取名單 > 課前將由「社團法人中華民國物理治療師公會全國聯合會」電子郵件通知 聯絡窗口：物理治療師公會全國聯合會 會務秘書：黃紹寧 電 話：(02",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:38:07+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": []
     },
     {
@@ -11993,7 +12187,7 @@
       "summary": "在台灣邁入超高齡社會、人工關節置換需求快速攀升之際，物理治療於術 前到社區的全程介入，正是患者能否安全且完整恢復功能的關鍵。本課程以實 證為核心，結合國際指引與第一線實務，帶領學員建立從術前到社區的完整照 護路徑，並理解每項介入「為什麼這樣做、證據到什麼程度」。 課程涵蓋五大主軸： 一、術前評估與預備性訓練：以 TUG、30 秒坐站、KOOS 等工具評估，搭配實 證運動處方（TKA 五大",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:38:07+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": [
         {
           "id": "eaf393439b55",
@@ -12057,7 +12251,7 @@
       "summary": "📖【《守護吞嚥力》全民系列講座｜第四講】疾病與吞嚥：中風、帕金森氏症、失智症的吞嚥照護 吃飯，是每天都會做的事。 但當中風、帕金森氏症、失智症等疾病影響吞嚥功能，原本熟悉的「吃飯」，可能變成一件需要重新學習與照護的事。 💡 為什麼生病後開始容易嗆咳？ 💡 為什麼吃東西變慢、含在嘴裡不吞？ 💡 不同疾病造成的吞嚥問題，有什麼不同？ 💡 家人又可以從哪些地方開始協助？ ✨《守護吞嚥",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:38:08+08:00",
-      "last_seen_at": "2026-12-11T09:57:09+08:00",
+      "last_seen_at": "2026-12-11T11:46:45+08:00",
       "related_sources": []
     },
     {
@@ -12116,7 +12310,7 @@
       "summary": "",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:38:07+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": []
     },
     {
@@ -12172,7 +12366,7 @@
       "summary": "・原住民族文化敏感度及能力 ・多元族群文化敏感度及能力 【積分資訊】 ▸ 物理治療師繼續教育積分（申請中） ▸ 長照人員繼續教育積分（申請中） 【報名資訊】 ▸ 報名資格：本會有效會員（已繳清當年度會費） ▸ 課程費用：免費 ▸ 名額限制：100名（額滿為止） ▸ 報名期間： 115年5月7日(中午)12:00 至 6月7日23:59 ▸ 報名連結： https://reurl",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:38:07+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": []
     },
     {
@@ -12230,7 +12424,7 @@
       "summary": "台中市物理治療師公會主辦課程",
       "published_at": "",
       "first_seen_at": "2026-12-11T08:34:54+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": []
     },
     {
@@ -12285,7 +12479,7 @@
       "summary": "",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:38:07+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": []
     },
     {
@@ -12342,7 +12536,7 @@
       "summary": "",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:38:07+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": []
     },
     {
@@ -12401,7 +12595,64 @@
       "summary": "課程時間：115年9月19日(六)09:30 至16:30 課程地點： 生生優動學院教室(台北市中正區福州街10號2F) 物理治療師繼續教育學分：6學分 (申請中) 主辦單位：臺灣創新健康照護協會、生生優動學院 協辦單位：華碩聯合科技股份有限公司、倍可有限公司 報名資格: 物理治療師及醫師 招收名額：18位(額滿為止) 課程目標 精準掌握肘關節與腕關節之基礎超音波掃描技巧與標準",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:50+08:00",
-      "last_seen_at": "2026-12-11T09:57:00+08:00",
+      "last_seen_at": "2026-12-11T11:46:35+08:00",
+      "related_sources": []
+    },
+    {
+      "id": "e70de492099e",
+      "source_id": "tlpta",
+      "source_name": "臺灣長照物治學會 TLPTA",
+      "source_type": "association",
+      "kind": "course",
+      "title": "長照3.0:居家智慧科技輔具實務應用及體驗課程",
+      "url": "https://www.ltcpta.org.tw/product_1719984.html",
+      "course_code": "",
+      "brochure_url": "",
+      "event_date": "2026-09-12",
+      "event_end_date": "2026-09-12",
+      "date_text": "2026-09-12",
+      "reg_start_date": "",
+      "reg_end_date": "",
+      "reg_status": "open",
+      "location_raw": "新北市輔具資源中心(247 新北市蘆洲區仁義里集賢路245號9F)",
+      "location_tags": [
+        "new_taipei"
+      ],
+      "price_raw": "NT$ 800 ~ 1,200",
+      "price_min": 800,
+      "price_member_free": false,
+      "is_free": false,
+      "credits": {
+        "pt_total": null,
+        "pt_pro": null,
+        "pt_quality": null,
+        "pt_ethics": null,
+        "pt_law": null,
+        "ltc_points": null,
+        "has_pt_credit": true,
+        "has_mandatory_category": false,
+        "has_ltc_credit": true,
+        "is_online_ce": false,
+        "credit_text": ""
+      },
+      "eligibility": {
+        "doctor_only": false,
+        "student_ok": false,
+        "pt_target": true,
+        "note": ""
+      },
+      "domains": [
+        "ltc"
+      ],
+      "methods": [
+        "assistive"
+      ],
+      "lecturer": "",
+      "organizer": "社團法人臺灣長期照顧物理治療學會",
+      "summary": "優惠價 NT$ 800 9/12本會與新北市輔具資源中心合辦課程,請上網報名 日期及時間:115年09月12日(星期六)上午08:30報到,09:00 ~ 16:00 上課地點:新北市輔具資源中心(247 新北市蘆洲區仁義里集賢路245號9F) 名額限制:50人 報名費用: ・一般報名費:1,200元(8/25前完成報名繳款享早鳥價800元) ・主辦單位會員報名費:800元 詳",
+      "published_at": "",
+      "first_seen_at": "2026-12-11T11:46:30+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": []
     },
     {
@@ -12456,7 +12707,7 @@
       "summary": "台灣腦中風學會跨專業學術研討會與臨床照護活動。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:57:08+08:00",
-      "last_seen_at": "2026-12-11T09:57:08+08:00",
+      "last_seen_at": "2026-12-11T11:46:42+08:00",
       "related_sources": []
     },
     {
@@ -12511,7 +12762,7 @@
       "summary": "📖 9/1 第三講｜吃得下，也要吃得好——守護長輩的吞嚥力與營養力 前兩場從「認識吞嚥」以及「老化、衰弱與肌少症」出發，第三場將進一步把焦點放在另一個同樣重要的關鍵： 吞嚥力 × 營養力 對長輩來說，能夠吃得下固然重要，但如果因為吞嚥困難、食量減少或飲食選擇受限，導致營養攝取不足，又該怎麼辦？ 第三講特別邀請 👩‍⚕️ 鄭千惠 營養師 新竹台大分院營養室主任 台灣咀嚼吞嚥障礙醫",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:38:08+08:00",
-      "last_seen_at": "2026-12-11T09:57:09+08:00",
+      "last_seen_at": "2026-12-11T11:46:45+08:00",
       "related_sources": []
     },
     {
@@ -12568,7 +12819,7 @@
       "summary": "本次課程特邀王安怡醫師分享「大型活動緊急救護與賽事醫療規劃」，以臨床與實務經驗深入解析大型活動中常見的醫療風險、緊急救護流程與跨團隊協作模式。 課程將介紹如何依活動規模、場地特性與人流動線進行醫療量能配置，並說明賽事醫療站設置、救護動線規劃、通報與轉診機制等核心要點。王醫師亦將以實際案例說明常見運動傷害的現場處置原則，以及醫療團隊如何在高壓環境中維持有效溝通與決策。 本課程將協助物理治療",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:38:07+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": []
     },
     {
@@ -12625,7 +12876,65 @@
       "summary": "台灣腦中風學會跨專業學術研討會與臨床照護活動。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:57:08+08:00",
-      "last_seen_at": "2026-12-11T09:57:08+08:00",
+      "last_seen_at": "2026-12-11T11:46:42+08:00",
+      "related_sources": []
+    },
+    {
+      "id": "1d16d2a94475",
+      "source_id": "lta_empower",
+      "source_name": "LTA 邏輯思考策略／癒健",
+      "source_type": "academy",
+      "kind": "course",
+      "title": "Logical Thinking Approach(LTA)® II 進階課程-下背痛患者：動作控制評估與治療性運動計畫介入",
+      "url": "https://allevents.in/taipei/logical-thinking-approachlta-ii-進階課程-下背痛患者：動作控制評估與治療性運動計畫介入/200029991305201",
+      "course_code": "",
+      "brochure_url": "",
+      "event_date": "2026-08-29",
+      "event_end_date": "2026-08-29",
+      "date_text": "2026-08-29",
+      "reg_start_date": "",
+      "reg_end_date": "",
+      "reg_status": "open",
+      "location_raw": "癒健物理治療所 Empower Physiotherapy Clinic",
+      "location_tags": [
+        "taipei"
+      ],
+      "price_raw": "",
+      "price_min": null,
+      "price_member_free": false,
+      "is_free": false,
+      "credits": {
+        "pt_total": null,
+        "pt_pro": null,
+        "pt_quality": null,
+        "pt_ethics": null,
+        "pt_law": null,
+        "ltc_points": null,
+        "has_pt_credit": false,
+        "has_mandatory_category": false,
+        "has_ltc_credit": false,
+        "is_online_ce": false,
+        "credit_text": ""
+      },
+      "eligibility": {
+        "doctor_only": false,
+        "student_ok": false,
+        "pt_target": true,
+        "note": ""
+      },
+      "domains": [
+        "ortho"
+      ],
+      "methods": [
+        "exercise",
+        "manual"
+      ],
+      "lecturer": "楊宛青物理治療師／LTA 講師群",
+      "organizer": "邏輯思考策略 LTA®／癒健物理治療所",
+      "summary": "由癒健物理治療所楊宛青院長創辦之 LTA® 臨床推理、鑑別診斷與國際認證課程（LTA 大腦極限基地）。",
+      "published_at": "",
+      "first_seen_at": "2026-12-11T11:46:30+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": []
     },
     {
@@ -12682,7 +12991,7 @@
       "summary": "開始時間：09:00 ~ 結束時間：11:00 115 年度 TAEI 臺灣早期療育學會第三次研討會議程表 研討會名稱 : 以家庭為中心的兒童發展評估實務：從診斷判讀到聯合評估報告書品質提升 日期與地點 : 民國 115 年 8 月 22 日 ( 六 ) 上午 09:00-11:00 線上課程 指導單位 : 教育部大學社會責任推動中心 主辦單位 : 臺灣早",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:38:08+08:00",
-      "last_seen_at": "2026-12-11T09:57:05+08:00",
+      "last_seen_at": "2026-12-11T11:46:42+08:00",
       "related_sources": []
     },
     {
@@ -12739,7 +13048,7 @@
       "summary": "各位會員及先進展信好: 超音波被譽為「臨床醫師的第二個聽診器」， 本次由台灣咀嚼吞嚥障礙醫學學會規劃的實作工作坊， 將帶領學員透過專家示範與分組操作， 學習頭頸部重要解剖構造的超音波辨識與臨床應用， 建立吞嚥障礙評估、治療追蹤及介入導引的核心能力。 ♦️課程特色 👉4站輪流實作 × 4大頭頸部重點部位 👉每站40分鐘完整操作練習 👉專家現場示範與即時指導 👉吞嚥障礙評估與治療導",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:38:08+08:00",
-      "last_seen_at": "2026-12-11T09:57:09+08:00",
+      "last_seen_at": "2026-12-11T11:46:45+08:00",
       "related_sources": []
     },
     {
@@ -12794,7 +13103,7 @@
       "summary": "課程日期及主題： 115年8月15日(六)09:30至16:30_馬拉松運動物理治療評估與介入(一) 115年10月31日(六)09:30至16:30_馬拉松運動物理治療評估與介入(二) 115年11月14日(六)09:30至16:30_馬拉松運動物理治療評估與介入(三) 課程地點：生生優動學院教室 (台北市中正區福州街10號2F) 物理治療師繼續教育學分：每堂課程皆為6學分 ",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:50+08:00",
-      "last_seen_at": "2026-12-11T09:57:00+08:00",
+      "last_seen_at": "2026-12-11T11:46:35+08:00",
       "related_sources": []
     },
     {
@@ -12849,7 +13158,7 @@
       "summary": "《守護吞嚥力》全民系列講座 認識吞嚥健康・守護每一餐的幸福 你是否曾發現自己或家人…… 容易嗆咳？ 吃飯變慢？ 食量逐漸變少？ 這些看似日常的小變化，可能與吞嚥功能的改變有關。 吞嚥能力會隨著年齡逐漸改變，及早認識、及早注意，就能更安心地守護自己與家人的每一餐。 《守護吞嚥力》是國內第一本完整介紹吞嚥健康的專書，集結跨領域專家的臨床經驗，從預防、評估、治療到照護，帶領讀者建立正",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:38:08+08:00",
-      "last_seen_at": "2026-12-11T09:57:09+08:00",
+      "last_seen_at": "2026-12-11T11:46:45+08:00",
       "related_sources": []
     },
     {
@@ -12907,7 +13216,7 @@
       "summary": "隨智慧醫療時代來臨，精準科技正全面驅動物理治療的臨床革新。本次課程邀請臺灣大學物理治療學系林居正主任，以「智慧科技在肩關節物理治療之臨床實務整合與應用」為題，剖析如何將傳統物理治療升級為「擴增診所（The Augmented Clinic）」，重新思考肩關節疾病的評估與治療路徑。 肩關節結構複雜，臨床思維需兼顧動態穩定與功能解剖。林主任將結合其科研實證與臨床經驗，從第一線物理治療的實際痛",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:38:07+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": []
     },
     {
@@ -12965,7 +13274,7 @@
       "summary": "詮邦國際專業動作與皮拉提斯國際認證培訓課程（梯次日期詳見報名表單）。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:39:35+08:00",
-      "last_seen_at": "2026-12-11T09:57:03+08:00",
+      "last_seen_at": "2026-12-11T11:46:38+08:00",
       "related_sources": []
     },
     {
@@ -13020,7 +13329,7 @@
       "summary": "台灣動作障礙學會巴金森氏症與神經動作障礙跨專業臨床案例與研討會。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:57:08+08:00",
-      "last_seen_at": "2026-12-11T09:57:08+08:00",
+      "last_seen_at": "2026-12-11T11:46:43+08:00",
       "related_sources": []
     },
     {
@@ -13077,7 +13386,7 @@
       "summary": "詮邦國際專業動作與皮拉提斯國際認證培訓課程（梯次日期詳見報名表單）。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:39:35+08:00",
-      "last_seen_at": "2026-12-11T09:57:03+08:00",
+      "last_seen_at": "2026-12-11T11:46:38+08:00",
       "related_sources": []
     },
     {
@@ -13134,7 +13443,7 @@
       "summary": "台灣動作障礙學會巴金森氏症與神經動作障礙跨專業臨床案例與研討會。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:57:08+08:00",
-      "last_seen_at": "2026-12-11T09:57:08+08:00",
+      "last_seen_at": "2026-12-11T11:46:43+08:00",
       "related_sources": []
     },
     {
@@ -13193,7 +13502,65 @@
       "summary": "隨著超音波技術的普及，影像引導已成為物理治療精準化評估的重要工具。本次特別邀請順新復健科診所院長—徐幼鈞醫師，針對臨床極具挑戰性的「頸部區域」進行深度解說。 徐院長將以臨床實務為核心，深入解析頸部超音波的解剖結構與臨床應用策略。頸部區域解剖複雜，涉及肌肉、神經、血管與筋膜等多層次組織，透過超音波能以動態、即時且高解析度的方式呈現，是物理治療師在評估與治療決策中極具價值的工具。 課程將從頸",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:38:07+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
+      "related_sources": []
+    },
+    {
+      "id": "ca6b80abc74c",
+      "source_id": "lta_empower",
+      "source_name": "LTA 邏輯思考策略／癒健",
+      "source_type": "academy",
+      "kind": "course",
+      "title": "Logical Thinking Approach(LTA)® 運動治療× 現代微創脊椎手術的臨床對話— 從「是否該手術?」到「術後如何帶回功能」的一日整合課程",
+      "url": "https://allevents.in/taipei/logical-thinking-approachlta-運動治療×-現代微創脊椎手術的臨床對話-從「是否該手術」到「術後如何帶回功能」的一日整合課程/200029988517940",
+      "course_code": "",
+      "brochure_url": "",
+      "event_date": "2026-06-28",
+      "event_end_date": "2026-06-28",
+      "date_text": "2026-06-28",
+      "reg_start_date": "",
+      "reg_end_date": "",
+      "reg_status": "open",
+      "location_raw": "癒健物理治療所 Empower Physiotherapy Clinic",
+      "location_tags": [
+        "taipei"
+      ],
+      "price_raw": "",
+      "price_min": null,
+      "price_member_free": false,
+      "is_free": false,
+      "credits": {
+        "pt_total": null,
+        "pt_pro": null,
+        "pt_quality": null,
+        "pt_ethics": null,
+        "pt_law": null,
+        "ltc_points": null,
+        "has_pt_credit": false,
+        "has_mandatory_category": false,
+        "has_ltc_credit": false,
+        "is_online_ce": false,
+        "credit_text": ""
+      },
+      "eligibility": {
+        "doctor_only": false,
+        "student_ok": false,
+        "pt_target": true,
+        "note": ""
+      },
+      "domains": [
+        "ortho"
+      ],
+      "methods": [
+        "exercise",
+        "manual"
+      ],
+      "lecturer": "楊宛青物理治療師／LTA 講師群",
+      "organizer": "邏輯思考策略 LTA®／癒健物理治療所",
+      "summary": "由癒健物理治療所楊宛青院長創辦之 LTA® 臨床推理、鑑別診斷與國際認證課程（LTA 大腦極限基地）。",
+      "published_at": "",
+      "first_seen_at": "2026-12-11T11:46:30+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": []
     },
     {
@@ -13250,7 +13617,7 @@
       "summary": "高齡醫療、肌少衰弱與整合照護學術研討會與季會課程。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:57:09+08:00",
-      "last_seen_at": "2026-12-11T09:57:09+08:00",
+      "last_seen_at": "2026-12-11T11:46:45+08:00",
       "related_sources": []
     },
     {
@@ -13306,7 +13673,7 @@
       "summary": "台灣動作障礙學會巴金森氏症與神經動作障礙跨專業臨床案例與研討會。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:57:08+08:00",
-      "last_seen_at": "2026-12-11T09:57:08+08:00",
+      "last_seen_at": "2026-12-11T11:46:43+08:00",
       "related_sources": []
     },
     {
@@ -13361,7 +13728,7 @@
       "summary": "台灣動作障礙學會巴金森氏症與神經動作障礙跨專業臨床案例與研討會。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:57:08+08:00",
-      "last_seen_at": "2026-12-11T09:57:08+08:00",
+      "last_seen_at": "2026-12-11T11:46:43+08:00",
       "related_sources": []
     },
     {
@@ -13418,7 +13785,65 @@
       "summary": "課程日期及主題： 115年5月23日(六)09:30至16:30_手持式超音波之臨床應用(肩膝) 115年8月29日(六)09:30至16:30_手持式超音波之臨床應用(手腕、手肘、踝關節) 課程地點：生生優動學院教室 (台北市中正區福州街10號2F) 物理治療師繼續教育學分：每堂課程皆為6學分 (申請中) 主辦單位：臺灣創新健康照護協會、生生優動學院 報名資格：物理治療師、醫",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:09:50+08:00",
-      "last_seen_at": "2026-12-11T09:57:00+08:00",
+      "last_seen_at": "2026-12-11T11:46:35+08:00",
+      "related_sources": []
+    },
+    {
+      "id": "32c97f75abab",
+      "source_id": "lta_empower",
+      "source_name": "LTA 邏輯思考策略／癒健",
+      "source_type": "academy",
+      "kind": "course",
+      "title": "Logical Thinking Approach(LTA)® - Thoracic and shoulder region 台北場",
+      "url": "https://allevents.in/taipei/logical-thinking-approachlta-thoracic-and-shoulder-region-台北場/200029990140243",
+      "course_code": "",
+      "brochure_url": "",
+      "event_date": "2026-05-23",
+      "event_end_date": "2026-05-23",
+      "date_text": "2026-05-23",
+      "reg_start_date": "",
+      "reg_end_date": "",
+      "reg_status": "open",
+      "location_raw": "癒健物理治療所 Empower Physiotherapy Clinic",
+      "location_tags": [
+        "taipei"
+      ],
+      "price_raw": "",
+      "price_min": null,
+      "price_member_free": false,
+      "is_free": false,
+      "credits": {
+        "pt_total": null,
+        "pt_pro": null,
+        "pt_quality": null,
+        "pt_ethics": null,
+        "pt_law": null,
+        "ltc_points": null,
+        "has_pt_credit": false,
+        "has_mandatory_category": false,
+        "has_ltc_credit": false,
+        "is_online_ce": false,
+        "credit_text": ""
+      },
+      "eligibility": {
+        "doctor_only": false,
+        "student_ok": false,
+        "pt_target": true,
+        "note": ""
+      },
+      "domains": [
+        "ortho"
+      ],
+      "methods": [
+        "manual",
+        "exercise"
+      ],
+      "lecturer": "楊宛青物理治療師／LTA 講師群",
+      "organizer": "邏輯思考策略 LTA®／癒健物理治療所",
+      "summary": "由癒健物理治療所楊宛青院長創辦之 LTA® 臨床推理、鑑別診斷與國際認證課程（LTA 大腦極限基地）。",
+      "published_at": "",
+      "first_seen_at": "2026-12-11T11:46:30+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": []
     },
     {
@@ -13473,7 +13898,7 @@
       "summary": "台灣動作障礙學會巴金森氏症與神經動作障礙跨專業臨床案例與研討會。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:57:08+08:00",
-      "last_seen_at": "2026-12-11T09:57:08+08:00",
+      "last_seen_at": "2026-12-11T11:46:43+08:00",
       "related_sources": []
     },
     {
@@ -13528,7 +13953,7 @@
       "summary": "台灣動作障礙學會巴金森氏症與神經動作障礙跨專業臨床案例與研討會。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:57:08+08:00",
-      "last_seen_at": "2026-12-11T09:57:08+08:00",
+      "last_seen_at": "2026-12-11T11:46:43+08:00",
       "related_sources": []
     },
     {
@@ -13584,7 +14009,7 @@
       "summary": "開始時間：09:00 ~ 結束時間：11:50 研習時數：2小時 回列表 前往報名 會員登入 繳費查詢",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:38:08+08:00",
-      "last_seen_at": "2026-12-11T09:57:05+08:00",
+      "last_seen_at": "2026-12-11T11:46:42+08:00",
       "related_sources": []
     },
     {
@@ -13641,7 +14066,7 @@
       "summary": "衛福部官方輔具評估人員資格培訓課程（物理治療師為甲類輔具評估人員主要適用對象）。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:57:03+08:00",
-      "last_seen_at": "2026-12-11T09:57:03+08:00",
+      "last_seen_at": "2026-12-11T11:46:40+08:00",
       "related_sources": []
     },
     {
@@ -13698,7 +14123,7 @@
       "summary": "衛福部官方輔具評估人員資格培訓課程（物理治療師為甲類輔具評估人員主要適用對象）。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:57:03+08:00",
-      "last_seen_at": "2026-12-11T09:57:03+08:00",
+      "last_seen_at": "2026-12-11T11:46:40+08:00",
       "related_sources": []
     },
     {
@@ -13755,7 +14180,7 @@
       "summary": "衛福部官方輔具評估人員資格培訓課程（物理治療師為甲類輔具評估人員主要適用對象）。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:57:03+08:00",
-      "last_seen_at": "2026-12-11T09:57:03+08:00",
+      "last_seen_at": "2026-12-11T11:46:40+08:00",
       "related_sources": []
     },
     {
@@ -13812,7 +14237,7 @@
       "summary": "衛福部官方輔具評估人員資格培訓課程（物理治療師為甲類輔具評估人員主要適用對象）。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:57:03+08:00",
-      "last_seen_at": "2026-12-11T09:57:03+08:00",
+      "last_seen_at": "2026-12-11T11:46:40+08:00",
       "related_sources": []
     },
     {
@@ -13869,7 +14294,7 @@
       "summary": "衛福部官方輔具評估人員資格培訓課程（物理治療師為甲類輔具評估人員主要適用對象）。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:57:03+08:00",
-      "last_seen_at": "2026-12-11T09:57:03+08:00",
+      "last_seen_at": "2026-12-11T11:46:40+08:00",
       "related_sources": []
     },
     {
@@ -13926,7 +14351,7 @@
       "summary": "衛福部官方輔具評估人員資格培訓課程（物理治療師為甲類輔具評估人員主要適用對象）。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:57:03+08:00",
-      "last_seen_at": "2026-12-11T09:57:03+08:00",
+      "last_seen_at": "2026-12-11T11:46:40+08:00",
       "related_sources": []
     },
     {
@@ -13983,7 +14408,7 @@
       "summary": "衛福部官方輔具評估人員資格培訓課程（物理治療師為甲類輔具評估人員主要適用對象）。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:57:03+08:00",
-      "last_seen_at": "2026-12-11T09:57:03+08:00",
+      "last_seen_at": "2026-12-11T11:46:40+08:00",
       "related_sources": []
     },
     {
@@ -14040,7 +14465,65 @@
       "summary": "衛福部官方輔具評估人員資格培訓課程（物理治療師為甲類輔具評估人員主要適用對象）。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:57:03+08:00",
-      "last_seen_at": "2026-12-11T09:57:03+08:00",
+      "last_seen_at": "2026-12-11T11:46:40+08:00",
+      "related_sources": []
+    },
+    {
+      "id": "d51867320286",
+      "source_id": "tlpta",
+      "source_name": "臺灣長照物治學會 TLPTA",
+      "source_type": "association",
+      "kind": "course",
+      "title": "第二屆第三次年會暨會員大會",
+      "url": "https://www.beclass.com/rid=305256c6982ddd382302",
+      "course_code": "",
+      "brochure_url": "",
+      "event_date": "2026-03-28",
+      "event_end_date": "2026-03-28",
+      "date_text": "2026-03-28",
+      "reg_start_date": "",
+      "reg_end_date": "",
+      "reg_status": "open",
+      "location_raw": "",
+      "location_tags": [
+        "taipei"
+      ],
+      "price_raw": "",
+      "price_min": null,
+      "price_member_free": false,
+      "is_free": false,
+      "credits": {
+        "pt_total": null,
+        "pt_pro": null,
+        "pt_quality": null,
+        "pt_ethics": null,
+        "pt_law": null,
+        "ltc_points": null,
+        "has_pt_credit": true,
+        "has_mandatory_category": false,
+        "has_ltc_credit": true,
+        "is_online_ce": false,
+        "credit_text": "含長照相關積分"
+      },
+      "eligibility": {
+        "doctor_only": false,
+        "student_ok": false,
+        "pt_target": true,
+        "note": ""
+      },
+      "domains": [
+        "ltc"
+      ],
+      "methods": [
+        "assistive",
+        "education_mgmt"
+      ],
+      "lecturer": "",
+      "organizer": "社團法人臺灣長期照顧物理治療學會",
+      "summary": "社團法人臺灣長期照顧物理治療學會第二屆第三次年會暨會員大會壹、主辦單位:社團法人臺灣長期照顧物理治療學會 合辦單位:社團法人臺灣物理治療學會、社團法人臺灣運動物理治療學會 協辦單位:國立陽明交通大學物理治療暨輔助科技學系 貳、課程簡介: 臺灣長期照顧物理治療學會(Taiwan Long-term Care Physical Therapy Association, TLPTA)",
+      "published_at": "",
+      "first_seen_at": "2026-12-11T11:46:30+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": []
     },
     {
@@ -14097,7 +14580,7 @@
       "summary": "台灣動作障礙學會巴金森氏症與神經動作障礙跨專業臨床案例與研討會。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:57:08+08:00",
-      "last_seen_at": "2026-12-11T09:57:08+08:00",
+      "last_seen_at": "2026-12-11T11:46:43+08:00",
       "related_sources": []
     },
     {
@@ -14155,7 +14638,7 @@
       "summary": "開始時間：13:30 ~ 結束時間：15:40 研習時數：2小時 臺灣早期療育學會 Taiwan Academy of Early Intervention (TAEI) 115 年度第一次研討會報名簡章及議程表 研討會名稱：兒童早期療育與生長發育精準介入：內分泌調控與運動處方的協同策略 主題內容：本主題聚焦兒童早期療育與生長發育精準介入，整合內分泌調控、",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:38:08+08:00",
-      "last_seen_at": "2026-12-11T09:57:05+08:00",
+      "last_seen_at": "2026-12-11T11:46:42+08:00",
       "related_sources": []
     },
     {
@@ -14212,7 +14695,124 @@
       "summary": "台灣動作障礙學會巴金森氏症與神經動作障礙跨專業臨床案例與研討會。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:57:08+08:00",
-      "last_seen_at": "2026-12-11T09:57:08+08:00",
+      "last_seen_at": "2026-12-11T11:46:43+08:00",
+      "related_sources": []
+    },
+    {
+      "id": "fc062cdea57e",
+      "source_id": "tlpta",
+      "source_name": "臺灣長照物治學會 TLPTA",
+      "source_type": "association",
+      "kind": "course",
+      "title": "迎接長照 3.0:發展社區型態 PAC 物理治療服務培訓課程",
+      "url": "https://www.beclass.com/rid=305025f6954aca436835",
+      "course_code": "",
+      "brochure_url": "",
+      "event_date": "2026-01-08",
+      "event_end_date": "2026-01-08",
+      "date_text": "2026-01-08",
+      "reg_start_date": "",
+      "reg_end_date": "",
+      "reg_status": "open",
+      "location_raw": "",
+      "location_tags": [
+        "pingtung"
+      ],
+      "price_raw": "",
+      "price_min": null,
+      "price_member_free": false,
+      "is_free": false,
+      "credits": {
+        "pt_total": null,
+        "pt_pro": null,
+        "pt_quality": null,
+        "pt_ethics": null,
+        "pt_law": null,
+        "ltc_points": null,
+        "has_pt_credit": true,
+        "has_mandatory_category": false,
+        "has_ltc_credit": true,
+        "is_online_ce": false,
+        "credit_text": ""
+      },
+      "eligibility": {
+        "doctor_only": false,
+        "student_ok": false,
+        "pt_target": true,
+        "note": "限該會會員優先／專屬"
+      },
+      "domains": [
+        "ltc",
+        "neuro"
+      ],
+      "methods": [
+        "assistive",
+        "education_mgmt"
+      ],
+      "lecturer": "",
+      "organizer": "社團法人臺灣長期照顧物理治療學會",
+      "summary": "隨著台灣即將邁入「長照 3.0」新紀元,急性後期照護 (PAC) 已成為串聯醫療與長照的關鍵紐帶 。為了強化社區與居家型 PAC 服務動能,並協助物理治療師掌握最前瞻的臨床科技與營運實務,本學會與屏東縣物理治療師公會及臺灣物理治療學會特別舉辦「發展社區型態急性後期照護 PAC 物理治療服務」課程 。本次課程分為初階理論與進階實作,旨在培養具備高強度復健能力及科技輔具應用思維的臨",
+      "published_at": "",
+      "first_seen_at": "2026-12-11T11:46:30+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
+      "related_sources": []
+    },
+    {
+      "id": "c3671b44f578",
+      "source_id": "lta_empower",
+      "source_name": "LTA 邏輯思考策略／癒健",
+      "source_type": "academy",
+      "kind": "course",
+      "title": "Logical Thinking Approach(LTA)® - Cervical Region 台北加開場",
+      "url": "https://allevents.in/taipei/logical-thinking-approachlta-cervical-region-台北加開場/200027558035024",
+      "course_code": "",
+      "brochure_url": "",
+      "event_date": "2025-12-20",
+      "event_end_date": "2025-12-20",
+      "date_text": "2025-12-20",
+      "reg_start_date": "",
+      "reg_end_date": "",
+      "reg_status": "open",
+      "location_raw": "癒健物理治療所 Empower Physiotherapy Clinic",
+      "location_tags": [
+        "taipei"
+      ],
+      "price_raw": "",
+      "price_min": null,
+      "price_member_free": false,
+      "is_free": false,
+      "credits": {
+        "pt_total": null,
+        "pt_pro": null,
+        "pt_quality": null,
+        "pt_ethics": null,
+        "pt_law": null,
+        "ltc_points": null,
+        "has_pt_credit": false,
+        "has_mandatory_category": false,
+        "has_ltc_credit": false,
+        "is_online_ce": false,
+        "credit_text": ""
+      },
+      "eligibility": {
+        "doctor_only": false,
+        "student_ok": false,
+        "pt_target": true,
+        "note": ""
+      },
+      "domains": [
+        "ortho"
+      ],
+      "methods": [
+        "manual",
+        "exercise"
+      ],
+      "lecturer": "楊宛青物理治療師／LTA 講師群",
+      "organizer": "邏輯思考策略 LTA®／癒健物理治療所",
+      "summary": "由癒健物理治療所楊宛青院長創辦之 LTA® 臨床推理、鑑別診斷與國際認證課程（LTA 大腦極限基地）。",
+      "published_at": "",
+      "first_seen_at": "2026-12-11T11:46:30+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": []
     },
     {
@@ -14269,7 +14869,7 @@
       "summary": "高齡醫療、肌少衰弱與整合照護學術研討會與季會課程。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:57:09+08:00",
-      "last_seen_at": "2026-12-11T09:57:09+08:00",
+      "last_seen_at": "2026-12-11T11:46:45+08:00",
       "related_sources": []
     },
     {
@@ -14326,7 +14926,62 @@
       "summary": "台灣動作障礙學會巴金森氏症與神經動作障礙跨專業臨床案例與研討會。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:57:08+08:00",
-      "last_seen_at": "2026-12-11T09:57:08+08:00",
+      "last_seen_at": "2026-12-11T11:46:43+08:00",
+      "related_sources": []
+    },
+    {
+      "id": "db6e5e51c171",
+      "source_id": "tlpta",
+      "source_name": "臺灣長照物治學會 TLPTA",
+      "source_type": "association",
+      "kind": "course",
+      "title": "繼續教育課程I:Super-Age Forum 超高齡論壇 (課程編號: PT11467)",
+      "url": "https://reurl.cc/Rk6p7z",
+      "course_code": "",
+      "brochure_url": "",
+      "event_date": "2025-08-30",
+      "event_end_date": "2025-08-30",
+      "date_text": "2025-08-30",
+      "reg_start_date": "",
+      "reg_end_date": "",
+      "reg_status": "open",
+      "location_raw": "",
+      "location_tags": [
+        "unknown"
+      ],
+      "price_raw": "",
+      "price_min": null,
+      "price_member_free": false,
+      "is_free": false,
+      "credits": {
+        "pt_total": null,
+        "pt_pro": null,
+        "pt_quality": null,
+        "pt_ethics": null,
+        "pt_law": null,
+        "ltc_points": null,
+        "has_pt_credit": true,
+        "has_mandatory_category": false,
+        "has_ltc_credit": true,
+        "is_online_ce": false,
+        "credit_text": "PT 積分申請中"
+      },
+      "eligibility": {
+        "doctor_only": false,
+        "student_ok": false,
+        "pt_target": true,
+        "note": ""
+      },
+      "domains": [
+        "ltc"
+      ],
+      "methods": [],
+      "lecturer": "",
+      "organizer": "社團法人臺灣長期照顧物理治療學會",
+      "summary": "*****非長照物理治療學會會員請逕自至臺灣物理治療學會網站報名*****https://www.tpta.org.tw/articles.php?type=courses&pid=2470社團法人臺灣物理治療學會五十週年系列活動 繼續教育課程I:Super-Age Forum 超高齡論壇(課程編號: PT11467)~更新!!!報名截止時間:114年8月30日~一、主辦單位:",
+      "published_at": "",
+      "first_seen_at": "2026-12-11T11:46:30+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": []
     },
     {
@@ -14381,7 +15036,62 @@
       "summary": "高齡醫療、肌少衰弱與整合照護學術研討會與季會課程。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:57:09+08:00",
-      "last_seen_at": "2026-12-11T09:57:09+08:00",
+      "last_seen_at": "2026-12-11T11:46:45+08:00",
+      "related_sources": []
+    },
+    {
+      "id": "c1aa51367601",
+      "source_id": "tagg",
+      "source_name": "老年醫學會 TAGG",
+      "source_type": "association",
+      "kind": "course",
+      "title": "114年7月21日〜7月28日--醫院以病人為中心門診整合照護計畫」影音課程",
+      "url": "https://www.tagg.org.tw/show_news.aspx?getId=432F4B68656F82FE&getId1=4CD19348F61952E9",
+      "course_code": "",
+      "brochure_url": "",
+      "event_date": "2025-07-21",
+      "event_end_date": "2025-07-21",
+      "date_text": "2025-07-21",
+      "reg_start_date": "",
+      "reg_end_date": "",
+      "reg_status": "open",
+      "location_raw": "線上／視訊",
+      "location_tags": [
+        "online"
+      ],
+      "price_raw": "",
+      "price_min": null,
+      "price_member_free": false,
+      "is_free": false,
+      "credits": {
+        "pt_total": null,
+        "pt_pro": null,
+        "pt_quality": null,
+        "pt_ethics": null,
+        "pt_law": null,
+        "ltc_points": null,
+        "has_pt_credit": false,
+        "has_mandatory_category": false,
+        "has_ltc_credit": false,
+        "is_online_ce": false,
+        "credit_text": ""
+      },
+      "eligibility": {
+        "doctor_only": false,
+        "student_ok": false,
+        "pt_target": true,
+        "note": ""
+      },
+      "domains": [
+        "ltc"
+      ],
+      "methods": [],
+      "lecturer": "",
+      "organizer": "台灣老年學暨老年醫學會",
+      "summary": "高齡醫療、肌少衰弱與整合照護學術研討會與季會課程。",
+      "published_at": "",
+      "first_seen_at": "2026-12-11T11:46:45+08:00",
+      "last_seen_at": "2026-12-11T11:46:45+08:00",
       "related_sources": []
     },
     {
@@ -14438,7 +15148,7 @@
       "summary": "詮邦國際專業動作與皮拉提斯國際認證培訓課程（梯次日期詳見報名表單）。",
       "published_at": "",
       "first_seen_at": "2026-12-11T09:39:35+08:00",
-      "last_seen_at": "2026-12-11T09:57:03+08:00",
+      "last_seen_at": "2026-12-11T11:46:38+08:00",
       "related_sources": []
     },
     {
@@ -14495,7 +15205,64 @@
       "summary": "公告",
       "published_at": "2026-12-04",
       "first_seen_at": "2026-12-11T08:34:41+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
+      "related_sources": []
+    },
+    {
+      "id": "20fb263a355e",
+      "source_id": "lta_empower",
+      "source_name": "LTA 邏輯思考策略／癒健",
+      "source_type": "academy",
+      "kind": "course",
+      "title": "脊椎側彎國際認證課程2026台北場 International Schroth 3- dimensional Scoliosis Therapy® (ISST®)",
+      "url": "https://empowerptclinic.kktix.cc/events/d50045f1",
+      "course_code": "",
+      "brochure_url": "",
+      "event_date": "2026-12-04",
+      "event_end_date": "2026-12-04",
+      "date_text": "2026-12-04",
+      "reg_start_date": "",
+      "reg_end_date": "",
+      "reg_status": "open",
+      "location_raw": "LTA 大腦極限基地 (LTA BASE CAMP) / 台北市大同區承德路一段8號4樓",
+      "location_tags": [
+        "taipei"
+      ],
+      "price_raw": "",
+      "price_min": null,
+      "price_member_free": false,
+      "is_free": false,
+      "credits": {
+        "pt_total": null,
+        "pt_pro": null,
+        "pt_quality": null,
+        "pt_ethics": null,
+        "pt_law": null,
+        "ltc_points": null,
+        "has_pt_credit": false,
+        "has_mandatory_category": false,
+        "has_ltc_credit": false,
+        "is_online_ce": false,
+        "credit_text": ""
+      },
+      "eligibility": {
+        "doctor_only": false,
+        "student_ok": false,
+        "pt_target": true,
+        "note": ""
+      },
+      "domains": [
+        "ortho"
+      ],
+      "methods": [
+        "education_mgmt"
+      ],
+      "lecturer": "",
+      "organizer": "癒健物理治療所／LTA®",
+      "summary": "很多治療師一直在詢問的 ISST® Schroth 脊椎側彎國際認證課程 Taipei 再次開課囉！！！",
+      "published_at": "2026-12-04",
+      "first_seen_at": "2026-12-11T11:46:30+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": []
     },
     {
@@ -14554,7 +15321,7 @@
       "summary": "(PT11565)國際M.A.E.S. ART進階課程-針對腦性麻痺及類似神經發展疾患兒童之動作分析與教育策略(0430-0504場次) 住址：台北市北投區西安街二段167號3樓(陽明交大領航物理治療所) 承辦人聯絡方式：蕭茗榕物理治療師 siaomingrong@gmail.com 一、報名方式： 1.請完成附件報名表，連同履歷e-mail至課程承辦人：蕭茗榕物理治療師 siaomingrong",
       "published_at": "2026-11-30",
       "first_seen_at": "2026-12-11T08:34:44+08:00",
-      "last_seen_at": "2026-12-11T09:56:58+08:00",
+      "last_seen_at": "2026-12-11T11:46:33+08:00",
       "related_sources": []
     },
     {
@@ -14613,7 +15380,7 @@
       "summary": "本課程為(PT11602)Movement Solutions for Trochanteric and Lateral Hip Pain 外髖部與轉子疼痛之動作解決策略，請再次確認清楚再報名課程!以免誤報! 會員開始報名時間：2026年11月30日下午17點 非會員開始報名時間：2026年12月2日中午12點 一、課程簡介 外髖部疼痛又稱為大轉子疼痛症候群，是導致成年人以及年輕運動員失能之常見問",
       "published_at": "2026-11-30",
       "first_seen_at": "2026-12-11T08:34:43+08:00",
-      "last_seen_at": "2026-12-11T09:56:57+08:00",
+      "last_seen_at": "2026-12-11T11:46:32+08:00",
       "related_sources": []
     },
     {
@@ -14672,7 +15439,7 @@
       "summary": "本課程為(PT11601)Kinetic Control- Movement Solution 3 人體動作控制訓練-動作解決策略第三階段：上下肢動作控制，請再次確認清楚再報名課程!以免誤報! 會員開始報名時間：2026年11月30日下午17點 非會員開始報名時間：2026年12月2日中午12點 一、課程簡介 專家要有能力解決麻煩個案！本課程探討同時患有胸椎、腰椎、薦髂與髖關節失常的「麻煩個案」，",
       "published_at": "2026-11-30",
       "first_seen_at": "2026-12-11T08:34:44+08:00",
-      "last_seen_at": "2026-12-11T09:56:57+08:00",
+      "last_seen_at": "2026-12-11T11:46:32+08:00",
       "related_sources": []
     },
     {
@@ -14729,7 +15496,7 @@
       "summary": "TPTA 協辦／轉知物理治療進修活動",
       "published_at": "2026-11-23",
       "first_seen_at": "2026-12-11T08:34:48+08:00",
-      "last_seen_at": "2026-12-11T09:57:02+08:00",
+      "last_seen_at": "2026-12-11T11:46:37+08:00",
       "related_sources": []
     },
     {
@@ -14784,7 +15551,7 @@
       "summary": "公告",
       "published_at": "2026-11-20",
       "first_seen_at": "2026-12-11T08:34:41+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": []
     },
     {
@@ -14841,7 +15608,7 @@
       "summary": "台北市物理治療師公會其他課程",
       "published_at": "2026-11-20",
       "first_seen_at": "2026-12-11T08:34:52+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": []
     },
     {
@@ -14898,7 +15665,7 @@
       "summary": "本課程需使用藍海學苑平台，假如您在藍海學苑已有註冊，但Email與在公會的Email不同者，請於備註欄告知公會您在藍海學苑的Email，以便屆時開通上課權限。已報名並錄取者，請至以下網址登入進行線上研習",
       "published_at": "2026-11-20",
       "first_seen_at": "2026-12-11T08:34:52+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": [
         {
           "id": "84456888c32e",
@@ -14974,7 +15741,7 @@
       "summary": "TPTA 協辦／轉知物理治療進修活動",
       "published_at": "2026-11-16",
       "first_seen_at": "2026-12-11T08:34:49+08:00",
-      "last_seen_at": "2026-12-11T09:57:02+08:00",
+      "last_seen_at": "2026-12-11T11:46:37+08:00",
       "related_sources": []
     },
     {
@@ -15029,7 +15796,7 @@
       "summary": "公告",
       "published_at": "2026-11-13",
       "first_seen_at": "2026-12-11T08:34:41+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": []
     },
     {
@@ -15084,7 +15851,7 @@
       "summary": "公告",
       "published_at": "2026-11-11",
       "first_seen_at": "2026-12-11T08:34:41+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": []
     },
     {
@@ -15141,7 +15908,7 @@
       "summary": "公告",
       "published_at": "2026-11-11",
       "first_seen_at": "2026-12-11T08:34:41+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": []
     },
     {
@@ -15196,7 +15963,7 @@
       "summary": "公告",
       "published_at": "2026-11-04",
       "first_seen_at": "2026-12-11T08:34:41+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": []
     },
     {
@@ -15251,7 +16018,7 @@
       "summary": "政策",
       "published_at": "2026-11-03",
       "first_seen_at": "2026-12-11T08:34:41+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": []
     },
     {
@@ -15310,7 +16077,7 @@
       "summary": "實體上課場地 中心名稱：德建-重慶店 住址：台北市大同區重慶北路二段184號8樓 承辦人聯絡方式：蕭茗榕物理治療師 siaomingrong@gmail.com 一、報名方式： 1.請完成附件報名表，連同履歷e-mail至課程承辦人：蕭茗榕物理治療師 siaomingrong@gmail.com 臺灣物理治療學會 會員開放報名日期為 2026 年 12 月9 日 中午 12:00 非會員開放報名日",
       "published_at": "2026-11-03",
       "first_seen_at": "2026-12-11T08:34:45+08:00",
-      "last_seen_at": "2026-12-11T09:56:58+08:00",
+      "last_seen_at": "2026-12-11T11:46:33+08:00",
       "related_sources": []
     },
     {
@@ -15367,7 +16134,7 @@
       "summary": "本課程需使用藍海學苑平台，假如您在藍海學苑已有註冊，但Email與在公會的Email不同者，請於備註欄告知公會您在藍海學苑的Email，以便屆時開通上課權限。已報名並錄取者，請至以下網址登入進行線上研習 https://www.hnl.com.tw/course_online_detail.php?pid=2305",
       "published_at": "2026-10-31",
       "first_seen_at": "2026-12-11T08:34:52+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": [
         {
           "id": "7f7a5324dde3",
@@ -15441,7 +16208,7 @@
       "summary": "公告",
       "published_at": "2026-10-30",
       "first_seen_at": "2026-12-11T08:34:41+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": []
     },
     {
@@ -15496,7 +16263,7 @@
       "summary": "公告",
       "published_at": "2026-10-29",
       "first_seen_at": "2026-12-11T08:34:41+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": []
     },
     {
@@ -15551,7 +16318,7 @@
       "summary": "公告",
       "published_at": "2026-10-21",
       "first_seen_at": "2026-12-11T08:34:41+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": []
     },
     {
@@ -15606,7 +16373,7 @@
       "summary": "公告",
       "published_at": "2026-10-21",
       "first_seen_at": "2026-12-11T08:34:41+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": []
     },
     {
@@ -15664,7 +16431,7 @@
       "summary": "(PT11563)國際佛 德氏淋巴引流學院徒手淋巴引流 -第二階段認證課程， 請再次確認清楚再報名課程!以免誤報! 上課時間：2027年2月26日~2027年3月1日，共四天，每天 8:30~17:30 員開始報名時間：2026年10月19日中午12點30分 非會員開始報名時間：2026年10月21日中午12點30分 課程簡介: Dr. Vodder Level II－應用徒手淋巴引流（Appli",
       "published_at": "2026-10-16",
       "first_seen_at": "2026-12-11T08:34:45+08:00",
-      "last_seen_at": "2026-12-11T09:56:59+08:00",
+      "last_seen_at": "2026-12-11T11:46:34+08:00",
       "related_sources": []
     },
     {
@@ -15722,7 +16489,7 @@
       "summary": "TPTA 協辦／轉知物理治療進修活動",
       "published_at": "2026-10-15",
       "first_seen_at": "2026-12-11T08:34:49+08:00",
-      "last_seen_at": "2026-12-11T09:57:02+08:00",
+      "last_seen_at": "2026-12-11T11:46:38+08:00",
       "related_sources": []
     },
     {
@@ -15778,7 +16545,7 @@
       "summary": "】： 巴金森病（Parkinson’s Disease,PD）為常見之神經退化性疾病，隨高齡人口增加，其盛行率逐年上升。研究顯示，規律運動可有效延緩疾病進展，總運動量與死亡率呈顯著負相關；專門設計之任務導向訓練亦可改善姿勢控制與雙重任務能力，並降低步態凍結發生頻率。然而，離島地區醫療資源取得相對不易，患者與照護者對於疾病治療整體規劃及專業運動指導之接觸機會有限，醫事人員亦較少有機會參與神經退化性疾",
       "published_at": "2026-09-24",
       "first_seen_at": "2026-12-11T08:34:50+08:00",
-      "last_seen_at": "2026-12-11T09:57:03+08:00",
+      "last_seen_at": "2026-12-11T11:46:38+08:00",
       "related_sources": []
     },
     {
@@ -15835,7 +16602,7 @@
       "summary": "活動",
       "published_at": "2026-09-18",
       "first_seen_at": "2026-12-11T08:34:41+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": []
     },
     {
@@ -15892,7 +16659,7 @@
       "summary": "TPTA 協辦／轉知物理治療進修活動",
       "published_at": "2026-09-07",
       "first_seen_at": "2026-12-11T08:34:50+08:00",
-      "last_seen_at": "2026-12-11T09:57:03+08:00",
+      "last_seen_at": "2026-12-11T11:46:38+08:00",
       "related_sources": []
     },
     {
@@ -15951,7 +16718,7 @@
       "summary": "(PT11560)2027國際M.A.E.S.進階課程-針對腦性麻痺及類似神經發展疾患兒童之動作分析與教育策略 實體上課場地 住址：台北市大同區重慶北路二段184號8樓 承辦人聯絡方式：蕭茗榕物理治療師 siaomingrong@gmail.com 一、報名方式： 1.請完成附件報名表，連同履歷e-mail至課程承辦人：蕭茗榕物理治療師 siaomingrong@gmail.com 臺灣物理治療學",
       "published_at": "2026-09-02",
       "first_seen_at": "2026-12-11T08:34:46+08:00",
-      "last_seen_at": "2026-12-11T09:57:00+08:00",
+      "last_seen_at": "2026-12-11T11:46:35+08:00",
       "related_sources": []
     },
     {
@@ -16010,7 +16777,7 @@
       "summary": "(PT11561)2027國際M.A.E.S.進階課程-針對腦性麻痺及類似神經發展疾患兒童之動作分析與教育策略(加開場) 實體上課場地 住址：台北市大同區重慶北路二段184號8樓 承辦人聯絡方式：蕭茗榕物理治療師 siaomingrong@gmail.com 一、報名方式： 1.請完成附件報名表，連同履歷e-mail至課程承辦人：蕭茗榕物理治療師 siaomingrong@gmail.com 臺灣",
       "published_at": "2026-09-02",
       "first_seen_at": "2026-12-11T08:34:46+08:00",
-      "last_seen_at": "2026-12-11T09:56:59+08:00",
+      "last_seen_at": "2026-12-11T11:46:34+08:00",
       "related_sources": []
     },
     {
@@ -16068,7 +16835,7 @@
       "summary": "TPTA 協辦／轉知物理治療進修活動",
       "published_at": "2026-08-26",
       "first_seen_at": "2026-12-11T08:34:50+08:00",
-      "last_seen_at": "2026-12-11T09:57:03+08:00",
+      "last_seen_at": "2026-12-11T11:46:39+08:00",
       "related_sources": []
     },
     {
@@ -16126,7 +16893,7 @@
       "summary": "TPTA 協辦／轉知物理治療進修活動",
       "published_at": "2026-08-17",
       "first_seen_at": "2026-12-11T08:34:51+08:00",
-      "last_seen_at": "2026-12-11T09:57:04+08:00",
+      "last_seen_at": "2026-12-11T11:46:39+08:00",
       "related_sources": []
     },
     {
@@ -16183,7 +16950,7 @@
       "summary": "TPTA 協辦／轉知物理治療進修活動",
       "published_at": "2026-08-12",
       "first_seen_at": "2026-12-11T08:34:51+08:00",
-      "last_seen_at": "2026-12-11T09:57:04+08:00",
+      "last_seen_at": "2026-12-11T11:46:40+08:00",
       "related_sources": []
     },
     {
@@ -16240,7 +17007,7 @@
       "summary": "TPTA 協辦／轉知物理治療進修活動",
       "published_at": "2026-08-04",
       "first_seen_at": "2026-12-11T08:34:52+08:00",
-      "last_seen_at": "2026-12-11T09:57:05+08:00",
+      "last_seen_at": "2026-12-11T11:46:40+08:00",
       "related_sources": []
     },
     {
@@ -16298,7 +17065,7 @@
       "summary": "TPTA 協辦／轉知物理治療進修活動",
       "published_at": "2026-07-24",
       "first_seen_at": "2026-12-11T08:34:52+08:00",
-      "last_seen_at": "2026-12-11T09:57:05+08:00",
+      "last_seen_at": "2026-12-11T11:46:41+08:00",
       "related_sources": []
     },
     {
@@ -16357,7 +17124,7 @@
       "summary": "本課程為(PT11557)舌頭與筋膜對發展遲緩兒童之影響，請確認清楚再報名課程，以免誤報! 會員開始報名時間：2026年7月27日中午13點 非會員開始報名時間：2026年7月29日中午13點 一、課程簡介 本課程以「舌頭與筋膜」為核心，帶領學員從微觀的解剖結構出發，了解舌頭的位置、形狀、動作，以及其向外牽連的筋膜，進而連結至宏觀的全身系統，探討舌頭與筋膜對發展遲緩兒童在飲食能力、語言表達、呼吸能",
       "published_at": "2026-07-15",
       "first_seen_at": "2026-12-11T08:34:47+08:00",
-      "last_seen_at": "2026-12-11T09:57:00+08:00",
+      "last_seen_at": "2026-12-11T11:46:35+08:00",
       "related_sources": []
     },
     {
@@ -16412,7 +17179,7 @@
       "summary": "詳附件檔案簡章",
       "published_at": "2026-07-03",
       "first_seen_at": "2026-12-11T08:34:41+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": []
     },
     {
@@ -16470,7 +17237,7 @@
       "summary": "本課有專業翻譯 會員開始報名時間：2026年4月23日中午12點30分 非會員開始報名時間：2026年4月25日中午12點30分 一、課程簡介: 當個案彎腰會痛、肩帶舉起來會「卡住」、脖子無法自由轉動時，你是否為了釐清個案是關節囊緊繃，筋膜延展度受限、肌肉無力或是整體動作控制不良而感到頭痛？到底哪一個是主要的原因？如何有效率地安排個案的徒手或是運動規劃在短時間內達到功能性活動目標？本課程從理學檢查",
       "published_at": "2026-04-19",
       "first_seen_at": "2026-12-11T08:34:47+08:00",
-      "last_seen_at": "2026-12-11T09:57:01+08:00",
+      "last_seen_at": "2026-12-11T11:46:36+08:00",
       "related_sources": []
     },
     {
@@ -16527,7 +17294,7 @@
       "summary": "(PTA11501)第九十一次學術論文研討會 1.主辦單位：社團法人臺灣物理治療學會 2.協辦單位：國立陽明交通大學物理治療暨輔助科技學系 3.課程地點：國立陽明交通大學陽明校區活動中心表演廳、第一會議室、第三會議室 4.課程時間：115年3月28日(六)上午9:00~下午12:20 5.招生人數：400名 6.繼續教育積分：專業積分8點(申請中) 7.課程費用：（不包括午餐） (1)學會會員(含",
       "published_at": "2026-01-29",
       "first_seen_at": "2026-12-11T08:34:48+08:00",
-      "last_seen_at": "2026-12-11T09:57:01+08:00",
+      "last_seen_at": "2026-12-11T11:46:36+08:00",
       "related_sources": []
     },
     {
@@ -16582,7 +17349,7 @@
       "summary": "課程介紹(詳附件簡章)",
       "published_at": "2025-09-03",
       "first_seen_at": "2026-12-11T08:34:41+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": []
     },
     {
@@ -16640,7 +17407,7 @@
       "summary": "隨著肩肘醫學研究與臨床技術持續突破，2025 台灣肩肘關節醫學會年會即將隆重登場。本次研討會將於8月24日假台南晶英酒店大成廳盛大舉行，齊聚國內外肩肘領域頂尖專家，深入探討最新手術技術、運動醫學應用與跨專業整合復健策略。 我們特別榮幸邀請到兩位國際重量級講者： Dr. Kimi Sato（美國）：專精運動表現與回場決策訓練，將分享其在高強度運動員評估上的實務經驗與實證策略。 Dr. Kai-Yu Ho（美國）：擁有豐富臨床與學術背景，將",
       "published_at": "2025-07-31",
       "first_seen_at": "2026-12-11T08:34:41+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": []
     },
     {
@@ -16697,7 +17464,7 @@
       "summary": "在全球物理治療專業發展的趨勢中，「直接就診制度」象徵著物理治療師專業自主的重要指標。本研討會將從台灣現行法規與臨床實務出發，探討物理治療師的專業角色與制度限制，並引介美國實施直接就診制度的臨床工作模式與教育養成體系，作為台灣制度發展的重要參考。 報名方式： 點我連結",
       "published_at": "2025-07-31",
       "first_seen_at": "2026-12-11T08:34:41+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": []
     },
     {
@@ -16756,7 +17523,7 @@
       "summary": "自 112 年物理治療師法修法以來，全國物理治療師前所未有的關心物理治療法規，開啟專業發展的正向表現。在熱烈討論過程中，針對第 12 條及先前函釋的不同主張，突顯全聯會與台灣物理治療學會間的立場差異，其他面向的法規修正也廣泛討論。為正確解讀、釐清真相，本會特舉辦本次研討會，向關心專業發展的物理治療師說明相關法規的研商過程、對專業的影響，以及全聯會的立場與主張。 目前最大的分歧焦點是第 12 條第 2 項增列但書條文：「但非以疾病治療為目",
       "published_at": "2025-07-09",
       "first_seen_at": "2026-12-11T08:34:41+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": []
     },
     {
@@ -16815,7 +17582,7 @@
       "summary": "這是一場物理治療領域的前瞻性研討會，從技術邁向專業，我們將聚焦於 精準診斷、治療性運動結合高階儀器之應用與智慧醫療 三大核心主題，一部部建構臨床完整流程並探索未來物理治療的發展趨勢。 精準診斷 —— 聚焦於 精準診斷 在物理治療領域的應用，探討多種影像與生理監測技術如何提升臨床決策與治療效果。首先，介紹 超音波影像 於肌肉骨骼系統的即時評估，包括肌腱病變、關節活動分析及回饋訓練之應用。接著，透過 膝關節鑑別診斷 ，學習如何整合影像學與臨",
       "published_at": "2025-03-20",
       "first_seen_at": "2026-12-11T08:34:41+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": []
     },
     {
@@ -16874,7 +17641,117 @@
       "summary": "動作障礙是巴金森症的典型症狀，其中姿勢異常 ( 如：駝背、身體側傾等 ) 與步態異常 ( 如：小碎步、凍凝步態等 ) 為影響患者生活品質重要原因。本次研討會以巴金森症的姿勢與步態異常為主軸，探討治療性運動的最新方法與原則。 此外，用藥是改善巴金森症患者不可或缺的治療之一，因此本次研討會亦特別安排巴金森症常用藥物的介紹，讓物理治療師了解藥物可能的影響，也能更精準的提高治療性運動療效。除了藥物，神經醫學近年來在巴金森症手術上有許多新的突破，",
       "published_at": "2025-03-20",
       "first_seen_at": "2026-12-11T08:34:41+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
+      "related_sources": []
+    },
+    {
+      "id": "4df08f285176",
+      "source_id": "lta_empower",
+      "source_name": "LTA 邏輯思考策略／癒健",
+      "source_type": "academy",
+      "kind": "course",
+      "title": "以物理治療角度看懷孕這件事：孕期及產後的身體變化及運動設計",
+      "url": "https://empowerptclinic.kktix.cc/events/da8309a4",
+      "course_code": "",
+      "brochure_url": "",
+      "event_date": "2024-11-09",
+      "event_end_date": "2024-11-09",
+      "date_text": "2024-11-09",
+      "reg_start_date": "",
+      "reg_end_date": "",
+      "reg_status": "open",
+      "location_raw": "臺北市青年發展處 / 100台北市中正區仁愛路一段17號",
+      "location_tags": [
+        "taipei"
+      ],
+      "price_raw": "",
+      "price_min": null,
+      "price_member_free": false,
+      "is_free": false,
+      "credits": {
+        "pt_total": null,
+        "pt_pro": null,
+        "pt_quality": null,
+        "pt_ethics": null,
+        "pt_law": null,
+        "ltc_points": null,
+        "has_pt_credit": false,
+        "has_mandatory_category": false,
+        "has_ltc_credit": false,
+        "is_online_ce": false,
+        "credit_text": ""
+      },
+      "eligibility": {
+        "doctor_only": false,
+        "student_ok": false,
+        "pt_target": true,
+        "note": ""
+      },
+      "domains": [
+        "womens_health"
+      ],
+      "methods": [],
+      "lecturer": "",
+      "organizer": "癒健物理治療所／LTA®",
+      "summary": "隨著世界各國的臨床指引皆指出懷孕女性在懷孕的過程中，若能有規律的運動習慣，除了可以降低妊娠糖尿病、高血壓、子癲前症的發生率，還可以增加順產、降低非計畫性剖腹產和醫療介入協助生產的機率，還能減少產後憂鬱",
+      "published_at": "2024-11-09",
+      "first_seen_at": "2026-12-11T11:46:30+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
+      "related_sources": []
+    },
+    {
+      "id": "83e6ed682372",
+      "source_id": "lta_empower",
+      "source_name": "LTA 邏輯思考策略／癒健",
+      "source_type": "academy",
+      "kind": "course",
+      "title": "以物理治療角度看懷孕這件事：孕期及產後的身體變化及運動設計",
+      "url": "https://empowerptclinic.kktix.cc/events/74048e74",
+      "course_code": "",
+      "brochure_url": "",
+      "event_date": "2024-11-09",
+      "event_end_date": "2024-11-09",
+      "date_text": "2024-11-09",
+      "reg_start_date": "",
+      "reg_end_date": "",
+      "reg_status": "open",
+      "location_raw": "癒健物理治療所 / 台北市大安區金山南路二段146號3樓",
+      "location_tags": [
+        "taipei"
+      ],
+      "price_raw": "",
+      "price_min": null,
+      "price_member_free": false,
+      "is_free": false,
+      "credits": {
+        "pt_total": null,
+        "pt_pro": null,
+        "pt_quality": null,
+        "pt_ethics": null,
+        "pt_law": null,
+        "ltc_points": null,
+        "has_pt_credit": false,
+        "has_mandatory_category": false,
+        "has_ltc_credit": false,
+        "is_online_ce": false,
+        "credit_text": ""
+      },
+      "eligibility": {
+        "doctor_only": false,
+        "student_ok": false,
+        "pt_target": true,
+        "note": ""
+      },
+      "domains": [
+        "womens_health"
+      ],
+      "methods": [],
+      "lecturer": "",
+      "organizer": "癒健物理治療所／LTA®",
+      "summary": "隨著世界各國的臨床指引皆指出懷孕女性在懷孕的過程中，若能有規律的運動習慣，除了可以降低妊娠糖尿病、高血壓、子癲前症的發生率，還可以增加順產、降低非計畫性剖腹產和醫療介入協助生產的機率，還能減少產後憂鬱",
+      "published_at": "2024-11-09",
+      "first_seen_at": "2026-12-11T11:46:30+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": []
     },
     {
@@ -16929,7 +17806,7 @@
       "summary": "健體防跌(CL-01-0142)師資/指導員/協助員 回訓課程 課程目的：為配合衛福部指示，所屬模組研發單位除培訓所屬方案新師資人才外，應對於既有師資人才每年進行回訓及建立督導與監管機制，因此針對模組的使用情形、課程內容修訂、篩檢內容修訂、以及人員課程帶領掌握等進行課程辦理。除此之外，也提供師資學習相關新知，此次特別邀請周子為中醫師，講解現代人因壓力大而造成的症狀包括睡眠障礙、焦慮緊張、胸悶心悸、腸胃不適等等問題，在西醫檢查報告也都正常",
       "published_at": "2024-08-21",
       "first_seen_at": "2026-12-11T08:34:41+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": []
     },
     {
@@ -16984,7 +17861,7 @@
       "summary": "課程介紹",
       "published_at": "2024-07-31",
       "first_seen_at": "2026-12-11T08:34:41+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": []
     },
     {
@@ -17041,7 +17918,7 @@
       "summary": "本次課程目標為幫助物理治療師收集個案問診過程中的相關資訊，並根據所獲得訊息進行適當的診斷和治療。此外培養物理治療師臨床推理能力及實證醫學能力，藉此判斷病人是否適合接受相關物理治療介入或是須讓病人先轉介回醫師端做相關處置。此判斷能力又以需要在工作場域中自行面對個案（如獨立執業的物理治療所、學校、體育場邊等）為最。",
       "published_at": "2024-07-31",
       "first_seen_at": "2026-12-11T08:34:41+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": []
     },
     {
@@ -17096,7 +17973,7 @@
       "summary": "本課程專為物理治療師設計，旨在提供有關心肺疾病鑑別診斷和轉診篩查的專業知識與技能。隨著心血管疾病成為目前主要死亡原因，物理治療師在未經適當篩查的情況下接觸到這類患者的機會越來越多，因此具備正確的鑑別診斷和轉診能力尤為重要。課程將涵蓋心肺疾病的基本理學檢查、臨床表現、篩查與評估技術，以及轉診準則，並結合實際案例進行討論，旨在提升物理治療師的臨床實踐能力，確保患者得到適當的治療和管理。 【主辦單位】社團法人高雄市物理治療師公會 【協辦單位】",
       "published_at": "2024-07-29",
       "first_seen_at": "2026-12-11T08:34:41+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": []
     },
     {
@@ -17155,7 +18032,63 @@
       "summary": "隨著全民運動的普及，各項體育活動賽事的熱潮逐漸高漲，相對的運動傷害處理及傷後的回場準備成為許多民眾關注的重要課題。本次課程將完整面授運動場域上的急性傷害防護處理以及場下的疲勞傷害評估控管，目的在幫助運動員和運動愛好者從場上到場下，提供全面性的物理治療介入模式。課程涵蓋從場上緊急救護應變計畫，到場下靜態姿勢評估、動態動作評估、關節活動度、肌肉筋膜評估、動作力學分析等傷害控管因子，來協助運動員控管傷害與身體疲勞狀況。並透過分析傷害控因子之數",
       "published_at": "2024-07-29",
       "first_seen_at": "2026-12-11T08:34:41+08:00",
-      "last_seen_at": "2026-12-11T09:56:55+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
+      "related_sources": []
+    },
+    {
+      "id": "e4ee4df2fba2",
+      "source_id": "lta_empower",
+      "source_name": "LTA 邏輯思考策略／癒健",
+      "source_type": "academy",
+      "kind": "course",
+      "title": "女性物理治療-骨盆底障礙Pelvic floor dysfunction（ 線上課）",
+      "url": "https://empowerptclinic.kktix.cc/events/0feee3a7",
+      "course_code": "",
+      "brochure_url": "",
+      "event_date": "2024-04-14",
+      "event_end_date": "2024-04-14",
+      "date_text": "2024-04-14",
+      "reg_start_date": "",
+      "reg_end_date": "",
+      "reg_status": "open",
+      "location_raw": "LTA 大腦極限基地（台北市）",
+      "location_tags": [
+        "online",
+        "taipei"
+      ],
+      "price_raw": "",
+      "price_min": null,
+      "price_member_free": false,
+      "is_free": false,
+      "credits": {
+        "pt_total": null,
+        "pt_pro": null,
+        "pt_quality": null,
+        "pt_ethics": null,
+        "pt_law": null,
+        "ltc_points": null,
+        "has_pt_credit": false,
+        "has_mandatory_category": false,
+        "has_ltc_credit": false,
+        "is_online_ce": false,
+        "credit_text": ""
+      },
+      "eligibility": {
+        "doctor_only": false,
+        "student_ok": false,
+        "pt_target": true,
+        "note": ""
+      },
+      "domains": [
+        "womens_health"
+      ],
+      "methods": [],
+      "lecturer": "",
+      "organizer": "癒健物理治療所／LTA®",
+      "summary": "每次上課都爆滿的女性物理治療課程，2024唯一場次，讓我們為女性骨盆問題的臨床照護共同努力吧！！！！",
+      "published_at": "2024-04-14",
+      "first_seen_at": "2026-12-11T11:46:30+08:00",
+      "last_seen_at": "2026-12-11T11:46:30+08:00",
       "related_sources": []
     }
   ]

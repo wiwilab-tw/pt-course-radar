@@ -29,7 +29,7 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Run 23-source PT scraper pipeline & build static site
+      - name: Run 25-source PT scraper pipeline & build static site
         env:
           SITE_URL: ${{ vars.SITE_URL || 'https://pt.wiwilab.com' }}
         run: |

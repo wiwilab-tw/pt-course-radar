@@ -109,15 +109,19 @@ class TestBuiltSiteOutputs(unittest.TestCase):
         self.assertTrue(share_dir.is_dir())
 
         data = json.loads(courses_path.read_text(encoding="utf-8"))
-        self.assertGreaterEqual(data["stats"]["sources_count"], 23)
+        self.assertGreaterEqual(data["stats"]["sources_count"], 25)
         self.assertGreaterEqual(data["stats"]["total_courses"], 220)
+
+        source_ids = {s["id"] for s in data["sources"]}
+        self.assertIn("lta_empower", source_ids)
+        self.assertIn("tlpta", source_ids)
 
         # Every source must have a localized icon file on disk
         for src in data["sources"]:
             self.assertTrue(src.get("icon"), f"Missing icon path for {src['id']}")
             self.assertTrue((ROOT / "site" / src["icon"]).exists(), f"Missing icon file {src['icon']}")
 
-        # Regression checks for the 4 bugs we fixed!
+        # Regression checks for known bugs
         for it in data["items"]:
             # 1. TPTA titles must NOT be generic section heading
             self.assertNotEqual(it["title"], "課程教育 / 主辦課程")
@@ -125,7 +129,10 @@ class TestBuiltSiteOutputs(unittest.TestCase):
             # 2. HNL cart NT$ 0 must not leak as course fee
             if it["source_id"] == "hnl":
                 self.assertNotEqual(it["price_raw"], "NT$ 0")
-            # 3. Every item has a matching static share page
+            # 3. LTA source must not pull public consumer fitness group classes
+            if it["source_id"] == "lta_empower":
+                self.assertNotIn("GYROKINESIS", it["title"].upper())
+            # 4. Every item has a matching static share page
             self.assertTrue((share_dir / f"{it['id']}.html").exists(), f"Missing share page for {it['id']}")
 
         # RSS must be well-formed XML

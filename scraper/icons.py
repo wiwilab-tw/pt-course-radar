@@ -180,10 +180,12 @@ def fetch_icon_for_source(source_id: str, source_name: str, home_url: str, force
 
     session = requests.Session()
     session.headers.update(DEFAULT_HEADERS)
+    parsed_home = urlparse(home_url)
+    origin_ref = f"{parsed_home.scheme}://{parsed_home.netloc}/"
 
     for icon_url in _candidate_icon_urls(home_url, session):
         try:
-            r = session.get(icon_url, timeout=10)
+            r = session.get(icon_url, timeout=10, headers={"Referer": origin_ref})
             if r.status_code != 200 or len(r.content) > 800_000:
                 continue
             ext = _detect_ext(r.content, r.headers.get("Content-Type", ""), icon_url)

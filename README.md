@@ -4,33 +4,35 @@
 
 ## 核心特色
 
-- **23 個台灣 PT 核心公開來源（全數實測抓通 ＋ 內建官方 Icon 本地快取）**
-  - **全國與縣市物理治療公會／學會（6 家）**：
+- **25 個台灣 PT 核心公開來源（全數實測抓通 ＋ 內建官方 Icon 本地快取）**
+  - **全國與縣市物理治療公會／學會（7 家）**：
     1. **PT 全聯會**（全國課程平台 + 公會公告）
     2. **臺灣物理治療學會（TPTA）**（主辦國際課程 + 協辦／轉知活動）
-    3. **台北市物理治療師公會**（會員免費網路繼續教育、感控／職安法規課與簡章 PDF）
-    4. **台中市物理治療師公會**（骨科術後、動態超音波與會員補助網路繼續教育）
-    5. **彰化縣物理治療師公會**（每月網路繼續教育、輔具、感控、職安法與關節置換實證）
-    6. **台南市物理治療師公會**（骨盆健康、孕產婦、網路繼續教育、南部場師培與協辦工作坊）
-  - **指標 PT 實戰、貼紮與國際認證機構（8 家）**：
-    7. **宏甫 TIFAR**（DNS、Chikly LDT、PAK、Redcord、Mulligan 等國際課程）
-    8. **STR 運動癒防／中華肌內效協會**（肌內效 C/B 級貼紮認證、BLACKROLL 筋膜滾筒、FFT、ACE 北中南高多梯次）
-    9. **動作專家協會 TMSA**（步態分析、BAK 肌動學、PNF、產後骨盆等，自動排雷小針刀限醫師課）
-    10. **全衡教育體系**（NDS 臨床神經動力學、解剖列車 ATSI、Zoga、ScarWork、骨病醫學與內臟操作學）
-    11. **生生優動學院**（Dr. Vodder® 徒手淋巴引流、孕產婦 PT 實務、自費物理治療師特訓班）
-    12. **藍海學苑**（肌能系貼紮、臨床實戰專精與專業講座，自動排除一般消費型體驗課）
-    13. **NKT Taiwan**（NeuroKinetic Therapy 官方台北國際認證課程）
-    14. **詮邦國際**（Balanced Body 皮拉提斯、CoreAlign、Gray Institute CAFS、EBFA 赤足、ACE 銀髮族）
+    3. **臺灣長照物治學會（TLPTA）**（長照 Level II 視訊場、長照 3.0 輔具與社區型 PAC 物理治療培訓）
+    4. **台北市物理治療師公會**（會員免費網路繼續教育、感控／職安法規課與簡章 PDF）
+    5. **台中市物理治療師公會**（骨科術後、動態超音波與會員補助網路繼續教育）
+    6. **彰化縣物理治療師公會**（每月網路繼續教育、輔具、感控、職安法與關節置換實證）
+    7. **台南市物理治療師公會**（骨盆健康、孕產婦、網路繼續教育、南部場師培與協辦工作坊）
+  - **指標 PT 實戰、貼紮與國際認證機構（9 家）**：
+    8. **LTA 邏輯思考策略／癒健**（楊宛青物理治療師創辦之 LTA® 臨床推理系列、CRAFTA® 顱顏頭痛認證、ISST® Schroth 脊椎側彎國際認證）
+    9. **宏甫 TIFAR**（DNS、Chikly LDT、PAK、Redcord、Mulligan 等國際課程）
+    10. **STR 運動癒防／中華肌內效協會**（肌內效 C/B 級貼紮認證、BLACKROLL 筋膜滾筒、FFT、ACE 北中南高多梯次）
+    11. **動作專家協會 TMSA**（步態分析、BAK 肌動學、PNF、產後骨盆等，自動排雷小針刀限醫師課）
+    12. **全衡教育體系**（NDS 臨床神經動力學、解剖列車 ATSI、Zoga、ScarWork、骨病醫學與內臟操作學）
+    13. **生生優動學院**（Dr. Vodder® 徒手淋巴引流、孕產婦 PT 實務、自費物理治療師特訓班）
+    14. **藍海學苑**（肌能系貼紮、臨床實戰專精與專業講座，自動排除一般消費型體驗課）
+    15. **NKT Taiwan**（NeuroKinetic Therapy 官方台北國際認證課程）
+    16. **詮邦國際**（Balanced Body 皮拉提斯、CoreAlign、Gray Institute CAFS、EBFA 赤足、ACE 銀髮族）
   - **四大專科、輔具資格、高齡長照與跨專業復健學會（9 家）**：
-    15. **健體技術學會 CAPHT**（關鍵點筋膜療法北中南高場次、SFMA 官方認證，全數申請 PT 專業積分）
-    16. **衛福部輔具資源網**（甲類／丙類／戊類輔具評估人員官方培訓課程）
-    17. **復健醫學會（PT 友善精選）**（自動排除增生注射、醫師公會與限醫師超音波，精選 PT 可上工作坊）
-    18. **兒童復健醫學會**（小兒 PT、M.A.E.S. Therapy 與早療工作坊）
-    19. **臺灣早期療育學會**（小兒早療運動處方與跨專業課程）
-    20. **台灣腦中風學會**（神經 PT 中風復健與跨專業研討會，自動濾除純醫師取栓／監測認證）
-    21. **動作障礙學會 TMDS**（神經 PT 巴金森與動作障礙研討會，自動濾除住院醫師專場）
-    22. **老年醫學會 TAGG**（高齡衰弱、肌少症與在宅整合照護研討會）
-    23. **咀嚼吞嚥障礙學會**（長照住宿機構 24 小時培訓與跨專業復能課程）
+    17. **健體技術學會 CAPHT**（關鍵點筋膜療法北中南高場次、SFMA 官方認證，全數申請 PT 專業積分）
+    18. **衛福部輔具資源網**（甲類／丙類／戊類輔具評估人員官方培訓課程）
+    19. **復健醫學會（PT 友善精選）**（自動排除增生注射、醫師公會與限醫師超音波，精選 PT 可上工作坊）
+    20. **兒童復健醫學會**（小兒 PT、M.A.E.S. Therapy 與早療工作坊）
+    21. **臺灣早期療育學會**（小兒早療運動處方與跨專業課程）
+    22. **台灣腦中風學會**（神經 PT 中風復健與跨專業研討會，自動濾除純醫師取栓／監測認證）
+    23. **動作障礙學會 TMDS**（神經 PT 巴金森與動作障礙研討會，自動濾除住院醫師專場）
+    24. **老年醫學會 TAGG**（高齡衰弱、肌少症與在宅整合照護研討會）
+    25. **咀嚼吞嚥障礙學會**（長照住宿機構 24 小時培訓與跨專業復能課程）
 - **開課單位官方 Icon 自動本地化**：[scraper/icons.py](scraper/icons.py) 自動抓取各來源官方 Favicon／Logo 並驗證長寬比，本地快取至 `site/assets/icons/`，手機與離線載入零破圖。
 - **PT 換照 120 點專屬設計**
   - 一鍵篩選：`🎓 有 PT 積分`、`⚖️ 品質／倫理／法規（感控·性別）`、`👴 長照積分`、`💻 線上／直播`、`💰 免費／會員免費`、`🎒 學生可報`
@@ -82,17 +84,13 @@ python3 -m http.server -d site 8080
 # 開啟 http://localhost:8080
 ```
 
-## Cloudflare Pages 正式部署（`https://pt.wiwilab.com`）
+## Cloudflare Workers 靜態資產正式部署（`https://pt.wiwilab.com`）
 
-本專案採用「**GitHub Actions 每 6 小時更新資料 → 自動 commit 回 `main` → Cloudflare Pages 自動部署 `site/`**」零成本架構：
+本專案採用「**GitHub Actions 每 6 小時更新資料 → 自動 commit 回 `main` → Cloudflare Workers Static Assets（`wrangler.jsonc`）自動部署 `site/`**」零成本架構：
 
-1. 在 Cloudflare Dashboard 進入 **Compute (Workers & Pages) → Pages → Create → Import an existing Git repository**。
-2. 選擇 `wiwilab-tw/pt-course-radar`，設定：
-   - **Production branch**：`main`
-   - **Build command**：留空
-   - **Build output directory**：`site`
-3. 部署完成後，在專案的 **Custom domains** 新增 **`pt.wiwilab.com`**（因 `wiwilab.com` 已託管在同一個 Cloudflare 帳號，DNS CNAME 與 SSL 憑證會自動設定）。
-4. GitHub Actions（`.github/workflows/update-courses.yml`）已設定台灣時間每天 `00:15 / 06:15 / 12:15 / 18:15` 自動巡查 23 個 PT 來源並更新 `site/`，每次有新課程就會自動觸發 Cloudflare Pages 同步上線。
+1. 在 Cloudflare Dashboard 連結 GitHub repo `wiwilab-tw/pt-course-radar`（專案內已有 `wrangler.jsonc`，將 `assets.directory` 指向 `./site`）。
+2. 在 Worker 的 **Domains & Routes** 新增自訂網域 **`pt.wiwilab.com`**（因 `wiwilab.com` 託管在同一個 Cloudflare 帳號，DNS 與 SSL 會自動設定）。
+3. GitHub Actions（`.github/workflows/update-courses.yml`）已設定台灣時間每天 `00:15 / 06:15 / 12:15 / 18:15` 自動巡查 25 個 PT 來源並更新 `site/`，每次有新課程就會自動觸發 Cloudflare 重新部署上線。
 
 ## 如何新增更多 PT 課程來源？
 
