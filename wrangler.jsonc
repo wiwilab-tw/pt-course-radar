@@ -1,8 +1,18 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "pt-course-radar",
-  "compatibility_date": "2026-12-01",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-09-01",
   "assets": {
-    "directory": "./site"
-  }
+    "directory": "./site",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "pt-course-radar-db",
+      "database_id": "95e7b81a-455c-4c16-9a7b-c334e4beedb0"
+    }
+  ]
 }

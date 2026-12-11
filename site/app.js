@@ -14,6 +14,7 @@
     link: '<svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>',
     doc: '<svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>',
     ext: '<svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>',
+    users: '<svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
   };
 
   let DATA = null;
@@ -562,6 +563,17 @@
       metaNodes.push(`<span class="meta-item" style="${urgent ? 'color:var(--danger-ink);font-weight:600' : 'color:var(--ink-3)'}">${escHtml(lbl)}</span>`);
     }
 
+    const grpStat = window.PTGroups ? window.PTGroups.getCourseCount(it.id) : null;
+    if (grpStat) {
+      if (grpStat.recruiting > 0) {
+        metaNodes.push(`<button type="button" class="tag tag-group" data-group-course="${escHtml(it.id)}">揪團 ${grpStat.best_filled}/${grpStat.best_target}・差 ${grpStat.min_needed} 人</button>`);
+      } else if (grpStat.matched > 0) {
+        metaNodes.push(`<button type="button" class="tag tag-group-matched" data-group-course="${escHtml(it.id)}">團報已成團（可候補）</button>`);
+      }
+    }
+
+    const canGroup = !past && !it.is_free && !it.price_member_free && !elig.doctor_only;
+
     // Subline: venue detail / co-hosted association / lecturer (only if useful)
     const subParts = [];
     if (it.location_raw && it.location_raw !== '線上課程' && !it.location_raw.startsWith('網路繼續教育') && it.location_raw.length > 3) {
@@ -593,6 +605,7 @@
         </div>
 
         <div class="row-actions">
+          ${canGroup ? `<button type="button" class="act-icon ${grpStat ? 'has-group' : ''}" data-group-course="${escHtml(it.id)}" data-tip="${grpStat ? '查看進行中團報' : '發起／查看團報湊人'}" aria-label="團報湊人">${SVG.users}<span class="act-lbl">揪團</span></button>` : ''}
           ${it.brochure_url ? `<a class="act-icon" href="${escHtml(it.brochure_url)}" target="_blank" rel="noopener" data-tip="下載簡章 PDF" aria-label="下載簡章 PDF">${SVG.doc}<span>簡章</span></a>` : ''}
           ${it.event_date ? `<button type="button" class="act-icon" data-ics="${escHtml(it.id)}" data-tip="下載 .ics 行事曆" aria-label="加入行事曆">${SVG.cal}<span class="act-lbl">日曆</span></button>` : ''}
           <button type="button" class="act-icon" data-share="${escHtml(it.id)}" data-tip="複製 LINE 分享連結" aria-label="複製分享連結">${SVG.link}<span class="act-lbl">分享</span></button>
@@ -723,6 +736,19 @@
 
     if ($('#cntCourses')) $('#cntCourses').textContent = String(coursesWithoutDay.length);
     if ($('#cntNotices')) $('#cntNotices').textContent = String(notices.length);
+
+    if (state.tab === 'groups') {
+      $('#calendarMount').hidden = true;
+      listMount.hidden = true;
+      const actCnt = window.PTGroups ? window.PTGroups.getActiveCount() : 0;
+      $('#resultSummary').textContent = `目前 ${actCnt} 團進行中（免金流陌生人湊團媒合）`;
+      if (window.PTGroups) window.PTGroups.renderWall(DATA, state.q);
+      return;
+    }
+
+    const groupsMount = $('#groupsMount');
+    if (groupsMount) groupsMount.hidden = true;
+    listMount.hidden = false;
 
     if (state.tab === 'calendar') renderCalendar(coursesWithoutDay);
     else $('#calendarMount').hidden = true;
@@ -972,6 +998,12 @@
     });
 
     $('#listMount')?.addEventListener('click', e => {
+      const grpBtn = e.target.closest('button[data-group-course]');
+      if (grpBtn) {
+        const it = (DATA?.items || []).find(x => x.id === grpBtn.dataset.groupCourse);
+        if (it && window.PTGroups) window.PTGroups.openCourseModal(it);
+        return;
+      }
       const starBtn = e.target.closest('button[data-star]');
       if (starBtn) {
         const id = starBtn.dataset.star;
@@ -1165,6 +1197,9 @@
         $('#visitHint').textContent = `上次造訪 ${state.prevVisitTs.slice(5, 10).replace('-', '/')}`;
       }
       renderAll();
+      if (window.PTGroups) {
+        window.PTGroups.init(DATA, () => renderAll());
+      }
     } catch (err) {
       $('#listMount').innerHTML = `<div class="empty-box">無法載入課程資料（${escHtml(err.message)}）。</div>`;
     }
