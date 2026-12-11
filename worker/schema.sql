@@ -43,3 +43,12 @@ CREATE TABLE IF NOT EXISTS rate_limits (
   hits INTEGER NOT NULL DEFAULT 1,
   PRIMARY KEY (ip_hash, window_key)
 );
+
+CREATE TABLE IF NOT EXISTS course_bookmarks (
+  course_id TEXT NOT NULL,
+  client_hash TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  PRIMARY KEY (course_id, client_hash)
+);
+
+CREATE INDEX IF NOT EXISTS idx_bookmarks_course ON course_bookmarks(course_id);

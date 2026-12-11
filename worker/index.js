@@ -9,6 +9,9 @@
  * - Self-bootstrapping D1 schema via CREATE TABLE IF NOT EXISTS (cached per isolate).
  */
 
+const DEMO_GROUP_ID = "grp_demo_sandbox";
+const DEMO_COURSE_ID = "demo-group-try";
+
 const SCHEMA_STATEMENTS = [
   `CREATE TABLE IF NOT EXISTS groups (
     id TEXT PRIMARY KEY,
@@ -49,6 +52,13 @@ const SCHEMA_STATEMENTS = [
     hits INTEGER NOT NULL DEFAULT 1,
     PRIMARY KEY (ip_hash, window_key)
   )`,
+  `CREATE TABLE IF NOT EXISTS course_bookmarks (
+    course_id TEXT NOT NULL,
+    client_hash TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    PRIMARY KEY (course_id, client_hash)
+  )`,
+  `CREATE INDEX IF NOT EXISTS idx_bookmarks_course ON course_bookmarks(course_id)`,
 ];
 
 let schemaReady = false;
@@ -111,12 +121,12 @@ function todayTaipei() {
   return new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10);
 }
 
-async function checkRateLimit(db, request, limit = 12) {
+async function checkRateLimit(db, request, limit = 12, scope = "grp") {
   const ip =
     request.headers.get("CF-Connecting-IP") ||
     request.headers.get("X-Forwarded-For") ||
     "local";
-  const ipHash = (await sha256Hex(`pt-radar-rl:${ip}`)).slice(0, 24);
+  const ipHash = (await sha256Hex(`pt-radar-rl:${scope}:${ip}`)).slice(0, 24);
   const bucket = Math.floor(Date.now() / (10 * 60 * 1000)); // 10-minute window
   const windowKey = String(bucket);
 
@@ -201,6 +211,7 @@ function serializeGroup(groupRow, memberRows, viewerTokenHashes) {
 
   return {
     id: groupRow.id,
+    is_demo: groupRow.id === DEMO_GROUP_ID || groupRow.course_id === DEMO_COURSE_ID,
     course_id: groupRow.course_id,
     course_title: groupRow.course_title,
     course_date: groupRow.course_date,
@@ -244,7 +255,99 @@ async function fetchGroupBundle(db, groupId, viewerTokenHashes) {
   return serializeGroup(groupRow, memberRows || [], viewerTokenHashes);
 }
 
+async function resetDemoGroup(db) {
+  const ts = nowIso();
+  const ts2 = new Date(Date.now() + 1000).toISOString();
+  await db.batch([
+    db.prepare(`DELETE FROM group_members WHERE group_id = ?`).bind(DEMO_GROUP_ID),
+    db
+      .prepare(
+        `INSERT INTO groups
+          (id, course_id, course_title, course_date, course_url, source_name, target_size, discount_note, payment_mode, deadline, status, leader_token_hash, created_at, matched_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'recruiting', 'demo_seed_leader_locked', ?, '')
+         ON CONFLICT(id) DO UPDATE SET
+          course_title = excluded.course_title,
+          course_date = excluded.course_date,
+          target_size = excluded.target_size,
+          discount_note = excluded.discount_note,
+          payment_mode = excluded.payment_mode,
+          status = 'recruiting',
+          leader_token_hash = 'demo_seed_leader_locked',
+          created_at = excluded.created_at,
+          matched_at = ''`
+      )
+      .bind(
+        DEMO_GROUP_ID,
+        DEMO_COURSE_ID,
+        "【團報功能體驗課・非真實開課】進階脊椎徒手評估工作坊（示範沙盒）",
+        "2099-12-31",
+        "https://pt.wiwilab.com/#demo-group-try",
+        "WIWILAB 體驗沙盒",
+        3,
+        "3 人團報 85 折（體驗示範・差 1 人即成團解鎖）",
+        "self_pay",
+        "",
+        ts
+      ),
+    db
+      .prepare(
+        `INSERT INTO group_members
+          (id, group_id, nickname, contact, note, role, confirmed, token_hash, joined_at, confirmed_at)
+         VALUES (?, ?, ?, ?, ?, 'leader', 0, 'demo_seed_leader_locked', ?, '')`
+      )
+      .bind(
+        "mem_demo_seed_1",
+        DEMO_GROUP_ID,
+        "小林 PT（示範）",
+        "LINE: demo_lin_pt（體驗測試假資料）",
+        "台北物理治療師，差 1 位湊滿 3 人團報！",
+        ts
+      ),
+    db
+      .prepare(
+        `INSERT INTO group_members
+          (id, group_id, nickname, contact, note, role, confirmed, token_hash, joined_at, confirmed_at)
+         VALUES (?, ?, ?, ?, ?, 'member', 0, 'demo_seed_m2_locked', ?, '')`
+      )
+      .bind(
+        "mem_demo_seed_2",
+        DEMO_GROUP_ID,
+        "小陳 PT（示範）",
+        "LINE: demo_chen_pt（體驗測試假資料）",
+        "新竹骨科診所 PT，已就位等你上車試用",
+        ts2
+      ),
+  ]);
+}
+
+async function ensureDemoGroup(db) {
+  const row = await db
+    .prepare(`SELECT status, matched_at FROM groups WHERE id = ?`)
+    .bind(DEMO_GROUP_ID)
+    .first();
+  if (!row || row.status === "cancelled") {
+    await resetDemoGroup(db);
+    return;
+  }
+  if (row.status !== "recruiting" && row.matched_at) {
+    const elapsed = Date.now() - Date.parse(row.matched_at);
+    if (!Number.isNaN(elapsed) && elapsed > 30 * 60 * 1000) {
+      await resetDemoGroup(db);
+    }
+  }
+}
+
+async function handleResetDemo(db, request) {
+  const ok = await checkRateLimit(db, request, 30, "demoreset");
+  if (!ok) return errResponse("重置體驗團過於頻繁，請稍後再試", 429);
+  await resetDemoGroup(db);
+  const bundle = await fetchGroupBundle(db, DEMO_GROUP_ID, new Set());
+  return jsonResponse({ group: bundle });
+}
+
 async function handleListGroups(db, request) {
+  await ensureDemoGroup(db);
+
   const url = new URL(request.url);
   const courseId = cleanStr(url.searchParams.get("course_id") || "", 32);
   const groupId = cleanStr(url.searchParams.get("id") || "", 32);
@@ -296,21 +399,23 @@ async function handleListGroups(db, request) {
   for (const g of rows) {
     // Auto-skip past-course groups from global wall unless viewer is a member or querying specific course
     const bundle = serializeGroup(g, membersByGroup.get(g.id) || [], viewerTokenHashes);
-    const courseEnded = !!bundle.course_date && bundle.course_date < today;
-    if (!courseId && !includeClosed && !bundle.viewer && (bundle.status === "expired" || courseEnded)) {
+    const courseEnded = !bundle.is_demo && !!bundle.course_date && bundle.course_date < today;
+    if (!courseId && !includeClosed && !bundle.viewer && !bundle.is_demo && (bundle.status === "expired" || courseEnded)) {
       continue;
     }
     serialized.push(bundle);
 
     if (bundle.status === "recruiting" || bundle.status === "matched") {
-      activeCount++;
+      if (!bundle.is_demo) activeCount++;
       const cur = countsByCourse[bundle.course_id] || {
         recruiting: 0,
         matched: 0,
         min_needed: 99,
         best_filled: 0,
         best_target: bundle.target_size,
+        members_count: 0,
       };
+      cur.members_count += bundle.filled_count + bundle.waitlist_count;
       if (bundle.status === "recruiting") {
         cur.recruiting++;
         if (bundle.needed_count < cur.min_needed) {
@@ -325,8 +430,9 @@ async function handleListGroups(db, request) {
     }
   }
 
-  // Sort global wall: recruiting closest to full first, then matched, then newest
+  // Sort global wall: real groups first (recruiting closest to full -> matched -> newest), then demo sandbox
   serialized.sort((a, b) => {
+    if (a.is_demo !== b.is_demo) return a.is_demo ? 1 : -1;
     const rank = (s) => (s === "recruiting" ? 0 : s === "matched" ? 1 : 2);
     if (rank(a.status) !== rank(b.status)) return rank(a.status) - rank(b.status);
     if (a.status === "recruiting" && a.needed_count !== b.needed_count) {
@@ -660,6 +766,118 @@ async function handleLockGroup(db, request, groupId) {
   return jsonResponse({ group: bundle });
 }
 
+/* ---------- Site-Wide Course Bookmark Popularity API ---------- */
+
+async function resolveClientHash(request) {
+  const rawCid = (request.headers.get("X-Client-Id") || "").trim();
+  if (/^[a-zA-Z0-9_-]{16,96}$/.test(rawCid)) {
+    return (await sha256Hex(`pt-radar-cid:${rawCid}`)).slice(0, 32);
+  }
+  const ip =
+    request.headers.get("CF-Connecting-IP") ||
+    request.headers.get("X-Forwarded-For") ||
+    "local";
+  return (await sha256Hex(`pt-radar-ip:${ip}`)).slice(0, 32);
+}
+
+async function fetchBookmarkCounts(db) {
+  const { results } = await db
+    .prepare(`SELECT course_id, COUNT(*) AS cnt FROM course_bookmarks GROUP BY course_id`)
+    .all();
+  const counts = {};
+  let total = 0;
+  for (const r of results || []) {
+    const n = Number(r.cnt) || 0;
+    if (n > 0) {
+      counts[r.course_id] = n;
+      total += n;
+    }
+  }
+  return { counts, total };
+}
+
+async function handleGetBookmarks(db) {
+  const data = await fetchBookmarkCounts(db);
+  return jsonResponse(data);
+}
+
+async function handleToggleBookmark(db, request) {
+  const ok = await checkRateLimit(db, request, 80, "bm");
+  if (!ok) return errResponse("收藏操作過於頻繁，請稍後再試", 429);
+
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return errResponse("請求格式錯誤", 400);
+  }
+
+  const courseId = cleanStr(body.course_id, 32);
+  if (!/^[a-zA-Z0-9_-]{4,32}$/.test(courseId)) {
+    return errResponse("無效的課程代碼", 400);
+  }
+  const saved = Boolean(body.saved);
+  const clientHash = await resolveClientHash(request);
+
+  if (saved) {
+    await db
+      .prepare(
+        `INSERT OR IGNORE INTO course_bookmarks (course_id, client_hash, created_at)
+         VALUES (?, ?, ?)`
+      )
+      .bind(courseId, clientHash, nowIso())
+      .run();
+  } else {
+    await db
+      .prepare(`DELETE FROM course_bookmarks WHERE course_id = ? AND client_hash = ?`)
+      .bind(courseId, clientHash)
+      .run();
+  }
+
+  const row = await db
+    .prepare(`SELECT COUNT(*) AS cnt FROM course_bookmarks WHERE course_id = ?`)
+    .bind(courseId)
+    .first();
+
+  return jsonResponse({
+    course_id: courseId,
+    saved,
+    count: Number(row?.cnt) || 0,
+  });
+}
+
+async function handleSyncBookmarks(db, request) {
+  const ok = await checkRateLimit(db, request, 15, "bmsync");
+  if (!ok) return errResponse("同步過於頻繁，請稍後再試", 429);
+
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return errResponse("請求格式錯誤", 400);
+  }
+
+  const rawList = Array.isArray(body.course_ids) ? body.course_ids : [];
+  const validIds = [...new Set(rawList.map((x) => cleanStr(x, 32)).filter((id) => /^[a-zA-Z0-9_-]{4,32}$/.test(id)))].slice(0, 80);
+
+  if (validIds.length > 0) {
+    const clientHash = await resolveClientHash(request);
+    const ts = nowIso();
+    const stmts = validIds.map((cid) =>
+      db
+        .prepare(
+          `INSERT OR IGNORE INTO course_bookmarks (course_id, client_hash, created_at)
+           VALUES (?, ?, ?)`
+        )
+        .bind(cid, clientHash, ts)
+    );
+    await db.batch(stmts);
+  }
+
+  const data = await fetchBookmarkCounts(db);
+  return jsonResponse(data);
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -689,11 +907,24 @@ export default {
       try {
         await ensureSchema(env.DB);
 
+        if (url.pathname === "/api/bookmarks" && request.method === "GET") {
+          return await handleGetBookmarks(env.DB);
+        }
+        if (url.pathname === "/api/bookmarks" && request.method === "POST") {
+          return await handleToggleBookmark(env.DB, request);
+        }
+        if (url.pathname === "/api/bookmarks/sync" && request.method === "POST") {
+          return await handleSyncBookmarks(env.DB, request);
+        }
+
         if (url.pathname === "/api/groups" && request.method === "GET") {
           return await handleListGroups(env.DB, request);
         }
         if (url.pathname === "/api/groups" && request.method === "POST") {
           return await handleCreateGroup(env.DB, request);
+        }
+        if (url.pathname === "/api/groups/demo/reset" && request.method === "POST") {
+          return await handleResetDemo(env.DB, request);
         }
 
         const m = url.pathname.match(/^\/api\/groups\/([a-zA-Z0-9_-]+)\/(join|confirm|leave|lock)$/);

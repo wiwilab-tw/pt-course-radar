@@ -242,16 +242,19 @@
   function renderWallCard(g) {
     const pct = Math.min(100, Math.round((g.filled_count / Math.max(1, g.target_size)) * 100));
     const isMine = !!g.viewer;
+    const isDemo = !!g.is_demo;
     const actionLabel = isMine
       ? g.contacts_unlocked ? '查看聯絡方式與進度' : '管理我的團報'
       : g.status === 'recruiting'
-      ? `上車湊團（差 ${g.needed_count} 人）`
+      ? isDemo
+        ? `上車體驗成團（差 ${g.needed_count} 人）`
+        : `上車湊團（差 ${g.needed_count} 人）`
       : g.status === 'matched'
-      ? '已成團・排隊候補'
+      ? isDemo ? '查看體驗成團／重置' : '已成團・排隊候補'
       : '查看詳情';
 
     return `
-      <article class="group-card ${isMine ? 'is-mine' : ''} ${g.status === 'matched' ? 'is-matched' : ''}">
+      <article class="group-card ${isMine ? 'is-mine' : ''} ${g.status === 'matched' ? 'is-matched' : ''} ${isDemo ? 'is-demo' : ''}">
         <div class="group-card-top">
           <div class="group-seat-box">
             <div class="group-seat-num">${g.filled_count}<span>/${g.target_size}</span></div>
@@ -259,8 +262,10 @@
           </div>
           <div class="group-card-meta">
             <div class="row-eyebrow">
+              ${isDemo ? '<span class="tag tag-demo">DEMO 試用</span>' : ''}
               <span class="eyebrow-src">${esc(g.source_name || 'PT 進修課程')}</span>
-              ${g.course_date ? `<span class="eyebrow-sep">·</span><span class="eyebrow-code">${esc(g.course_date)}</span>` : ''}
+              ${!isDemo && g.course_date ? `<span class="eyebrow-sep">·</span><span class="eyebrow-code">${esc(g.course_date)}</span>` : ''}
+              ${isDemo ? '<span class="eyebrow-sep">·</span><span class="eyebrow-code">隨時可試</span>' : ''}
               ${isMine ? '<span class="tag tag-new">已參加</span>' : ''}
             </div>
             <h3 class="group-card-title">${esc(g.course_title)}</h3>
@@ -313,6 +318,13 @@
 
   function openCourseModal(course) {
     if (!course) return;
+    if (course.id === 'demo-group-try') {
+      const demo = GROUPS.find((g) => g.id === 'grp_demo_sandbox');
+      if (demo) {
+        openGroupDetailModal('grp_demo_sandbox');
+        return;
+      }
+    }
     const existing = GROUPS.filter((g) => g.course_id === course.id && g.status !== 'cancelled');
     modalMode = { type: 'course', course };
     showCreateForm = existing.length === 0;
@@ -361,7 +373,7 @@
       if (eyeEl) eyeEl.textContent = 'START A POOL · 選擇課程';
       if (titleEl) titleEl.textContent = '選擇要發起團報的課程';
       const paidUpcoming = (DATA_REF?.items || [])
-        .filter((x) => x.kind === 'course' && !x.eligibility?.doctor_only && !x.is_free && !x.price_member_free)
+        .filter((x) => x.kind === 'course' && !x.eligibility?.doctor_only && !x.is_free)
         .filter((x) => !x.event_date || (x.event_end_date || x.event_date) >= (DATA_REF?.today || ''))
         .sort((a, b) => (a.event_date || '9999').localeCompare(b.event_date || '9999'));
 
@@ -567,13 +579,29 @@
         return;
       }
 
-      if (eyeEl) eyeEl.textContent = `GROUP #${g.id.toUpperCase()} · ZERO-ESCROW`;
-      if (titleEl) titleEl.textContent = g.status === 'recruiting' ? `團報招募中（${g.filled_count}/${g.target_size} 人）` : g.status === 'completed' ? '全員已完成報名' : '已成團！聯絡方式已解鎖';
+      const isDemo = !!g.is_demo;
+      if (eyeEl) eyeEl.textContent = isDemo ? 'DEMO SANDBOX · 團報體驗沙盒' : `GROUP #${g.id.toUpperCase()} · ZERO-ESCROW`;
+      if (titleEl) titleEl.textContent = g.status === 'recruiting' ? `${isDemo ? '體驗團' : '團報'}招募中（${g.filled_count}/${g.target_size} 人）` : g.status === 'completed' ? '全員已完成報名' : '已成團！聯絡方式已解鎖';
 
       const shareUrl = `${window.location.origin}/?g=${encodeURIComponent(g.id)}`;
       const myToken = loadTokens()[g.id] || '';
       const magicUrl = myToken ? `${window.location.origin}/?g=${encodeURIComponent(g.id)}&k=${encodeURIComponent(myToken)}` : '';
       const pct = Math.min(100, Math.round((g.filled_count / Math.max(1, g.target_size)) * 100));
+
+      const demoGuideBanner = isDemo
+        ? `
+          <div class="group-demo-banner">
+            <div>
+              <strong>沙盒體驗模式（非真實課程）</strong>
+              <p>隨意填寫暱稱與測試用 LINE ID 上車，湊滿 3 人將立刻體驗「自動成團 → 解鎖全團聯絡方式 → 標記報名完成」流程。隨時可重置回 2/3 重複展示。</p>
+            </div>
+            ${
+              g.status !== 'recruiting' || g.filled_count !== 2
+                ? '<button type="button" class="btn-outline btn-sm" id="grpResetDemoBtn">重置為 2/3 再試一次</button>'
+                : ''
+            }
+          </div>`
+        : '';
 
       const justJoinedBanner =
         recentMagic && recentMagic.groupId === g.id
@@ -665,11 +693,11 @@
             <div class="tracker-grid" style="margin-bottom:0">
               <div class="field">
                 <label for="gjNick">您的稱呼／暱稱（公開顯示，必填）</label>
-                <input type="text" id="gjNick" maxlength="32" required value="${esc(profile.nickname)}" placeholder="例：台中診所 PT 小陳">
+                <input type="text" id="gjNick" maxlength="32" required value="${esc(profile.nickname)}" placeholder="${isDemo ? '例：體驗測試 PT 小明' : '例：台中診所 PT 小陳'}">
               </div>
               <div class="field">
                 <label for="gjContact">LINE ID 或 Email（成團才解鎖，必填）</label>
-                <input type="text" id="gjContact" maxlength="90" required value="${esc(profile.contact)}" placeholder="LINE ID 或 Email">
+                <input type="text" id="gjContact" maxlength="90" required value="${esc(profile.contact)}" placeholder="${isDemo ? '例：LINE: demo_test（填假資料即可）' : 'LINE ID 或 Email'}">
               </div>
             </div>
             <div class="field">
@@ -685,9 +713,14 @@
 
       box.innerHTML = `
         <div class="group-course-ref">
-          <div class="group-course-ref-meta">${esc(g.source_name)}${g.course_date ? ` · ${esc(g.course_date)}` : ''}</div>
-          <a class="group-course-ref-title" href="${esc(g.course_url || '#')}" target="_blank" rel="noopener">${esc(g.course_title)}</a>
+          <div class="group-course-ref-meta">${isDemo ? 'WIWILAB 體驗沙盒 · 隨時可試' : `${esc(g.source_name)}${g.course_date ? ` · ${esc(g.course_date)}` : ''}`}</div>
+          ${
+            isDemo
+              ? `<div class="group-course-ref-title">${esc(g.course_title)}</div>`
+              : `<a class="group-course-ref-title" href="${esc(g.course_url || '#')}" target="_blank" rel="noopener">${esc(g.course_title)}</a>`
+          }
           <div class="row-meta" style="margin-top:6px">
+            ${isDemo ? '<span class="tag tag-demo">DEMO 試用</span>' : ''}
             ${fmtStatusBadge(g)}
             ${fmtPayBadge(g.payment_mode)}
             ${g.discount_note ? `<span class="tag tag-credit">${esc(g.discount_note)}</span>` : ''}
@@ -695,11 +728,28 @@
           </div>
           <div class="group-prog" style="margin-top:10px"><div class="group-prog-fill ${g.status !== 'recruiting' ? 'is-done' : ''}" style="width:${pct}%"></div></div>
         </div>
+        ${demoGuideBanner}
         ${justJoinedBanner}
         ${membersHtml}
         ${waitlistHtml}
         ${actionZone}
       `;
+
+      $('#grpResetDemoBtn', box)?.addEventListener('click', async () => {
+        const btn = $('#grpResetDemoBtn', box);
+        if (btn) { btn.disabled = true; btn.textContent = '重置中…'; }
+        try {
+          await apiFetch('/api/groups/demo/reset', { method: 'POST', body: '{}' });
+          removeToken('grp_demo_sandbox');
+          recentMagic = null;
+          await refreshGroups(true);
+          renderModal();
+          toast('已重置體驗團為 2/3，可以再次試用上車成團！');
+        } catch (err) {
+          toast(err.message);
+          if (btn) { btn.disabled = false; btn.textContent = '重置為 2/3 再試一次'; }
+        }
+      });
 
       box.querySelectorAll('[data-copy-contact]').forEach((b) => {
         b.addEventListener('click', () => copyText(b.dataset.copyContact, '已複製聯絡方式'));

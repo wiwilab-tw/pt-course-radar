@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 <script>(function(){try{var t=localStorage.getItem('pt_radar_theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
 </head>
 <body>
@@ -131,6 +131,7 @@
           <span class="fp-label">排序</span>
           <div class="seg" id="sortSeg">
             <button type="button" data-sort="event" class="active">開課日期</button>
+            <button type="button" data-sort="popular">熱門程度</button>
             <button type="button" data-sort="recent">最新公告</button>
             <button type="button" data-sort="price">費用低到高</button>
           </div>
@@ -207,7 +208,7 @@
       </div>
       <div class="guide-item">
         <span class="guide-num">03</span>
-        <div><strong>收藏、匯入日曆與轉傳</strong>每堂課右側可下載 .ics 匯入行事曆、複製預覽連結貼進 LINE 群組，或按星號收藏集中比較。</div>
+        <div><strong>揪團湊人、收藏熱度與行事曆</strong>每堂課右側可按「揪團」和陌生 PT 湊團報優惠、按星號收藏（即時累計全站熱門度）或下載 .ics 匯入日曆。</div>
       </div>
     </div>
   </aside>
@@ -223,7 +224,13 @@
       <span style="opacity:.4">·</span>
       <button type="button" class="link-btn" id="introToggle">關於本站</button>
     </div>
-    <span id="visitHint"></span>
+    <div class="meta-bar-right">
+      <div class="meta-sort-seg" id="quickSortSeg" role="group" aria-label="課程排序">
+        <button type="button" data-sort="event" class="active">依日期</button>
+        <button type="button" data-sort="popular">依熱門</button>
+      </div>
+      <span id="visitHint"></span>
+    </div>
   </div>
   <div class="active-bar" id="activeBar" hidden></div>
 </div>
@@ -401,7 +408,7 @@
 </footer>
 
 <script src="daylight-toggle.js?v=8"></script>
-<script src="groups.js?v=10"></script>
-<script src="app.js?v=10"></script>
+<script src="groups.js?v=11"></script>
+<script src="app.js?v=11"></script>
 </body>
 </html>

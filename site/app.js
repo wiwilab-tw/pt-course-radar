@@ -7,6 +7,8 @@
   const LS_TRACKER = 'pt_radar_tracker_v1';
   const LS_THEME = 'pt_radar_theme';
   const LS_GUIDE = 'pt_radar_guide_seen_v1';
+  const LS_CID = 'pt_radar_cid_v1';
+  const LS_BM_SYNCED = 'pt_radar_bm_synced_v1';
 
   const SVG = {
     star: '<svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
@@ -19,6 +21,189 @@
 
   let DATA = null;
   let HEALTH = null;
+  let BOOKMARKS = {}; // { [course_id]: number }
+
+  const DEMO_COURSE = {
+    id: 'demo-group-try',
+    kind: 'course',
+    is_demo: true,
+    source_id: 'demo',
+    source_name: 'WIWILAB 體驗沙盒',
+    title: '【團報功能體驗課・非真實開課】進階脊椎徒手評估工作坊（示範沙盒）',
+    url: 'https://pt.wiwilab.com/#demo-group-try',
+    event_date: '2099-12-31',
+    location_tags: ['online'],
+    location_raw: '隨時可試・不收費・可一鍵重置恢復 2/3',
+    domains: ['ortho'],
+    credits: { has_pt_credit: true, credit_text: '示範積分 12 點' },
+    eligibility: { doctor_only: false, student_ok: true },
+    is_free: false,
+    price_member_free: false,
+    price_min: 9600,
+    price_raw: '原價 $12,000・3 人團報 $9,600（體驗示範）',
+  };
+
+  function isDemoHidden() {
+    try { return sessionStorage.getItem('pt_radar_hide_demo') === '1'; } catch (_) { return false; }
+  }
+
+  function renderDemoSection() {
+    if (isDemoHidden()) return '';
+    if (state.tab !== 'courses' || state.q.trim() || state.starredOnly || state.calDay) return '';
+    const hasFilter =
+      state.quickPtCredit || state.quickMandatory || state.quickLtc ||
+      state.quickOnline || state.quickFree || state.quickStudent ||
+      state.sources.size || state.domains.size || state.methods.size ||
+      state.locations.size || state.months.size;
+    if (hasFilter) return '';
+
+    const starred = state.stars.has(DEMO_COURSE.id);
+    const bmCount = getBookmarkCount(DEMO_COURSE.id);
+    const grpStat = window.PTGroups ? window.PTGroups.getCourseCount(DEMO_COURSE.id) : null;
+    const grpBtnLabel = grpStat
+      ? grpStat.recruiting > 0
+        ? `揪團 ${grpStat.best_filled}/${grpStat.best_target}`
+        : '已成團（可重置）'
+      : '揪團 2/3';
+    const grpPillHtml = grpStat
+      ? grpStat.recruiting > 0
+        ? `<button type="button" class="tag tag-group" data-group-course="demo-group-try">揪團 ${grpStat.best_filled}/${grpStat.best_target}・差 ${grpStat.min_needed} 人即成團</button>`
+        : '<button type="button" class="tag tag-group-matched" data-group-course="demo-group-try">已成團・點我查看或重置再試</button>'
+      : '<button type="button" class="tag tag-group" data-group-course="demo-group-try">揪團 2/3・差 1 人即成團</button>';
+    const starTip = bmCount > 0
+      ? `已有 ${bmCount} 人測試收藏・點擊${starred ? '取消' : '試用收藏'}`
+      : '試點星號收藏，立即看全站熱門度計數變化';
+
+    return `
+      <section class="month-group demo-section" aria-label="功能體驗沙盒">
+        <div class="month-head demo-head">
+          <h2>功能體驗課（歡迎試用揪團與收藏）</h2>
+          <button type="button" class="link-btn" id="hideDemoBtn">暫時隱藏</button>
+        </div>
+        <div class="list-sheet demo-sheet">
+          <article class="row-item is-demo" data-id="demo-group-try">
+            <div class="row-date">
+              <div class="date-main">DEMO</div>
+              <div class="date-sub">隨時可試</div>
+              <span class="date-loc">體驗沙盒</span>
+            </div>
+            <div class="row-body">
+              <div class="row-eyebrow">
+                <span class="tag tag-demo">DEMO 試用</span>
+                <span class="eyebrow-sep">·</span>
+                <span class="eyebrow-src">WIWILAB 體驗沙盒</span>
+                <span class="eyebrow-sep">·</span>
+                <span>非真實開課</span>
+              </div>
+              <h3 class="row-title">
+                <button type="button" class="demo-title-btn" data-group-course="demo-group-try">${escHtml(DEMO_COURSE.title)}</button>
+              </h3>
+              <div class="row-meta">
+                <span class="tag tag-credit">PT 12 點（示範）</span>
+                <span class="meta-item">原價 $12,000・3 人團報 $9,600</span>
+                ${grpPillHtml}
+              </div>
+              <p class="row-summary" style="white-space:normal">點右側「揪團」隨意填寫暱稱與測試 LINE ID 上車，即可直接體驗 2/3 → 3/3 自動成團解鎖聯絡方式；隨時可一鍵重置恢復 2/3 重覆展示。</p>
+            </div>
+            <div class="row-actions">
+              <button type="button" class="act-group has-group" data-group-course="demo-group-try" data-tip="點我體驗上車成團解鎖流程" aria-label="體驗團報湊人">${SVG.users}<span>${escHtml(grpBtnLabel)}</span></button>
+              <button type="button" class="act-icon act-star ${starred ? 'starred' : ''} ${bmCount > 0 ? 'has-count' : ''}" data-star="demo-group-try" data-tip="${escHtml(starTip)}" aria-label="試用收藏課程">${SVG.star}${bmCount > 0 ? `<span class="star-cnt">${bmCount}</span>` : ''}<span class="act-lbl">${starred ? '已收藏' : '收藏'}</span></button>
+            </div>
+          </article>
+        </div>
+      </section>
+    `;
+  }
+
+  function getClientId() {
+    try {
+      let cid = localStorage.getItem(LS_CID);
+      if (cid && /^[a-zA-Z0-9_-]{16,96}$/.test(cid)) return cid;
+      const buf = new Uint8Array(16);
+      if (window.crypto && crypto.getRandomValues) {
+        crypto.getRandomValues(buf);
+        cid = Array.from(buf, b => b.toString(16).padStart(2, '0')).join('');
+      } else {
+        cid = `${Date.now().toString(36)}_${Math.random().toString(36).slice(2)}_${Math.random().toString(36).slice(2)}`;
+      }
+      localStorage.setItem(LS_CID, cid);
+      return cid;
+    } catch (_) {
+      return '';
+    }
+  }
+
+  function getBookmarkCount(courseId) {
+    return Number(BOOKMARKS[courseId]) || 0;
+  }
+
+  function getPopularityScore(it) {
+    const bm = getBookmarkCount(it.id);
+    const grp = window.PTGroups ? window.PTGroups.getCourseCount(it.id) : null;
+    const grpInterest = grp ? (grp.members_count || grp.best_filled || 1) : 0;
+    return bm + grpInterest * 2;
+  }
+
+  async function loadBookmarkCounts() {
+    const cid = getClientId();
+    const headers = cid ? { 'X-Client-Id': cid } : {};
+    try {
+      const hasLocalStars = state.stars.size > 0;
+      let synced = false;
+      try { synced = Boolean(localStorage.getItem(LS_BM_SYNCED)); } catch (_) {}
+
+      let res;
+      if (hasLocalStars && !synced) {
+        res = await fetch('/api/bookmarks/sync', {
+          method: 'POST',
+          headers: Object.assign({ 'Content-Type': 'application/json' }, headers),
+          body: JSON.stringify({ course_ids: [...state.stars] }),
+          cache: 'no-store',
+        });
+        if (res.ok) {
+          try { localStorage.setItem(LS_BM_SYNCED, '1'); } catch (_) {}
+        }
+      } else {
+        res = await fetch('/api/bookmarks', { method: 'GET', headers, cache: 'no-store' });
+      }
+      if (!res.ok) return;
+      const data = await res.json();
+      if (data && data.counts && typeof data.counts === 'object') {
+        BOOKMARKS = data.counts;
+        renderAll();
+      }
+    } catch (_) {
+      // Graceful degradation on offline / static preview
+    }
+  }
+
+  async function syncStarToggle(courseId, saved) {
+    const prev = getBookmarkCount(courseId);
+    const optimistic = Math.max(0, prev + (saved ? 1 : -1));
+    if (optimistic > 0) BOOKMARKS[courseId] = optimistic;
+    else delete BOOKMARKS[courseId];
+    renderAll();
+
+    const cid = getClientId();
+    try {
+      const res = await fetch('/api/bookmarks', {
+        method: 'POST',
+        headers: Object.assign(
+          { 'Content-Type': 'application/json' },
+          cid ? { 'X-Client-Id': cid } : {}
+        ),
+        body: JSON.stringify({ course_id: courseId, saved }),
+        cache: 'no-store',
+      });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (typeof data.count === 'number') {
+        if (data.count > 0) BOOKMARKS[courseId] = data.count;
+        else delete BOOKMARKS[courseId];
+        renderAll();
+      }
+    } catch (_) {}
+  }
 
   const state = {
     tab: 'courses',
@@ -303,6 +488,18 @@
     });
 
     list.sort((a, b) => {
+      if (state.sort === 'popular') {
+        const sa = getPopularityScore(a);
+        const sb = getPopularityScore(b);
+        if (sa !== sb) return sb - sa;
+        const ba = getBookmarkCount(a.id);
+        const bb = getBookmarkCount(b.id);
+        if (ba !== bb) return bb - ba;
+        const da = a.event_date || '9999-99-99';
+        const db = b.event_date || '9999-99-99';
+        if (da !== db) return da < db ? -1 : 1;
+        return (a.title || '').localeCompare(b.title || '', 'zh-Hant');
+      }
       if (state.sort === 'event') {
         const da = a.event_date || '9999-99-99';
         const db = b.event_date || '9999-99-99';
@@ -429,6 +626,7 @@
       id => pool.filter(x => (x.event_date || '').startsWith(id)).length, 'months');
 
     $$('#sortSeg button').forEach(b => b.classList.toggle('active', b.dataset.sort === state.sort));
+    $$('#quickSortSeg button').forEach(b => b.classList.toggle('active', b.dataset.sort === state.sort));
     if ($('#chkHidePast')) $('#chkHidePast').checked = state.hidePast;
     if ($('#chkHideDoctorOnly')) $('#chkHideDoctorOnly').checked = state.hideDoctorOnly;
     if ($('#chkStarredOnly')) $('#chkStarredOnly').checked = state.starredOnly;
@@ -524,6 +722,11 @@
     if (primaryDomain && domMap[primaryDomain]) {
       eyebrowParts.push(`<span>${escHtml(domMap[primaryDomain])}</span>`);
     }
+    const bmCount = getBookmarkCount(it.id);
+    const popScore = getPopularityScore(it);
+    if (bmCount >= 3 || popScore >= 4) {
+      eyebrowParts.push(`<span class="tag tag-hot" title="依全站 PT 收藏與團報人數統計">${bmCount >= 3 ? `熱門・${bmCount} 人收藏` : '熱門關注'}</span>`);
+    }
     if (isNew) eyebrowParts.push('<span class="tag tag-new">NEW</span>');
     if (it.reg_status === 'almost_full') eyebrowParts.push('<span class="tag tag-warn">即將額滿</span>');
     else if (it.reg_status === 'full') eyebrowParts.push('<span class="tag tag-danger">已額滿</span>');
@@ -572,7 +775,15 @@
       }
     }
 
-    const canGroup = !past && !it.is_free && !it.price_member_free && !elig.doctor_only;
+    const canGroup = !past && !it.is_free && !elig.doctor_only;
+    const grpBtnLabel = grpStat
+      ? grpStat.recruiting > 0
+        ? `揪團 ${grpStat.best_filled}/${grpStat.best_target}`
+        : '已成團'
+      : '揪團';
+    const starTip = bmCount > 0
+      ? `全站 ${bmCount} 人收藏・點擊${starred ? '取消收藏' : '加入收藏'}`
+      : (starred ? '取消收藏' : '加入收藏（同步計入全站熱門度）');
 
     // Subline: venue detail / co-hosted association / lecturer (only if useful)
     const subParts = [];
@@ -605,11 +816,11 @@
         </div>
 
         <div class="row-actions">
-          ${canGroup ? `<button type="button" class="act-icon ${grpStat ? 'has-group' : ''}" data-group-course="${escHtml(it.id)}" data-tip="${grpStat ? '查看進行中團報' : '發起／查看團報湊人'}" aria-label="團報湊人">${SVG.users}<span class="act-lbl">揪團</span></button>` : ''}
+          ${canGroup ? `<button type="button" class="act-group ${grpStat ? 'has-group' : ''}" data-group-course="${escHtml(it.id)}" data-tip="${grpStat ? '查看進行中團報或上車' : '發起團報・湊人享優惠'}" aria-label="團報湊人">${SVG.users}<span>${escHtml(grpBtnLabel)}</span></button>` : ''}
           ${it.brochure_url ? `<a class="act-icon" href="${escHtml(it.brochure_url)}" target="_blank" rel="noopener" data-tip="下載簡章 PDF" aria-label="下載簡章 PDF">${SVG.doc}<span>簡章</span></a>` : ''}
           ${it.event_date ? `<button type="button" class="act-icon" data-ics="${escHtml(it.id)}" data-tip="下載 .ics 行事曆" aria-label="加入行事曆">${SVG.cal}<span class="act-lbl">日曆</span></button>` : ''}
           <button type="button" class="act-icon" data-share="${escHtml(it.id)}" data-tip="複製 LINE 分享連結" aria-label="複製分享連結">${SVG.link}<span class="act-lbl">分享</span></button>
-          <button type="button" class="act-icon ${starred ? 'starred' : ''}" data-star="${escHtml(it.id)}" data-tip="${starred ? '取消收藏' : '加入收藏'}" aria-label="收藏課程">${SVG.star}<span class="act-lbl">${starred ? '已收藏' : '收藏'}</span></button>
+          <button type="button" class="act-icon act-star ${starred ? 'starred' : ''} ${bmCount > 0 ? 'has-count' : ''}" data-star="${escHtml(it.id)}" data-tip="${escHtml(starTip)}" aria-label="收藏課程">${SVG.star}${bmCount > 0 ? `<span class="star-cnt">${bmCount}</span>` : ''}<span class="act-lbl">${starred ? '已收藏' : '收藏'}</span></button>
         </div>
       </article>
     `;
@@ -736,6 +947,8 @@
 
     if ($('#cntCourses')) $('#cntCourses').textContent = String(coursesWithoutDay.length);
     if ($('#cntNotices')) $('#cntNotices').textContent = String(notices.length);
+    const quickSortSeg = $('#quickSortSeg');
+    if (quickSortSeg) quickSortSeg.hidden = state.tab !== 'courses' && state.tab !== 'calendar';
 
     if (state.tab === 'groups') {
       $('#calendarMount').hidden = true;
@@ -762,9 +975,10 @@
     }
 
     const totalUpcoming = DATA.stats?.upcoming_courses ?? 0;
+    const sortNote = state.sort === 'popular' ? ' · 依全站收藏與團報熱度' : '';
     $('#resultSummary').textContent = state.calDay
       ? `${state.calDay} · ${courses.length} 堂課程`
-      : `顯示 ${courses.length} 堂（全站近期 ${totalUpcoming} 堂）`;
+      : `顯示 ${courses.length} 堂（全站近期 ${totalUpcoming} 堂）${sortNote}`;
 
     if (!courses.length) {
       listMount.innerHTML = `
@@ -785,6 +999,7 @@
     }
 
     // Group cleanly by month when sorting by event date (and not filtered to a single calendar day)
+    const demoHtml = renderDemoSection();
     if (state.sort === 'event' && !state.calDay) {
       const groups = new Map();
       courses.forEach(it => {
@@ -805,9 +1020,9 @@
           </section>
         `);
       });
-      listMount.innerHTML = htmlBlocks.join('');
+      listMount.innerHTML = demoHtml + htmlBlocks.join('');
     } else {
-      listMount.innerHTML = `<div class="list-sheet">${courses.map(it => renderCourseRow(it, locMap, domMap)).join('')}</div>`;
+      listMount.innerHTML = `${demoHtml}<div class="list-sheet">${courses.map(it => renderCourseRow(it, locMap, domMap)).join('')}</div>`;
     }
   }
 
@@ -965,6 +1180,14 @@
       }
     });
 
+    $('#quickSortSeg')?.addEventListener('click', e => {
+      const btn = e.target.closest('button[data-sort]');
+      if (!btn) return;
+      state.sort = btn.dataset.sort;
+      saveState();
+      renderAll();
+    });
+
     $('#clearFiltersBtn')?.addEventListener('click', () => clearAllFilters(true));
     $('#chkHidePast')?.addEventListener('change', e => { state.hidePast = e.target.checked; saveState(); renderAll(); });
     $('#chkHideDoctorOnly')?.addEventListener('change', e => { state.hideDoctorOnly = e.target.checked; saveState(); renderAll(); });
@@ -998,19 +1221,27 @@
     });
 
     $('#listMount')?.addEventListener('click', e => {
+      if (e.target.closest('#hideDemoBtn')) {
+        try { sessionStorage.setItem('pt_radar_hide_demo', '1'); } catch (_) {}
+        renderAll();
+        showToast('已暫時隱藏體驗課（重整分頁或至「團報湊人」分頁隨時可再試用）');
+        return;
+      }
       const grpBtn = e.target.closest('button[data-group-course]');
       if (grpBtn) {
-        const it = (DATA?.items || []).find(x => x.id === grpBtn.dataset.groupCourse);
+        const cid = grpBtn.dataset.groupCourse;
+        const it = cid === DEMO_COURSE.id ? DEMO_COURSE : (DATA?.items || []).find(x => x.id === cid);
         if (it && window.PTGroups) window.PTGroups.openCourseModal(it);
         return;
       }
       const starBtn = e.target.closest('button[data-star]');
       if (starBtn) {
         const id = starBtn.dataset.star;
-        if (state.stars.has(id)) { state.stars.delete(id); showToast('已取消收藏'); }
-        else { state.stars.add(id); showToast('已加入收藏'); }
+        const willSave = !state.stars.has(id);
+        if (willSave) { state.stars.add(id); showToast('已加入收藏（已計入課程熱門度）'); }
+        else { state.stars.delete(id); showToast('已取消收藏'); }
         saveStars();
-        renderAll();
+        syncStarToggle(id, willSave);
         return;
       }
       const icsBtn = e.target.closest('button[data-ics]');
@@ -1197,6 +1428,7 @@
         $('#visitHint').textContent = `上次造訪 ${state.prevVisitTs.slice(5, 10).replace('-', '/')}`;
       }
       renderAll();
+      loadBookmarkCounts();
       if (window.PTGroups) {
         window.PTGroups.init(DATA, () => renderAll());
       }

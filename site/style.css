@@ -528,6 +528,9 @@ button { cursor: pointer; }
   border-radius: 999px;
   font-variant-numeric: tabular-nums;
 }
+.tab-cnt:empty {
+  display: none;
+}
 .tabs button.active .tab-cnt {
   background: var(--accent-soft);
   color: var(--accent);
@@ -891,24 +894,25 @@ button { cursor: pointer; }
   color: var(--ink-3);
 }
 
-/* Crisp hover tooltip for icon-only actions on desktop */
+/* Crisp hover tooltip for icon-only actions on desktop (opens downward to never clip) */
 .act-icon { position: relative; }
 .act-icon .act-lbl { display: none; }
 @media (hover: hover) and (min-width: 681px) {
   .act-icon[data-tip]:hover::after {
     content: attr(data-tip);
     position: absolute;
-    bottom: calc(100% + 5px);
+    top: calc(100% + 6px);
     right: 0;
     background: var(--ink);
     color: var(--surface);
     font-size: 11.5px;
     font-weight: 500;
-    padding: 3px 7px;
-    border-radius: 4px;
+    padding: 4px 8px;
+    border-radius: 6px;
     white-space: nowrap;
     pointer-events: none;
-    z-index: 20;
+    box-shadow: 0 6px 16px rgba(26, 24, 21, 0.22);
+    z-index: 30;
   }
 }
 @media (max-width: 680px) {
@@ -933,6 +937,37 @@ button { cursor: pointer; }
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
+}
+.meta-bar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.meta-sort-seg {
+  display: inline-flex;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px;
+  gap: 2px;
+}
+.meta-sort-seg[hidden] { display: none; }
+.meta-sort-seg button {
+  border: none;
+  background: transparent;
+  color: var(--ink-3);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 2px 10px;
+  border-radius: 999px;
+  transition: background 0.14s, color 0.14s;
+}
+.meta-sort-seg button:hover { color: var(--ink); }
+.meta-sort-seg button.active {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgba(26, 24, 21, 0.1);
 }
 
 .active-bar {
@@ -1007,7 +1042,6 @@ button { cursor: pointer; }
   border: 1px solid var(--border);
   border-radius: 16px;
   box-shadow: 0 1px 2px rgba(26, 24, 21, 0.04), 0 10px 28px -16px rgba(26, 24, 21, 0.13);
-  overflow: hidden;
 }
 
 .row-item {
@@ -1020,7 +1054,15 @@ button { cursor: pointer; }
   align-items: start;
   transition: background 0.15s ease, border-left-color 0.15s ease;
 }
-.row-item:last-child { border-bottom: none; }
+.list-sheet > .row-item:first-child {
+  border-top-left-radius: 15px;
+  border-top-right-radius: 15px;
+}
+.list-sheet > .row-item:last-child {
+  border-bottom: none;
+  border-bottom-left-radius: 15px;
+  border-bottom-right-radius: 15px;
+}
 .row-item:hover {
   background: var(--surface-hover);
   border-left-color: var(--accent);
@@ -1216,6 +1258,87 @@ button { cursor: pointer; }
 }
 .act-icon.starred { color: #d97706; }
 .act-icon.starred .ico { fill: #d97706; stroke: #d97706; }
+
+/* Distinct tactile pill for 揪團 (always visible on desktop + mobile) */
+.act-group {
+  border: 1px solid rgba(198, 58, 30, 0.34);
+  background: var(--accent-soft);
+  color: var(--accent);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  position: relative;
+  transition: background 0.14s, color 0.14s, border-color 0.14s, transform 0.12s;
+}
+.act-group:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+.act-group:active { transform: scale(0.97); }
+.act-group.has-group {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+.act-group.has-group:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+@media (hover: hover) and (min-width: 681px) {
+  .act-group[data-tip]:hover::after {
+    content: attr(data-tip);
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    background: var(--ink);
+    color: var(--surface);
+    font-size: 11.5px;
+    font-weight: 500;
+    padding: 4px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+    pointer-events: none;
+    box-shadow: 0 6px 16px rgba(26, 24, 21, 0.22);
+    z-index: 30;
+  }
+}
+
+/* Star button with live site-wide bookmark counter */
+.act-star.has-count {
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg);
+}
+.act-star.starred.has-count {
+  border-color: rgba(217, 119, 6, 0.38);
+  background: rgba(217, 119, 6, 0.08);
+}
+.star-cnt {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+/* Genuine popularity tag (earned when >= 3 bookmarks or strong group+save interest) */
+.tag-hot {
+  background: rgba(198, 58, 30, 0.12);
+  color: var(--accent);
+  border: 1px solid rgba(198, 58, 30, 0.28);
+  font-weight: 700;
+}
+[data-theme="dark"] .tag-hot {
+  background: rgba(232, 93, 63, 0.18);
+  border-color: rgba(232, 93, 63, 0.36);
+}
 
 @media (max-width: 680px) {
   .row-item {
@@ -1985,3 +2108,75 @@ button { cursor: pointer; }
 }
 .group-pick-meta { font-size: 11.5px; color: var(--ink-3); margin-bottom: 2px; }
 .group-pick-title { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+/* ---------- Demo Sandbox Course & Group Styles ---------- */
+.tag-demo {
+  background: var(--ink);
+  color: var(--bg);
+  font-family: var(--font-display);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  border-radius: 5px;
+}
+.demo-section {
+  margin-bottom: 24px;
+}
+.demo-head {
+  border-top: 1.5px dashed var(--border-strong);
+  padding-top: 10px;
+}
+.demo-head h2 {
+  font-size: 14.5px;
+  color: var(--ink-2);
+}
+.demo-sheet {
+  border: 1.5px dashed var(--border-strong);
+  background: var(--surface);
+}
+.row-item.is-demo {
+  border-left: 3px solid var(--accent);
+}
+.demo-title-btn {
+  border: none;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  text-align: left;
+  font: inherit;
+  color: var(--ink);
+  cursor: pointer;
+}
+.demo-title-btn:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.group-card.is-demo {
+  border-style: dashed;
+  border-width: 1.5px;
+  border-color: var(--border-strong);
+}
+.group-demo-banner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 11px 13px;
+  border-radius: 12px;
+  background: var(--bg);
+  border: 1.5px dashed var(--border-strong);
+  margin-bottom: 14px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+.group-demo-banner strong {
+  display: block;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+.group-demo-banner p {
+  margin: 0;
+}
