@@ -17,7 +17,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
+<script>(function(){try{var t=localStorage.getItem('pt_radar_theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
 </head>
 <body>
 <header class="site-head">
@@ -33,9 +34,14 @@
       <button type="button" class="nav-link" id="submitBtn">投稿課程</button>
       <a class="nav-link" href="credits.html">換照指南</a>
       <a class="nav-link" href="feed.xml" target="_blank" rel="noopener">RSS</a>
-      <button type="button" class="icon-toggle" id="themeBtn" aria-label="切換深淺色" title="切換深淺色">
-        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-      </button>
+      <div id="hdr-theme" title="拖曳或點一下，切換深色／淺色">
+        <div data-ld-part="toggle-daylight" lang="zh-Hant">
+          <canvas class="scene" aria-hidden="true"></canvas>
+          <button class="hit" type="button" role="switch" aria-checked="false" aria-label="日夜主題切換"></button>
+          <span class="vh" role="status" aria-live="polite" data-status></span>
+          <span class="probe" aria-hidden="true"></span>
+        </div>
+      </div>
     </nav>
   </div>
 </header>
@@ -363,6 +369,7 @@
   </div>
 </footer>
 
-<script src="app.js?v=7"></script>
+<script src="daylight-toggle.js?v=8"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>

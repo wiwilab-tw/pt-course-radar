@@ -381,10 +381,88 @@ button { cursor: pointer; }
 }
 .icon-toggle:hover { background: var(--surface-subtle); border-color: var(--ink); color: var(--ink); }
 
+/* GKA 日夜膠囊主題切換鈕 (UI by @Lattice_Node — ludion.ai/p/toggle-daylight, MIT) */
+#hdr-theme {
+  width: 78px;
+  flex-shrink: 0;
+  line-height: 0;
+  display: inline-flex;
+  align-items: center;
+}
+#hdr-theme [data-ld-part="toggle-daylight"] {
+  --ld-shadow: 0 2px 8px rgb(27 33 70 / .18);
+}
+[data-ld-part="toggle-daylight"] {
+  --_bg: var(--ld-bg, #f5ecd9);
+  --_surface: var(--ld-surface, #8c9a62);
+  --_fg: var(--ld-fg, #1b2146);
+  --_muted: var(--ld-muted, #7f97b3);
+  --_accent: var(--ld-accent, #efa02c);
+  --_radius: var(--ld-radius, 9999px);
+  --_font: var(--ld-font, system-ui, sans-serif);
+  --_space: var(--ld-space, 8px);
+  --_shadow: var(--ld-shadow, 0 8px 24px rgb(27 33 70 / .2));
+  --_motion: var(--ld-motion, 200ms);
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  aspect-ratio: 1.6439;
+  font-family: var(--_font);
+  color: var(--_fg);
+}
+[data-ld-part="toggle-daylight"] .probe { display: none; }
+[data-ld-part="toggle-daylight"] .vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+[data-ld-part="toggle-daylight"] .scene {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+[data-ld-part="toggle-daylight"] .hit {
+  position: absolute;
+  top: 12.121%;
+  left: 7.373%;
+  width: 85.253%;
+  height: 75.758%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--_radius);
+  background: transparent;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+[data-ld-part="toggle-daylight"] .hit:active { cursor: grabbing; }
+[data-ld-part="toggle-daylight"] .hit:focus { outline: none; }
+[data-ld-part="toggle-daylight"] .hit:focus-visible {
+  outline: 2px solid var(--_accent);
+  outline-offset: calc(var(--_space) * .5);
+  transition: outline-offset var(--_motion) ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-ld-part="toggle-daylight"] .hit:focus-visible { transition: none; }
+}
+
 @media (max-width: 600px) {
   .head-row { gap: 10px; }
   .head-nav { gap: 11px; width: 100%; justify-content: flex-start; padding-top: 2px; }
-  .icon-toggle { margin-left: auto; }
+  .icon-toggle, #hdr-theme { margin-left: auto; }
+  #hdr-theme { width: 68px; }
 }
 
 /* ---------- Sticky Toolbar (GKA Special Tests Catalog Craft) ---------- */

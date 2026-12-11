@@ -161,7 +161,8 @@ def _write_share_pages(payload: Dict[str, Any], site_url: str) -> int:
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=7">
+<link rel="stylesheet" href="../style.css?v=8">
+<script>(function(){{try{{var t=localStorage.getItem('pt_radar_theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');}}catch(e){{}}}})();</script>
 </head>
 <body class="share-page">
   <header class="site-head">
@@ -171,7 +172,17 @@ def _write_share_pages(payload: Dict[str, Any], site_url: str) -> int:
         <span class="brand-sep" aria-hidden="true">/</span>
         <a class="brand-back" href="../index.html">← 返回物理治療進修雷達</a>
       </div>
-      <a class="nav-link" href="../credits.html">換照指南</a>
+      <div class="head-nav">
+        <a class="nav-link" href="../credits.html">換照指南</a>
+        <div id="hdr-theme" title="拖曳或點一下，切換深色／淺色">
+          <div data-ld-part="toggle-daylight" lang="zh-Hant">
+            <canvas class="scene" aria-hidden="true"></canvas>
+            <button class="hit" type="button" role="switch" aria-checked="false" aria-label="日夜主題切換"></button>
+            <span class="vh" role="status" aria-live="polite" data-status></span>
+            <span class="probe" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
     </div>
   </header>
   <main class="wrap share-main">
@@ -217,6 +228,7 @@ def _write_share_pages(payload: Dict[str, Any], site_url: str) -> int:
       </div>
     </div>
   </footer>
+  <script src="../daylight-toggle.js?v=8"></script>
 </body>
 </html>
 """
