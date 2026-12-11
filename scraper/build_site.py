@@ -158,12 +158,18 @@ def _write_share_pages(payload: Dict[str, Any], site_url: str) -> int:
 <meta property="og:description" content="{_esc(og_desc)}">
 <meta property="og:url" content="{_esc(site_url)}/i/{_esc(iid)}.html">
 <meta property="og:site_name" content="物理治療進修雷達">
-<link rel="stylesheet" href="../style.css?v=4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=6">
 </head>
 <body class="share-page">
   <header class="site-head">
     <div class="wrap head-row">
-      <a class="brand-back" href="../index.html">← 返回物理治療進修雷達</a>
+      <div class="brand-lockup">
+        <a class="wiwi-wordmark" href="https://wiwilab.com">WIWI<b>LAB</b></a>
+        <a class="brand-back" href="../index.html">← 返回物理治療進修雷達</a>
+      </div>
       <a class="nav-link" href="../credits.html">換照指南</a>
     </div>
   </header>

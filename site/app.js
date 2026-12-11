@@ -1155,7 +1155,11 @@
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       DATA = await res.json();
 
-      $('#srcCount').textContent = String(DATA.stats?.sources_count ?? (DATA.sources || []).length);
+      const srcTotal = String(DATA.stats?.sources_count ?? (DATA.sources || []).length);
+      $('#srcCount').textContent = srcTotal;
+      if ($('#kpiSources')) $('#kpiSources').textContent = srcTotal;
+      if ($('#kpiUpcoming')) $('#kpiUpcoming').textContent = String(DATA.stats?.upcoming_courses ?? '—');
+      if ($('#kpiCredits')) $('#kpiCredits').textContent = String(DATA.stats?.pt_credit_courses ?? '—');
       if (DATA.generated_at) {
         const dt = new Date(DATA.generated_at);
         $('#updatedAt').textContent = isNaN(dt.getTime())
