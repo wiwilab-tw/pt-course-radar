@@ -12,6 +12,7 @@
 const DEMO_GROUP_ID = "grp_demo_sandbox";
 const DEMO_SEED_IDS = ["grp_demo_sandbox", "grp_demo_sandbox_6p", "grp_demo_sandbox_full"];
 const DEMO_COURSE_ID = "demo-group-try";
+const DEMO_COURSE_TITLE = "【團報功能體驗課・非真實開課】進階脊椎徒手評估工作坊（示範用）";
 
 const SCHEMA_STATEMENTS = [
   `CREATE TABLE IF NOT EXISTS groups (
@@ -259,7 +260,7 @@ async function fetchGroupBundle(db, groupId, viewerTokenHashes) {
 async function resetDemoGroup(db) {
   const baseMs = Date.now();
   const iso = (offsetSec) => new Date(baseMs + offsetSec * 1000).toISOString();
-  const courseTitle = "【團報功能體驗課・非真實開課】進階脊椎徒手評估工作坊（示範沙盒）";
+  const courseTitle = DEMO_COURSE_TITLE;
   const courseUrl = "https://pt.wiwilab.com/#demo-group-try";
 
   // Clean up any user-created temporary demo groups + reset all 3 seed pools
@@ -278,9 +279,10 @@ async function resetDemoGroup(db) {
 
   const upsertGroupSql = `INSERT INTO groups
     (id, course_id, course_title, course_date, course_url, source_name, target_size, discount_note, payment_mode, deadline, status, leader_token_hash, created_at, matched_at)
-    VALUES (?, ?, ?, '2099-12-31', ?, 'WIWILAB 體驗沙盒', ?, ?, ?, '', ?, ?, ?, ?)
+    VALUES (?, ?, ?, '2099-12-31', ?, 'WIWILAB 示範用', ?, ?, ?, '', ?, ?, ?, ?)
     ON CONFLICT(id) DO UPDATE SET
       course_title = excluded.course_title,
+      source_name = excluded.source_name,
       target_size = excluded.target_size,
       discount_note = excluded.discount_note,
       payment_mode = excluded.payment_mode,
@@ -381,14 +383,14 @@ async function resetDemoGroup(db) {
 
 async function ensureDemoGroup(db) {
   const { results: rows } = await db
-    .prepare(`SELECT id, status, matched_at FROM groups WHERE id IN (?, ?, ?)`)
+    .prepare(`SELECT id, status, matched_at, course_title, source_name FROM groups WHERE id IN (?, ?, ?)`)
     .bind(...DEMO_SEED_IDS)
     .all();
 
   const found = new Map((rows || []).map((r) => [r.id, r]));
   for (const sid of DEMO_SEED_IDS) {
     const r = found.get(sid);
-    if (!r || r.status === "cancelled") {
+    if (!r || r.status === "cancelled" || r.course_title !== DEMO_COURSE_TITLE || r.source_name !== "WIWILAB 示範用") {
       await resetDemoGroup(db);
       return;
     }

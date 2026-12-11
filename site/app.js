@@ -28,8 +28,8 @@
     kind: 'course',
     is_demo: true,
     source_id: 'demo',
-    source_name: 'WIWILAB 體驗沙盒',
-    title: '【團報功能體驗課・非真實開課】進階脊椎徒手評估工作坊（示範沙盒）',
+    source_name: 'WIWILAB 示範用',
+    title: '【團報功能體驗課・非真實開課】進階脊椎徒手評估工作坊（示範用）',
     url: 'https://pt.wiwilab.com/#demo-group-try',
     event_date: '2099-12-31',
     location_tags: ['online'],
@@ -78,7 +78,7 @@
       : '試點星號收藏，立即看全站熱門度計數變化';
 
     return `
-      <section class="month-group demo-section" aria-label="功能體驗沙盒">
+      <section class="month-group demo-section" aria-label="功能體驗示範">
         <div class="month-head demo-head">
           <h2>功能體驗課（歡迎試用同課多團湊人與收藏熱度）</h2>
           <button type="button" class="link-btn" id="hideDemoBtn">暫時隱藏</button>
@@ -88,13 +88,13 @@
             <div class="row-date">
               <div class="date-main">DEMO</div>
               <div class="date-sub">隨時可試</div>
-              <span class="date-loc">體驗沙盒</span>
+              <span class="date-loc">示範用</span>
             </div>
             <div class="row-body">
               <div class="row-eyebrow">
                 <span class="tag tag-demo">DEMO 試用</span>
                 <span class="eyebrow-sep">·</span>
-                <span class="eyebrow-src">WIWILAB 體驗沙盒</span>
+                <span class="eyebrow-src">WIWILAB 示範用</span>
                 <span class="eyebrow-sep">·</span>
                 <span>非真實開課</span>
               </div>

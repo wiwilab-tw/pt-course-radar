@@ -436,12 +436,12 @@
       const course = modalMode.course;
       const isDemoCourse = !!course.is_demo || course.id === 'demo-group-try';
       const existing = GROUPS.filter((g) => g.course_id === course.id && g.status !== 'cancelled');
-      if (eyeEl) eyeEl.textContent = isDemoCourse ? 'DEMO SANDBOX · 同課多團真實情境' : 'GROUP BUY · ZERO-ESCROW';
+      if (eyeEl) eyeEl.textContent = isDemoCourse ? 'DEMO · 同課多團示範用' : 'GROUP BUY · ZERO-ESCROW';
       if (titleEl) titleEl.textContent = isDemoCourse ? '同課多團湊人體驗' : '團報湊人';
 
       const courseCard = `
         <div class="group-course-ref">
-          <div class="group-course-ref-meta">${isDemoCourse ? 'WIWILAB 體驗沙盒 · 隨時可試' : `${esc(course.source_name)}${course.event_date ? ` · ${esc(course.event_date)}` : ''}`}${course.price_raw ? ` · ${esc(course.price_raw)}` : ''}</div>
+          <div class="group-course-ref-meta">${isDemoCourse ? 'WIWILAB 示範用 · 隨時可試' : `${esc(course.source_name)}${course.event_date ? ` · ${esc(course.event_date)}` : ''}`}${course.price_raw ? ` · ${esc(course.price_raw)}` : ''}</div>
           ${
             isDemoCourse
               ? `<div class="group-course-ref-title">${esc(course.title)}</div>`
@@ -614,7 +614,7 @@
       }
 
       const isDemo = !!g.is_demo;
-      if (eyeEl) eyeEl.textContent = isDemo ? 'DEMO SANDBOX · 團報體驗沙盒' : `GROUP #${g.id.toUpperCase()} · ZERO-ESCROW`;
+      if (eyeEl) eyeEl.textContent = isDemo ? 'DEMO · 團報示範用' : `GROUP #${g.id.toUpperCase()} · ZERO-ESCROW`;
       if (titleEl) titleEl.textContent = g.status === 'recruiting' ? `${isDemo ? '體驗團' : '團報'}招募中（${g.filled_count}/${g.target_size} 人）` : g.status === 'completed' ? '全員已完成報名' : '已成團！聯絡方式已解鎖';
 
       const shareUrl = `${window.location.origin}/?g=${encodeURIComponent(g.id)}`;
@@ -626,7 +626,7 @@
         ? `
           <div class="group-demo-banner">
             <div>
-              <strong>沙盒體驗模式（非真實課程）</strong>
+              <strong>示範用體驗團（非真實課程）</strong>
               <p>隨意填寫暱稱與測試用 LINE ID 上車即可體驗完整流程；隨時可切換本課其他體驗團或一鍵重置全部 3 團。</p>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -746,7 +746,7 @@
 
       box.innerHTML = `
         <div class="group-course-ref">
-          <div class="group-course-ref-meta">${isDemo ? 'WIWILAB 體驗沙盒 · 隨時可試' : `${esc(g.source_name)}${g.course_date ? ` · ${esc(g.course_date)}` : ''}`}</div>
+          <div class="group-course-ref-meta">${isDemo ? 'WIWILAB 示範用 · 隨時可試' : `${esc(g.source_name)}${g.course_date ? ` · ${esc(g.course_date)}` : ''}`}</div>
           ${
             isDemo
               ? `<div class="group-course-ref-title">${esc(g.course_title)}</div>`
@@ -772,7 +772,7 @@
         openCourseModal({
           id: 'demo-group-try',
           is_demo: true,
-          source_name: 'WIWILAB 體驗沙盒',
+          source_name: 'WIWILAB 示範用',
           title: g.course_title,
           url: g.course_url || '#',
           event_date: '2099-12-31',
