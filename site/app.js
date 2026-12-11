@@ -1,0 +1,1035 @@
+'use strict';
+
+(function () {
+  const LS_FILTERS = 'pt_radar_filters_v2';
+  const LS_STARS = 'pt_radar_stars_v1';
+  const LS_VISIT = 'pt_radar_visit_v1';
+  const LS_TRACKER = 'pt_radar_tracker_v1';
+  const LS_THEME = 'pt_radar_theme';
+  const LS_GUIDE = 'pt_radar_guide_seen_v1';
+
+  const SVG = {
+    star: '<svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+    cal: '<svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
+    link: '<svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>',
+    doc: '<svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>',
+    ext: '<svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>',
+  };
+
+  let DATA = null;
+  let HEALTH = null;
+
+  const state = {
+    tab: 'courses',
+    q: '',
+    sort: 'event',
+    quickPtCredit: false,
+    quickMandatory: false,
+    quickLtc: false,
+    quickOnline: false,
+    quickFree: false,
+    quickStudent: false,
+    sources: new Set(),
+    domains: new Set(),
+    methods: new Set(),
+    locations: new Set(),
+    months: new Set(),
+    hidePast: true,
+    hideDoctorOnly: true,
+    starredOnly: false,
+    stars: new Set(),
+    prevVisitTs: '',
+    calMonth: null,
+    calDay: null,
+  };
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const DOW = ['週日', '週一', '週二', '週三', '週四', '週五', '週六'];
+
+  function fmtDateLocal(d) {
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+
+  function todayStr() {
+    return (DATA && DATA.today) || fmtDateLocal(new Date());
+  }
+
+  function isPastCourse(it) {
+    const end = it.event_end_date || it.event_date;
+    return Boolean(end && end < todayStr());
+  }
+
+  function daysUntil(dateStr) {
+    if (!dateStr) return null;
+    const t = new Date(`${todayStr()}T00:00:00`);
+    const target = new Date(`${dateStr}T00:00:00`);
+    if (isNaN(target.getTime())) return null;
+    return Math.round((target - t) / 86400000);
+  }
+
+  function escHtml(s) {
+    return String(s || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const t = $('#toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { t.hidden = true; }, 2200);
+  }
+
+  /* ---------- Clean Display Formatters ---------- */
+  function formatDateCell(it) {
+    if (!it.event_date) return { main: '日期待定', sub: '' };
+    const start = it.event_date;
+    const end = it.event_end_date || start;
+    const mmdd = s => s.slice(5).replace('-', '/');
+    const dt = new Date(`${start}T00:00:00`);
+    const dow = isNaN(dt.getTime()) ? '' : DOW[dt.getDay()];
+
+    if (end !== start) {
+      return { main: mmdd(start), sub: `至 ${mmdd(end)}` };
+    }
+    return { main: mmdd(start), sub: dow };
+  }
+
+  function formatPtCreditShort(c) {
+    if (!c || !c.has_pt_credit) return '';
+    const raw = c.credit_text || '';
+    const pending = raw.includes('申請中') ? '（申請中）' : '';
+    if (c.pt_total) {
+      return `PT ${c.pt_total} 點${pending}`;
+    }
+    const m = raw.match(/(\d+(?:\.\d+)?)\s*(?:點|學分|積分)/);
+    if (m) {
+      return `PT ${m[1]} 點${pending}`;
+    }
+    return `PT 積分${pending}`;
+  }
+
+  function formatMandatoryLabel(it) {
+    const hay = `${it.title || ''} ${it.credits?.credit_text || ''}`;
+    const tags = [];
+    if (/感控|感染管制|手部衛生|clean\s*hands/i.test(hay)) tags.push('感控');
+    if (/性別|性平/.test(hay)) tags.push('性別');
+    if (/職安法|法規/.test(hay)) tags.push('法規');
+    if (/倫理/.test(hay)) tags.push('倫理');
+    if (!tags.length) return '品質／倫理／法規';
+    return tags.slice(0, 2).join('・');
+  }
+
+  function formatPriceShort(it) {
+    if (it.is_free) return { text: '免費', highlight: true };
+    if (it.price_member_free) {
+      if (it.price_min && it.price_min > 0) {
+        return { text: `會員免費 / 他員 $${it.price_min.toLocaleString()}`, highlight: true };
+      }
+      return { text: '會員免費', highlight: true };
+    }
+    if (it.price_raw) {
+      const cleaned = it.price_raw.replace(/NT\$\s*/gi, '$').replace(/\s*~\s*/g, '–');
+      return { text: cleaned, highlight: false };
+    }
+    if (it.price_min != null && it.price_min > 0) {
+      return { text: `$${it.price_min.toLocaleString()}`, highlight: false };
+    }
+    return null;
+  }
+
+  function cleanSummary(raw) {
+    if (!raw) return '';
+    let s = raw.replace(/https?:\/\/\S+/g, '').replace(/\s+/g, ' ').trim();
+    // Skip pure platform boilerplate
+    if (/^(台北市物理治療師公會|台中市物理治療師公會|TPTA 協辦|藍海學苑專業實務課程)/.test(s)) return '';
+    return s;
+  }
+
+  /* ---------- Theme ---------- */
+  function initTheme() {
+    const saved = localStorage.getItem(LS_THEME);
+    if (saved) document.documentElement.setAttribute('data-theme', saved);
+    else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    }
+    $('#themeBtn')?.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem(LS_THEME, next);
+    });
+  }
+
+  /* ---------- Persistence ---------- */
+  function loadState() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(LS_FILTERS) || '{}');
+      if (raw.sort) state.sort = raw.sort;
+      if (typeof raw.hidePast === 'boolean') state.hidePast = raw.hidePast;
+      if (typeof raw.hideDoctorOnly === 'boolean') state.hideDoctorOnly = raw.hideDoctorOnly;
+      if (typeof raw.quickPtCredit === 'boolean') state.quickPtCredit = raw.quickPtCredit;
+      if (typeof raw.quickMandatory === 'boolean') state.quickMandatory = raw.quickMandatory;
+      if (typeof raw.quickLtc === 'boolean') state.quickLtc = raw.quickLtc;
+      if (typeof raw.quickOnline === 'boolean') state.quickOnline = raw.quickOnline;
+      if (typeof raw.quickFree === 'boolean') state.quickFree = raw.quickFree;
+      if (typeof raw.quickStudent === 'boolean') state.quickStudent = raw.quickStudent;
+      ['sources', 'domains', 'methods', 'locations', 'months'].forEach(k => {
+        if (Array.isArray(raw[k])) state[k] = new Set(raw[k]);
+      });
+    } catch (_) {}
+
+    try {
+      const stars = JSON.parse(localStorage.getItem(LS_STARS) || '[]');
+      if (Array.isArray(stars)) state.stars = new Set(stars);
+    } catch (_) {}
+
+    try {
+      const prev = localStorage.getItem(LS_VISIT) || '';
+      state.prevVisitTs = prev;
+      localStorage.setItem(LS_VISIT, new Date().toISOString());
+    } catch (_) {}
+
+    const hash = (window.location.hash || '').replace('#', '');
+    if (hash === 'mandatory') { clearAllFilters(false); state.quickMandatory = true; }
+    else if (hash === 'pt_credit') { clearAllFilters(false); state.quickPtCredit = true; }
+    else if (hash === 'ltc') { clearAllFilters(false); state.quickLtc = true; }
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(LS_FILTERS, JSON.stringify({
+        sort: state.sort,
+        hidePast: state.hidePast,
+        hideDoctorOnly: state.hideDoctorOnly,
+        quickPtCredit: state.quickPtCredit,
+        quickMandatory: state.quickMandatory,
+        quickLtc: state.quickLtc,
+        quickOnline: state.quickOnline,
+        quickFree: state.quickFree,
+        quickStudent: state.quickStudent,
+        sources: [...state.sources],
+        domains: [...state.domains],
+        methods: [...state.methods],
+        locations: [...state.locations],
+        months: [...state.months],
+      }));
+    } catch (_) {}
+  }
+
+  function saveStars() {
+    try { localStorage.setItem(LS_STARS, JSON.stringify([...state.stars])); } catch (_) {}
+  }
+
+  function clearAllFilters(rerender = true) {
+    state.q = '';
+    state.quickPtCredit = false;
+    state.quickMandatory = false;
+    state.quickLtc = false;
+    state.quickOnline = false;
+    state.quickFree = false;
+    state.quickStudent = false;
+    state.sources.clear();
+    state.domains.clear();
+    state.methods.clear();
+    state.locations.clear();
+    state.months.clear();
+    state.starredOnly = false;
+    state.calDay = null;
+    if ($('#searchInput')) $('#searchInput').value = '';
+    if ($('#chkStarredOnly')) $('#chkStarredOnly').checked = false;
+    saveState();
+    if (rerender) renderAll();
+  }
+
+  /* ---------- Taxonomy Helpers ---------- */
+  function taxMap(key) {
+    const m = {};
+    ((DATA && DATA.taxonomy && DATA.taxonomy[key]) || []).forEach(x => { m[x.id] = x.label; });
+    return m;
+  }
+
+  function upcomingMonths() {
+    const base = new Date(`${todayStr()}T00:00:00`);
+    const out = [];
+    for (let i = 0; i < 6; i++) {
+      const d = new Date(base.getFullYear(), base.getMonth() + i, 1);
+      const ym = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+      out.push({ id: ym, label: `${d.getFullYear()}/${d.getMonth() + 1}月` });
+    }
+    return out;
+  }
+
+  /* ---------- Filtering & Sorting ---------- */
+  function baseCourses() {
+    return (DATA?.items || []).filter(it => it.kind === 'course');
+  }
+
+  function filteredCourses() {
+    const q = state.q.trim().toLowerCase();
+    const list = baseCourses().filter(it => {
+      if (state.hidePast && isPastCourse(it)) return false;
+      if (state.hideDoctorOnly && it.eligibility?.doctor_only) return false;
+      if (state.starredOnly && !state.stars.has(it.id)) return false;
+
+      if (state.quickPtCredit && !it.credits?.has_pt_credit) return false;
+      if (state.quickMandatory && !it.credits?.has_mandatory_category) return false;
+      if (state.quickLtc && !it.credits?.has_ltc_credit) return false;
+      if (state.quickOnline && !(it.location_tags || []).includes('online')) return false;
+      if (state.quickFree && !(it.is_free || it.price_member_free)) return false;
+      if (state.quickStudent && !it.eligibility?.student_ok) return false;
+
+      if (state.sources.size && !state.sources.has(it.source_id)) return false;
+      if (state.domains.size && !(it.domains || []).some(d => state.domains.has(d))) return false;
+      if (state.methods.size && !(it.methods || []).some(m => state.methods.has(m))) return false;
+      if (state.locations.size && !(it.location_tags || []).some(l => state.locations.has(l))) return false;
+      if (state.months.size && !(it.event_date && state.months.has(it.event_date.slice(0, 7)))) return false;
+
+      if (state.tab === 'calendar' && state.calDay) {
+        const s = it.event_date || '';
+        const e = it.event_end_date || s;
+        if (!s || state.calDay < s || state.calDay > e) return false;
+      }
+
+      if (q) {
+        const hay = [
+          it.title, it.course_code, it.source_name, it.organizer,
+          it.lecturer, it.location_raw, it.summary, it.credits?.credit_text,
+        ].join(' ').toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    list.sort((a, b) => {
+      if (state.sort === 'event') {
+        const da = a.event_date || '9999-99-99';
+        const db = b.event_date || '9999-99-99';
+        if (da !== db) return da < db ? -1 : 1;
+        return (a.title || '').localeCompare(b.title || '', 'zh-Hant');
+      }
+      if (state.sort === 'price') {
+        const pa = a.is_free ? 0 : (a.price_member_free ? 1 : (a.price_min != null ? a.price_min : 999999));
+        const pb = b.is_free ? 0 : (b.price_member_free ? 1 : (b.price_min != null ? b.price_min : 999999));
+        if (pa !== pb) return pa - pb;
+        return (a.event_date || '9999-99-99').localeCompare(b.event_date || '9999-99-99');
+      }
+      const ra = a.published_at || (a.first_seen_at || '').slice(0, 10);
+      const rb = b.published_at || (b.first_seen_at || '').slice(0, 10);
+      if (ra !== rb) return ra > rb ? -1 : 1;
+      return (a.event_date || '9999-99-99').localeCompare(b.event_date || '9999-99-99');
+    });
+
+    return list;
+  }
+
+  function filteredNotices() {
+    const q = state.q.trim().toLowerCase();
+    return (DATA?.items || [])
+      .filter(it => it.kind === 'notice')
+      .filter(it => !q || `${it.title} ${it.source_name} ${it.summary}`.toLowerCase().includes(q))
+      .sort((a, b) => (b.published_at || '').localeCompare(a.published_at || ''));
+  }
+
+  /* ---------- Calendar Export ---------- */
+  function downloadIcs(it) {
+    if (!it.event_date) return;
+    const d1 = it.event_date.replace(/-/g, '');
+    const endRaw = it.event_end_date || it.event_date;
+    const endDate = new Date(`${endRaw}T00:00:00`);
+    endDate.setDate(endDate.getDate() + 1);
+    const d2 = fmtDateLocal(endDate).replace(/-/g, '');
+    const esc = s => String(s || '').replace(/([,;\\])/g, '\\$1').replace(/\n/g, '\\n');
+    const lines = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//PT Course Radar TW//ZH',
+      'BEGIN:VEVENT',
+      `UID:pt-radar-${it.id}@pt-radar`,
+      `DTSTART;VALUE=DATE:${d1}`,
+      `DTEND;VALUE=DATE:${d2}`,
+      `SUMMARY:${esc(`[PT] ${it.title}`)}`,
+      `LOCATION:${esc(it.location_raw || '')}`,
+      `DESCRIPTION:${esc(`來源：${it.source_name}\n報名頁：${it.url}`)}`,
+      `URL:${it.url}`,
+      'END:VEVENT',
+      'END:VCALENDAR',
+    ];
+    const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `pt-course-${it.id}.ics`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+    showToast('已下載行事曆檔（.ics）');
+  }
+
+  /* ---------- UI Rendering ---------- */
+  function renderQuickChips() {
+    const wrap = $('#quickChips');
+    if (!wrap || !DATA) return;
+    const pool = baseCourses().filter(it => (!state.hidePast || !isPastCourse(it)) && (!state.hideDoctorOnly || !it.eligibility?.doctor_only));
+    const defs = [
+      { key: 'quickPtCredit', label: 'PT 積分', count: pool.filter(x => x.credits?.has_pt_credit).length },
+      { key: 'quickMandatory', label: '品質／倫理／法規', count: pool.filter(x => x.credits?.has_mandatory_category).length },
+      { key: 'quickLtc', label: '長照積分', count: pool.filter(x => x.credits?.has_ltc_credit).length },
+      { key: 'quickOnline', label: '線上課', count: pool.filter(x => (x.location_tags || []).includes('online')).length },
+      { key: 'quickFree', label: '免費／會員免費', count: pool.filter(x => x.is_free || x.price_member_free).length },
+      { key: 'quickStudent', label: '學生可報', count: pool.filter(x => x.eligibility?.student_ok).length },
+    ];
+    wrap.innerHTML = defs.map(d => `
+      <button type="button" class="chip ${state[d.key] ? 'active' : ''}" data-quick="${d.key}" aria-pressed="${state[d.key]}">
+        ${d.label} <span class="chip-n">${d.count}</span>
+      </button>
+    `).join('');
+  }
+
+  function sourceIconHtml(sourceId, sourceName) {
+    const src = (DATA?.sources || []).find(s => s.id === sourceId);
+    const icon = src && src.icon;
+    if (!icon) return '';
+    return `<img class="src-icon" src="${escHtml(icon)}" alt="" width="15" height="15" loading="lazy" decoding="async">`;
+  }
+
+  function renderFilterChips() {
+    if (!DATA) return;
+    const pool = baseCourses().filter(it => (!state.hidePast || !isPastCourse(it)) && (!state.hideDoctorOnly || !it.eligibility?.doctor_only));
+
+    const fill = (containerId, rows, setObj, countFn, groupKey, withIcon = false) => {
+      const box = $(containerId);
+      if (!box) return;
+      box.innerHTML = rows.map(r => {
+        const cnt = countFn(r.id);
+        const active = setObj.has(r.id);
+        const ico = withIcon && r.icon ? `<img class="src-icon" src="${escHtml(r.icon)}" alt="" width="14" height="14" loading="lazy">` : '';
+        return `<button type="button" class="chip ${active ? 'active' : ''}" data-fgroup="${groupKey}" data-fid="${escHtml(r.id)}">${ico}${escHtml(r.label)} <span class="chip-n">${cnt}</span></button>`;
+      }).join('');
+      const hintEl = $(`[data-hint="${groupKey}"]`);
+      if (hintEl) hintEl.textContent = setObj.size ? `已選 ${setObj.size}` : '';
+    };
+
+    fill('#chipsSources', (DATA.sources || []).map(s => ({ id: s.id, label: s.name, icon: s.icon })), state.sources,
+      id => pool.filter(x => x.source_id === id).length, 'sources', true);
+    fill('#chipsDomains', DATA.taxonomy?.domains || [], state.domains,
+      id => pool.filter(x => (x.domains || []).includes(id)).length, 'domains');
+    fill('#chipsMethods', DATA.taxonomy?.methods || [], state.methods,
+      id => pool.filter(x => (x.methods || []).includes(id)).length, 'methods');
+    const locs = (DATA.taxonomy?.location_tags || []).filter(t =>
+      pool.some(x => (x.location_tags || []).includes(t.id)) || state.locations.has(t.id)
+    );
+    fill('#chipsLocations', locs, state.locations,
+      id => pool.filter(x => (x.location_tags || []).includes(id)).length, 'locations');
+    fill('#chipsMonths', upcomingMonths(), state.months,
+      id => pool.filter(x => (x.event_date || '').startsWith(id)).length, 'months');
+
+    $$('#sortSeg button').forEach(b => b.classList.toggle('active', b.dataset.sort === state.sort));
+    if ($('#chkHidePast')) $('#chkHidePast').checked = state.hidePast;
+    if ($('#chkHideDoctorOnly')) $('#chkHideDoctorOnly').checked = state.hideDoctorOnly;
+    if ($('#chkStarredOnly')) $('#chkStarredOnly').checked = state.starredOnly;
+    const docCnt = DATA.stats?.doctor_only_count || 0;
+    if ($('#docFilteredHint')) $('#docFilteredHint').textContent = docCnt > 0 ? `（${docCnt}）` : '';
+
+    const activeCnt =
+      state.sources.size + state.domains.size + state.methods.size + state.locations.size + state.months.size +
+      (state.starredOnly ? 1 : 0) + (!state.hidePast ? 1 : 0);
+    const badge = $('#filterCount');
+    if (badge) {
+      badge.textContent = String(activeCnt);
+      badge.hidden = activeCnt === 0;
+    }
+    $('#filterBtn')?.classList.toggle('is-active', activeCnt > 0);
+  }
+
+  function renderActiveBar() {
+    const bar = $('#activeBar');
+    if (!bar) return;
+    const pills = [];
+    const push = (label, onRemove) => pills.push({ label, onRemove });
+
+    if (state.q.trim()) push(`搜尋：${state.q.trim()}`, () => { state.q = ''; $('#searchInput').value = ''; });
+    if (state.quickPtCredit) push('PT 積分', () => { state.quickPtCredit = false; });
+    if (state.quickMandatory) push('品質／倫理／法規', () => { state.quickMandatory = false; });
+    if (state.quickLtc) push('長照積分', () => { state.quickLtc = false; });
+    if (state.quickOnline) push('線上課', () => { state.quickOnline = false; });
+    if (state.quickFree) push('免費／會員免費', () => { state.quickFree = false; });
+    if (state.quickStudent) push('學生可報', () => { state.quickStudent = false; });
+    if (state.starredOnly) push('我的收藏', () => { state.starredOnly = false; });
+    if (state.calDay && state.tab === 'calendar') push(`日期：${state.calDay}`, () => { state.calDay = null; });
+
+    const srcMap = {};
+    (DATA?.sources || []).forEach(s => { srcMap[s.id] = s.name; });
+    const domMap = taxMap('domains');
+    const metMap = taxMap('methods');
+    const locMap = taxMap('location_tags');
+
+    state.sources.forEach(id => push(srcMap[id] || id, () => state.sources.delete(id)));
+    state.domains.forEach(id => push(domMap[id] || id, () => state.domains.delete(id)));
+    state.methods.forEach(id => push(metMap[id] || id, () => state.methods.delete(id)));
+    state.locations.forEach(id => push(locMap[id] || id, () => state.locations.delete(id)));
+    state.months.forEach(id => push(id, () => state.months.delete(id)));
+
+    if (!pills.length) {
+      bar.hidden = true;
+      bar.innerHTML = '';
+      return;
+    }
+
+    bar.hidden = false;
+    bar.innerHTML = '';
+    pills.forEach(p => {
+      const span = document.createElement('span');
+      span.className = 'active-pill';
+      span.innerHTML = `${escHtml(p.label)} `;
+      const x = document.createElement('button');
+      x.type = 'button';
+      x.textContent = '×';
+      x.setAttribute('aria-label', `移除 ${p.label}`);
+      x.addEventListener('click', () => { p.onRemove(); saveState(); renderAll(); });
+      span.appendChild(x);
+      bar.appendChild(span);
+    });
+    const clr = document.createElement('button');
+    clr.type = 'button';
+    clr.className = 'link-btn';
+    clr.textContent = '清除全部';
+    clr.addEventListener('click', () => clearAllFilters(true));
+    bar.appendChild(clr);
+  }
+
+  function renderCourseRow(it, locMap, domMap) {
+    const past = isPastCourse(it);
+    const starred = state.stars.has(it.id);
+    const isNew = Boolean(state.prevVisitTs && it.first_seen_at && it.first_seen_at > state.prevVisitTs);
+    const c = it.credits || {};
+    const elig = it.eligibility || {};
+
+    const dcell = formatDateCell(it);
+    const locShort = (it.location_tags || [])
+      .filter(x => x !== 'unknown')
+      .map(id => id === 'online' ? '線上' : (locMap[id] || id))
+      .slice(0, 2)
+      .join(' · ') || '待公告';
+
+    // Eyebrow: Official Source Icon + Source · Code · Domain · Notable status only
+    const srcIco = sourceIconHtml(it.source_id, it.source_name);
+    const eyebrowParts = [`<span class="eyebrow-src-wrap">${srcIco}<span class="eyebrow-src">${escHtml(it.source_name)}</span></span>`];
+    if (it.course_code) eyebrowParts.push(`<span class="eyebrow-code">${escHtml(it.course_code)}</span>`);
+    const primaryDomain = (it.domains || []).find(d => d !== 'general');
+    if (primaryDomain && domMap[primaryDomain]) {
+      eyebrowParts.push(`<span>${escHtml(domMap[primaryDomain])}</span>`);
+    }
+    if (isNew) eyebrowParts.push('<span class="tag tag-new">NEW</span>');
+    if (it.reg_status === 'almost_full') eyebrowParts.push('<span class="tag tag-warn">即將額滿</span>');
+    else if (it.reg_status === 'full') eyebrowParts.push('<span class="tag tag-danger">已額滿</span>');
+    if (elig.doctor_only) eyebrowParts.push('<span class="tag tag-danger">限醫師</span>');
+
+    // Clean single-line metadata strip (max 2 subtle tags + crisp text items)
+    const metaNodes = [];
+    const ptCred = formatPtCreditShort(c);
+    if (ptCred) {
+      metaNodes.push(`<span class="tag tag-credit" title="${escHtml(c.credit_text || ptCred)}">${escHtml(ptCred)}</span>`);
+    }
+    if (c.has_mandatory_category) {
+      metaNodes.push(`<span class="tag tag-mand">${escHtml(formatMandatoryLabel(it))}</span>`);
+    }
+    if (c.has_ltc_credit) {
+      metaNodes.push(`<span class="tag tag-neutral">${c.ltc_points ? `長照 ${c.ltc_points} 點` : '長照積分'}</span>`);
+    }
+    const priceObj = formatPriceShort(it);
+    if (priceObj) {
+      metaNodes.push(
+        priceObj.highlight
+          ? `<span class="tag tag-free">${escHtml(priceObj.text)}</span>`
+          : `<span class="meta-item">${escHtml(priceObj.text)}</span>`
+      );
+    }
+    if (elig.student_ok) {
+      metaNodes.push('<span class="meta-item">學生可報</span>');
+    }
+    if (c.is_online_ce) {
+      metaNodes.push('<span class="meta-item" title="網路繼續教育 6 年採認上限 80 點" style="color:var(--ink-3)">網路 CE</span>');
+    }
+    if (it.reg_end_date) {
+      const rem = daysUntil(it.reg_end_date);
+      const urgent = rem !== null && rem >= 0 && rem <= 7;
+      const lbl = `截止 ${it.reg_end_date.slice(5).replace('-', '/')}${urgent ? `（剩 ${rem} 天）` : ''}`;
+      metaNodes.push(`<span class="meta-item" style="${urgent ? 'color:var(--danger-ink);font-weight:600' : 'color:var(--ink-3)'}">${escHtml(lbl)}</span>`);
+    }
+
+    // Subline: venue detail / co-hosted association / lecturer (only if useful)
+    const subParts = [];
+    if (it.location_raw && it.location_raw !== '線上課程' && !it.location_raw.startsWith('網路繼續教育') && it.location_raw.length > 3) {
+      subParts.push(`<span>${escHtml(it.location_raw)}</span>`);
+    }
+    if (it.related_sources && it.related_sources.length) {
+      const links = it.related_sources.map(s => `<a href="${escHtml(s.url)}" target="_blank" rel="noopener">${escHtml(s.source_name)}</a>`).join('、');
+      subParts.push(`<span>同課亦見 ${links}（該會會員可省費用）</span>`);
+    }
+
+    const summary = cleanSummary(it.summary);
+
+    return `
+      <article class="row-item ${past ? 'is-past' : ''} ${elig.doctor_only ? 'is-doctor-only' : ''}" data-id="${escHtml(it.id)}">
+        <div class="row-date">
+          <div class="date-main">${escHtml(dcell.main)}</div>
+          ${dcell.sub ? `<div class="date-sub">${escHtml(dcell.sub)}</div>` : ''}
+          <span class="date-loc">${escHtml(locShort)}</span>
+        </div>
+
+        <div class="row-body">
+          <div class="row-eyebrow">${eyebrowParts.join('<span class="eyebrow-sep">·</span>')}</div>
+          <h3 class="row-title">
+            <a href="${escHtml(it.url)}" target="_blank" rel="noopener">${escHtml(it.title)}</a>
+          </h3>
+          ${metaNodes.length ? `<div class="row-meta">${metaNodes.join('')}</div>` : ''}
+          ${subParts.length ? `<div class="row-subline">${subParts.join('<span class="eyebrow-sep">·</span>')}</div>` : ''}
+          ${summary ? `<p class="row-summary" data-expand title="點擊展開完整簡介">${escHtml(summary)}</p>` : ''}
+        </div>
+
+        <div class="row-actions">
+          ${it.brochure_url ? `<a class="act-icon" href="${escHtml(it.brochure_url)}" target="_blank" rel="noopener" data-tip="下載簡章 PDF" aria-label="下載簡章 PDF">${SVG.doc}<span>簡章</span></a>` : ''}
+          ${it.event_date ? `<button type="button" class="act-icon" data-ics="${escHtml(it.id)}" data-tip="下載 .ics 行事曆" aria-label="加入行事曆">${SVG.cal}<span class="act-lbl">日曆</span></button>` : ''}
+          <button type="button" class="act-icon" data-share="${escHtml(it.id)}" data-tip="複製 LINE 分享連結" aria-label="複製分享連結">${SVG.link}<span class="act-lbl">分享</span></button>
+          <button type="button" class="act-icon ${starred ? 'starred' : ''}" data-star="${escHtml(it.id)}" data-tip="${starred ? '取消收藏' : '加入收藏'}" aria-label="收藏課程">${SVG.star}<span class="act-lbl">${starred ? '已收藏' : '收藏'}</span></button>
+        </div>
+      </article>
+    `;
+  }
+
+  function renderNoticeRow(it) {
+    const pub = it.published_at ? it.published_at.slice(5).replace('-', '/') : '公告';
+    const srcIco = sourceIconHtml(it.source_id, it.source_name);
+    return `
+      <article class="row-item">
+        <div class="row-date">
+          <div class="date-main">${escHtml(pub)}</div>
+          <div class="date-sub">${it.published_at ? escHtml(it.published_at.slice(0, 4)) : ''}</div>
+        </div>
+        <div class="row-body">
+          <div class="row-eyebrow"><span class="eyebrow-src-wrap">${srcIco}<span class="eyebrow-src">${escHtml(it.source_name)}</span></span><span class="eyebrow-sep">·</span><span>${escHtml(it.summary || '公告')}</span></div>
+          <h3 class="row-title"><a href="${escHtml(it.url)}" target="_blank" rel="noopener">${escHtml(it.title)}</a></h3>
+        </div>
+        <div class="row-actions">
+          <a class="act-icon" href="${escHtml(it.url)}" target="_blank" rel="noopener" title="開啟原公告">${SVG.ext}</a>
+        </div>
+      </article>
+    `;
+  }
+
+  function renderCalendar(pool) {
+    const mount = $('#calendarMount');
+    if (!mount) return;
+    if (state.tab !== 'calendar') { mount.hidden = true; return; }
+    mount.hidden = false;
+    if (!state.calMonth) state.calMonth = todayStr().slice(0, 7);
+
+    const [y, m] = state.calMonth.split('-').map(Number);
+    const firstDow = new Date(y, m - 1, 1).getDay();
+    const daysInMonth = new Date(y, m, 0).getDate();
+
+    const counts = {};
+    pool.forEach(it => {
+      if (!it.event_date) return;
+      const s = it.event_date;
+      const e = it.event_end_date || s;
+      for (let d = 1; d <= daysInMonth; d++) {
+        const ds = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        if (ds >= s && ds <= e) counts[ds] = (counts[ds] || 0) + 1;
+      }
+    });
+
+    const shift = delta => {
+      const nd = new Date(y, m - 1 + delta, 1);
+      state.calMonth = `${nd.getFullYear()}-${String(nd.getMonth() + 1).padStart(2, '0')}`;
+      state.calDay = null;
+      renderAll();
+    };
+
+    const dows = ['日', '一', '二', '三', '四', '五', '六'];
+    let cells = dows.map(d => `<div class="cal-dow">${d}</div>`).join('');
+    for (let i = 0; i < firstDow; i++) cells += '<div class="cal-cell empty"></div>';
+    const today = todayStr();
+    for (let d = 1; d <= daysInMonth; d++) {
+      const ds = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+      const cnt = counts[ds] || 0;
+      const cls = ['cal-cell', ds === today ? 'today' : '', cnt > 0 ? 'has-ev' : '', state.calDay === ds ? 'selected' : ''].filter(Boolean).join(' ');
+      cells += `<button type="button" class="${cls}" data-calday="${ds}"><span>${d}</span>${cnt > 0 ? `<span class="cal-dot-count">${cnt} 堂</span>` : '<span></span>'}</button>`;
+    }
+
+    mount.innerHTML = `
+      <div class="cal-box">
+        <div class="cal-head">
+          <button type="button" class="tool-btn" id="calPrev">‹ 上個月</button>
+          <div class="cal-title">${y} 年 ${m} 月</div>
+          <button type="button" class="tool-btn" id="calNext">下個月 ›</button>
+        </div>
+        <div class="cal-grid">${cells}</div>
+      </div>
+    `;
+    $('#calPrev')?.addEventListener('click', () => shift(-1));
+    $('#calNext')?.addEventListener('click', () => shift(1));
+    $$('[data-calday]', mount).forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.calDay = state.calDay === btn.dataset.calday ? null : btn.dataset.calday;
+        renderAll();
+      });
+    });
+  }
+
+  function renderHealthPanel() {
+    const panel = $('#healthPanel');
+    if (!panel || !HEALTH) return;
+    const sources = HEALTH.sources || [];
+    $('#healthDot')?.classList.toggle('warn', sources.some(s => s.status !== 'ok'));
+    panel.innerHTML = sources.map(s => {
+      const ico = s.icon ? `<img class="src-icon" src="${escHtml(s.icon)}" alt="" width="15" height="15" loading="lazy">` : '';
+      return `
+      <div class="health-item">
+        <span class="eyebrow-src-wrap"><span class="status-dot ${s.status === 'ok' ? '' : 'warn'}" style="margin-right:0"></span>${ico}<a href="${escHtml(s.home_url)}" target="_blank" rel="noopener">${escHtml(s.source_name)}</a></span>
+        <span class="health-cnt">${s.course_count} 課${s.notice_count ? ` · ${s.notice_count} 公告` : ''}</span>
+      </div>`;
+    }).join('');
+  }
+
+  function renderAll() {
+    if (!DATA) return;
+    const locMap = taxMap('location_tags');
+    const domMap = taxMap('domains');
+
+    $$('#tabs button').forEach(b => {
+      const act = b.dataset.tab === state.tab;
+      b.classList.toggle('active', act);
+      b.setAttribute('aria-selected', String(act));
+    });
+
+    renderQuickChips();
+    renderFilterChips();
+    renderActiveBar();
+
+    const listMount = $('#listMount');
+    const notices = filteredNotices();
+
+    const savedCalDay = state.calDay;
+    state.calDay = null;
+    const coursesWithoutDay = filteredCourses();
+    state.calDay = savedCalDay;
+    const courses = filteredCourses();
+
+    if ($('#cntCourses')) $('#cntCourses').textContent = String(coursesWithoutDay.length);
+    if ($('#cntNotices')) $('#cntNotices').textContent = String(notices.length);
+
+    if (state.tab === 'calendar') renderCalendar(coursesWithoutDay);
+    else $('#calendarMount').hidden = true;
+
+    if (state.tab === 'notices') {
+      $('#resultSummary').textContent = `${notices.length} 則公會最新公告`;
+      listMount.innerHTML = notices.length
+        ? `<div class="list-sheet">${notices.map(renderNoticeRow).join('')}</div>`
+        : '<div class="empty-box">目前沒有符合搜尋條件的公告。</div>';
+      return;
+    }
+
+    const totalUpcoming = DATA.stats?.upcoming_courses ?? 0;
+    $('#resultSummary').textContent = state.calDay
+      ? `${state.calDay} · ${courses.length} 堂課程`
+      : `顯示 ${courses.length} 堂（全站近期 ${totalUpcoming} 堂）`;
+
+    if (!courses.length) {
+      listMount.innerHTML = `
+        <div class="empty-box">
+          <p style="margin:0 0 12px;color:var(--ink-2)">找不到符合目前條件的課程</p>
+          <button type="button" class="btn-solid" id="emptyClearBtn">重設篩選條件</button>
+        </div>
+      `;
+      $('#emptyClearBtn')?.addEventListener('click', () => clearAllFilters(true));
+      return;
+    }
+
+    // Group cleanly by month when sorting by event date (and not filtered to a single calendar day)
+    if (state.sort === 'event' && !state.calDay) {
+      const groups = new Map();
+      courses.forEach(it => {
+        const key = it.event_date ? it.event_date.slice(0, 7) : 'TBD';
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key).push(it);
+      });
+      const htmlBlocks = [];
+      groups.forEach((items, key) => {
+        const label = key === 'TBD' ? '日期待公告' : `${key.slice(0, 4)} 年 ${parseInt(key.slice(5, 7), 10)} 月`;
+        htmlBlocks.push(`
+          <section class="month-group">
+            <div class="month-head">
+              <h2>${escHtml(label)}</h2>
+              <span>${items.length} 堂</span>
+            </div>
+            <div class="list-sheet">${items.map(it => renderCourseRow(it, locMap, domMap)).join('')}</div>
+          </section>
+        `);
+      });
+      listMount.innerHTML = htmlBlocks.join('');
+    } else {
+      listMount.innerHTML = `<div class="list-sheet">${courses.map(it => renderCourseRow(it, locMap, domMap)).join('')}</div>`;
+    }
+  }
+
+  /* ---------- 120-pt PT Credit Tracker ---------- */
+  function initTracker() {
+    const modal = $('#trackerModal');
+    const inOff = $('#inProOffline');
+    const inOn = $('#inProOnline');
+    const inMand = $('#inMandatory');
+    const inExp = $('#inExpiry');
+    const chkInf = $('#chkInfCtrl');
+    const chkGen = $('#chkGender');
+
+    function loadTracker() {
+      try {
+        const d = JSON.parse(localStorage.getItem(LS_TRACKER) || '{}');
+        if (d.proOffline != null) inOff.value = d.proOffline;
+        if (d.proOnline != null) inOn.value = d.proOnline;
+        if (d.mandatory != null) inMand.value = d.mandatory;
+        if (d.expiry) inExp.value = d.expiry;
+        chkInf.checked = Boolean(d.infCtrl);
+        chkGen.checked = Boolean(d.gender);
+      } catch (_) {}
+    }
+
+    function updateTracker() {
+      const off = Math.max(0, parseFloat(inOff.value) || 0);
+      const onRaw = Math.max(0, parseFloat(inOn.value) || 0);
+      const onCounted = Math.min(80, onRaw);
+      const mandRaw = Math.max(0, parseFloat(inMand.value) || 0);
+      const mandCounted = Math.min(24, mandRaw);
+      const total = Math.round((off + onCounted + mandCounted) * 10) / 10;
+
+      $('#trkTotalTxt').textContent = `${total} / 120 點`;
+      $('#trkTotalBar').style.width = `${Math.min(100, (total / 120) * 100)}%`;
+
+      $('#trkMandTxt').textContent = `${mandRaw} 點（計入 ${mandCounted}）`;
+      $('#trkMandBar').style.width = `${Math.min(100, (mandCounted / 12) * 100)}%`;
+
+      $('#trkOnlineTxt').textContent = `${onRaw} / 80 點`;
+      const onBar = $('#trkOnlineBar');
+      onBar.style.width = `${Math.min(100, (onRaw / 80) * 100)}%`;
+      onBar.classList.toggle('warn', onRaw >= 70);
+
+      const alerts = [];
+      if (total >= 120 && mandCounted >= 12 && chkInf.checked && chkGen.checked) {
+        alerts.push({ ok: true, text: '依試算已達 6 年 120 點換照門檻（請仍以衛福部系統為準）。' });
+      } else {
+        const gap = Math.max(0, Math.round((120 - total) * 10) / 10);
+        if (gap > 0) alerts.push({ ok: false, text: `距 120 點總目標尚差 ${gap} 點` });
+        if (mandRaw < 12) alerts.push({ ok: false, text: `品質／倫理／法規至少需 12 點（尚差 ${Math.round((12 - mandRaw) * 10) / 10} 點）` });
+        if (mandRaw > 24) alerts.push({ ok: false, text: `品質／倫理／法規超過 24 點部分不予採計` });
+        if (onRaw > 80) alerts.push({ ok: false, text: `網路繼續教育超過 80 點上限部分不予採計` });
+        if (!chkInf.checked || !chkGen.checked) {
+          const miss = [!chkInf.checked ? '感染管制' : '', !chkGen.checked ? '性別議題' : ''].filter(Boolean).join('、');
+          alerts.push({ ok: false, text: `尚未勾選法定必修：${miss}` });
+        }
+      }
+
+      if (inExp.value) {
+        const remDays = daysUntil(inExp.value);
+        if (remDays !== null && remDays > 0) {
+          const yrs = Math.floor(remDays / 365);
+          const mos = Math.floor((remDays % 365) / 30);
+          const gap = Math.max(0, 120 - total);
+          const perYear = gap > 0 ? (gap / Math.max(0.25, remDays / 365)).toFixed(1) : '0';
+          alerts.push({ ok: true, text: `距離換照約剩 ${yrs} 年 ${mos} 個月${gap > 0 ? `，建議每年補強 ${perYear} 點` : ''}` });
+        } else if (remDays !== null && remDays <= 0) {
+          alerts.push({ ok: false, text: '執照到期日已過或為今日，請儘速向所屬公會確認。' });
+        }
+      }
+
+      $('#trackerAlerts').innerHTML = alerts.map(a => `<div class="alert-line ${a.ok ? 'ok' : ''}">${escHtml(a.text)}</div>`).join('');
+
+      try {
+        localStorage.setItem(LS_TRACKER, JSON.stringify({
+          proOffline: off, proOnline: onRaw, mandatory: mandRaw,
+          expiry: inExp.value, infCtrl: chkInf.checked, gender: chkGen.checked,
+        }));
+      } catch (_) {}
+    }
+
+    loadTracker();
+    [inOff, inOn, inMand, inExp, chkInf, chkGen].forEach(el => el?.addEventListener('input', updateTracker));
+    $('#trackerBtn')?.addEventListener('click', () => { updateTracker(); modal.hidden = false; });
+    $('#trackerClose')?.addEventListener('click', () => { modal.hidden = true; });
+    modal?.addEventListener('click', e => { if (e.target === modal) modal.hidden = true; });
+    $('#findMandatoryBtn')?.addEventListener('click', () => {
+      modal.hidden = true;
+      clearAllFilters(false);
+      state.tab = 'courses';
+      state.quickMandatory = true;
+      saveState();
+      renderAll();
+      showToast('已篩選品質／倫理／法規課程');
+    });
+  }
+
+  /* ---------- Events ---------- */
+  function wireEvents() {
+    $('#tabs')?.addEventListener('click', e => {
+      const btn = e.target.closest('button[data-tab]');
+      if (!btn) return;
+      state.tab = btn.dataset.tab;
+      renderAll();
+    });
+
+    $('#filterBtn')?.addEventListener('click', () => {
+      const panel = $('#filterPanel');
+      const open = panel.hidden;
+      panel.hidden = !open;
+      $('#filterBtn').setAttribute('aria-expanded', String(open));
+    });
+
+    $('#searchInput')?.addEventListener('input', e => {
+      state.q = e.target.value;
+      renderAll();
+    });
+
+    $('#quickChips')?.addEventListener('click', e => {
+      const btn = e.target.closest('button[data-quick]');
+      if (!btn) return;
+      state[btn.dataset.quick] = !state[btn.dataset.quick];
+      if (state.tab === 'notices') state.tab = 'courses';
+      saveState();
+      renderAll();
+    });
+
+    $('#filterPanel')?.addEventListener('click', e => {
+      const head = e.target.closest('.fp-head');
+      if (head) {
+        const body = head.nextElementSibling;
+        const expanded = head.getAttribute('aria-expanded') === 'true';
+        head.setAttribute('aria-expanded', String(!expanded));
+        body.hidden = expanded;
+        const tri = head.querySelector('.tri');
+        if (tri) tri.textContent = expanded ? '+' : '−';
+        return;
+      }
+      const sortBtn = e.target.closest('#sortSeg button[data-sort]');
+      if (sortBtn) {
+        state.sort = sortBtn.dataset.sort;
+        saveState();
+        renderAll();
+        return;
+      }
+      const chip = e.target.closest('button[data-fgroup]');
+      if (chip) {
+        const g = chip.dataset.fgroup;
+        const id = chip.dataset.fid;
+        if (state[g].has(id)) state[g].delete(id);
+        else state[g].add(id);
+        saveState();
+        renderAll();
+      }
+    });
+
+    $('#clearFiltersBtn')?.addEventListener('click', () => clearAllFilters(true));
+    $('#chkHidePast')?.addEventListener('change', e => { state.hidePast = e.target.checked; saveState(); renderAll(); });
+    $('#chkHideDoctorOnly')?.addEventListener('change', e => { state.hideDoctorOnly = e.target.checked; saveState(); renderAll(); });
+    $('#chkStarredOnly')?.addEventListener('change', e => { state.starredOnly = e.target.checked; renderAll(); });
+
+    $('#introToggle')?.addEventListener('click', () => {
+      const box = $('#introBox');
+      const collapsed = box.classList.toggle('collapsed');
+      $('#introToggle').textContent = collapsed ? '關於本站' : '收合說明';
+    });
+
+    // First-visit onboarding guide strip (auto-shown once, always re-openable via 使用提示)
+    const guideBanner = $('#guideBanner');
+    try {
+      if (guideBanner && !localStorage.getItem(LS_GUIDE)) {
+        guideBanner.hidden = false;
+      }
+    } catch (_) {}
+    $('#guideDismissBtn')?.addEventListener('click', () => {
+      if (guideBanner) guideBanner.hidden = true;
+      try { localStorage.setItem(LS_GUIDE, '1'); } catch (_) {}
+    });
+    $('#guideToggleBtn')?.addEventListener('click', () => {
+      if (!guideBanner) return;
+      guideBanner.hidden = !guideBanner.hidden;
+    });
+
+    $('#healthToggle')?.addEventListener('click', () => {
+      const p = $('#healthPanel');
+      p.hidden = !p.hidden;
+    });
+
+    $('#listMount')?.addEventListener('click', e => {
+      const starBtn = e.target.closest('button[data-star]');
+      if (starBtn) {
+        const id = starBtn.dataset.star;
+        if (state.stars.has(id)) { state.stars.delete(id); showToast('已取消收藏'); }
+        else { state.stars.add(id); showToast('已加入收藏'); }
+        saveStars();
+        renderAll();
+        return;
+      }
+      const icsBtn = e.target.closest('button[data-ics]');
+      if (icsBtn) {
+        const it = (DATA?.items || []).find(x => x.id === icsBtn.dataset.ics);
+        if (it) downloadIcs(it);
+        return;
+      }
+      const shareBtn = e.target.closest('button[data-share]');
+      if (shareBtn) {
+        const shareUrl = new URL(`i/${shareBtn.dataset.share}.html`, window.location.href).href;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(shareUrl).then(() => showToast('已複製課程分享連結'));
+        } else {
+          showToast(shareUrl);
+        }
+        return;
+      }
+      const exp = e.target.closest('[data-expand]');
+      if (exp) {
+        exp.closest('.row-item')?.classList.toggle('expanded');
+      }
+    });
+  }
+
+  /* ---------- Bootstrap ---------- */
+  async function boot() {
+    initTheme();
+    loadState();
+    wireEvents();
+    initTracker();
+
+    try {
+      const res = await fetch('data/courses.json', { cache: 'no-cache' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      DATA = await res.json();
+
+      $('#srcCount').textContent = String(DATA.stats?.sources_count ?? (DATA.sources || []).length);
+      if (DATA.generated_at) {
+        const dt = new Date(DATA.generated_at);
+        $('#updatedAt').textContent = isNaN(dt.getTime())
+          ? DATA.generated_at.slice(5, 16).replace('T', ' ')
+          : `${String(dt.getMonth() + 1).padStart(2, '0')}/${String(dt.getDate()).padStart(2, '0')} ${String(dt.getHours()).padStart(2, '0')}:${String(dt.getMinutes()).padStart(2, '0')}`;
+      }
+      if (state.prevVisitTs) {
+        $('#visitHint').textContent = `上次造訪 ${state.prevVisitTs.slice(5, 10).replace('-', '/')}`;
+      }
+      renderAll();
+    } catch (err) {
+      $('#listMount').innerHTML = `<div class="empty-box">無法載入課程資料（${escHtml(err.message)}）。</div>`;
+    }
+
+    try {
+      const hres = await fetch('data/health.json', { cache: 'no-cache' });
+      if (hres.ok) { HEALTH = await hres.json(); renderHealthPanel(); }
+    } catch (_) {}
+  }
+
+  boot();
+})();

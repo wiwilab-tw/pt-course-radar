@@ -1,0 +1,47 @@
+name: Update PT Courses (Cloudflare Pages Auto-Sync)
+
+on:
+  schedule:
+    # 台灣時間 (UTC+8) 每天 00:15、06:15、12:15、18:15 自動更新（每 6 小時）
+    - cron: "15 4,10,16,22 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: "pt-course-radar-update"
+  cancel-in-progress: true
+
+jobs:
+  scrape-and-commit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run 23-source PT scraper pipeline & build static site
+        env:
+          SITE_URL: ${{ vars.SITE_URL || 'https://pt.wiwilab.com' }}
+        run: |
+          python -m scraper.pipeline
+          python -m scraper.build_site
+
+      - name: Commit updated static site snapshot (triggers Cloudflare Pages deploy)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/data/courses.json site/data/health.json site/feed.xml site/sitemap.xml site/index.html site/i/ site/assets/icons/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(data): update PT courses snapshot"
+            git push
+          fi
