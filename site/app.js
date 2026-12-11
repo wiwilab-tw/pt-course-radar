@@ -528,6 +528,7 @@
     if (isNew) eyebrowParts.push('<span class="tag tag-new">NEW</span>');
     if (it.reg_status === 'almost_full') eyebrowParts.push('<span class="tag tag-warn">即將額滿</span>');
     else if (it.reg_status === 'full') eyebrowParts.push('<span class="tag tag-danger">已額滿</span>');
+    else if (it.reg_status === 'closed') eyebrowParts.push('<span class="tag tag-danger">報名截止</span>');
     if (elig.doctor_only) eyebrowParts.push('<span class="tag tag-danger">限醫師</span>');
 
     // Clean single-line metadata strip (max 2 subtle tags + crisp text items)

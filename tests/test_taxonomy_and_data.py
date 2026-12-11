@@ -115,6 +115,8 @@ class TestBuiltSiteOutputs(unittest.TestCase):
         source_ids = {s["id"] for s in data["sources"]}
         self.assertIn("lta_empower", source_ids)
         self.assertIn("tlpta", source_ids)
+        lta_2027 = [it for it in data["items"] if it["source_id"] == "lta_empower" and it.get("event_date", "") >= "2027-01-01"]
+        self.assertGreaterEqual(len(lta_2027), 12)
 
         # Every source must have a localized icon file on disk
         for src in data["sources"]:

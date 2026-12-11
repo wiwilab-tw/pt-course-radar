@@ -1,0 +1,142 @@
+[
+  {
+    "key": "pelvic_floor_2027_01",
+    "title": "2027 女性物理治療－骨盆底障礙 Pelvic floor dysfunction（線上＋實體課）",
+    "url": "https://forms.gle/2Spfa6Fi4be4tzkVA",
+    "event_date": "2027-01-09",
+    "event_end_date": "2027-01-10",
+    "location_raw": "線上 Zoom（1/9）＋癒健物理治療所（1/10，台北市）",
+    "lecturer": "謝妮芸物理治療師",
+    "domains": ["womens_health", "ortho"],
+    "methods": ["manual", "exercise"]
+  },
+  {
+    "key": "crafta_2027_01",
+    "title": "CRAFTA® Foundations Course + Online Module 台灣首場：頭痛、顳顎關節障礙與顱顏疼痛國際認證課程",
+    "url": "https://forms.gle/WcixuqKia5yLkMng8",
+    "event_date": "2027-01-28",
+    "event_end_date": "2027-02-01",
+    "date_text": "2027-01-28 ~ 02-01（Part 2：08-25 ~ 08-29）",
+    "location_raw": "LTA 大腦極限基地（台北市大同區承德路一段8號4樓）＋Online Module",
+    "lecturer": "Prof. Dr. Harry von Piekartz / Daniela von Piekartz-Doppelhofer",
+    "domains": ["tmj_foot", "ortho"],
+    "methods": ["manual", "exercise"]
+  },
+  {
+    "key": "cervical_2027_02",
+    "title": "2027 Logical Thinking Approach (LTA)® - Cervical Region（台北場）",
+    "url": "https://forms.gle/gaD3jSLvh4K2RtwA6",
+    "event_date": "2027-02-20",
+    "event_end_date": "2027-02-21",
+    "location_raw": "LTA 大腦極限基地（台北市大同區承德路一段8號4樓）",
+    "lecturer": "楊宛青物理治療師",
+    "domains": ["ortho"],
+    "methods": ["manual", "exercise"]
+  },
+  {
+    "key": "lumbopelvic_2027_03",
+    "title": "2027 Logical Thinking Approach (LTA)® - Lumbopelvic Region（台北場）",
+    "url": "https://forms.gle/TgzJ8itk2xrzBTPu7",
+    "event_date": "2027-03-20",
+    "event_end_date": "2027-03-21",
+    "location_raw": "LTA 大腦極限基地（台北市大同區承德路一段8號4樓）",
+    "lecturer": "楊宛青物理治療師",
+    "domains": ["ortho"],
+    "methods": ["manual", "exercise"]
+  },
+  {
+    "key": "thoracic_shoulder_2027_04",
+    "title": "2027 Logical Thinking Approach (LTA)® - Thoracic and Shoulder Region（台北場）",
+    "url": "https://forms.gle/nqJxeMGDeqwF1R5G6",
+    "event_date": "2027-04-17",
+    "event_end_date": "2027-04-18",
+    "location_raw": "LTA 大腦極限基地（台北市大同區承德路一段8號4樓）",
+    "lecturer": "楊宛青物理治療師",
+    "domains": ["ortho"],
+    "methods": ["manual", "exercise"]
+  },
+  {
+    "key": "online_emg_2027_05",
+    "title": "LTA 線上進階直播課：帶你從物理治療師的角度，看懂肌電圖檢查報告的臨床運用！",
+    "url": "https://forms.gle/2mbNqEKyjHwYcuP38",
+    "event_date": "2027-05-15",
+    "event_end_date": "2027-05-15",
+    "date_text": "2027-05-15 15:00–16:30（5/16 另提供線上回放）",
+    "location_raw": "Zoom 線上直播",
+    "lecturer": "楊宛青物理治療師",
+    "online_only": true,
+    "summary_hint": "LTA 臨床前導系列 90 分鐘線上直播課，解析肌電圖報告 DML、SNAP、CMAP、fibrillation 與 recruitment 如何影響物理治療評估與臨床決策；報名 2027 LTA 實體系列課亦附贈（另可登記隔日 24 小時線上回放）。",
+    "domains": ["ortho", "neuro"],
+    "methods": ["manual", "exercise"]
+  },
+  {
+    "key": "pregnancy_2027_05",
+    "title": "2027 Logical Thinking Approach (LTA)® - 孕產婦物理治療 Physiotherapy for Pregnancy and Postpartum",
+    "url": "https://forms.gle/VnxJ7fBzFJdtUTY79",
+    "event_date": "2027-05-15",
+    "event_end_date": "2027-05-16",
+    "location_raw": "LTA 大腦極限基地（台北市大同區承德路一段8號4樓）",
+    "lecturer": "謝妮芸物理治療師",
+    "domains": ["womens_health", "ortho"],
+    "methods": ["manual", "exercise"]
+  },
+  {
+    "key": "isst_2027_05",
+    "title": "2027 ISST® Schroth 脊椎側彎國際認證課程（台北場，Part 1 + Part 2）",
+    "url": "https://forms.gle/1QD6UCfPK9DmFknN9",
+    "event_date": "2027-05-31",
+    "event_end_date": "2027-06-04",
+    "date_text": "2027-05-31 ~ 06-04（Part 2：12-08 ~ 12-12）",
+    "location_raw": "LTA 大腦極限基地（台北市大同區承德路一段8號4樓）",
+    "lecturer": "Nikola Jevtić MSc（中文翻譯：謝妮芸物理治療師）",
+    "domains": ["ortho"],
+    "methods": ["exercise", "manual"]
+  },
+  {
+    "key": "lta_l2_lbp_2027_09",
+    "title": "2027 Logical Thinking Approach (LTA)® II 進階課程－下背痛患者：動作控制評估與治療性運動計畫介入（台北場）",
+    "url": "https://forms.gle/75n4VKddSxfhA1c19",
+    "event_date": "2027-09-11",
+    "event_end_date": "2027-09-12",
+    "location_raw": "LTA 大腦極限基地（台北市大同區承德路一段8號4樓）",
+    "lecturer": "楊宛青物理治療師",
+    "domains": ["ortho"],
+    "methods": ["exercise", "manual"]
+  },
+  {
+    "key": "lower_extremity_2027_10",
+    "title": "2027 Logical Thinking Approach (LTA)® - Lower Extremity System（台北場）",
+    "url": "https://forms.gle/aFhfcnMPED6EuVkCA",
+    "event_date": "2027-10-23",
+    "event_end_date": "2027-10-24",
+    "location_raw": "LTA 大腦極限基地（台北市大同區承德路一段8號4樓）",
+    "lecturer": "楊宛青物理治療師",
+    "domains": ["ortho", "sports"],
+    "methods": ["manual", "exercise"]
+  },
+  {
+    "key": "cervical_2027_11",
+    "title": "2027 Logical Thinking Approach (LTA)® - Cervical Region（台北加開場）",
+    "url": "https://forms.gle/mc4MU3NkF3dRgZnL7",
+    "event_date": "2027-11-13",
+    "event_end_date": "2027-11-14",
+    "location_raw": "LTA 大腦極限基地（台北市大同區承德路一段8號4樓）",
+    "lecturer": "楊宛青物理治療師",
+    "domains": ["ortho"],
+    "methods": ["manual", "exercise"]
+  },
+  {
+    "key": "online_vascular_2027_12",
+    "title": "LTA 線上進階直播課：頸痛與頭痛背後的血管警訊：物理治療師的頸部血管病理鑑別診斷",
+    "url": "https://forms.gle/2mbNqEKyjHwYcuP38",
+    "event_date": "2027-12-18",
+    "event_end_date": "2027-12-18",
+    "date_text": "2027-12-18 15:00–16:30（12/19 另提供線上回放）",
+    "location_raw": "Zoom 線上直播",
+    "lecturer": "楊宛青物理治療師",
+    "online_only": true,
+    "summary_hint": "LTA 臨床前導系列 90 分鐘線上直播課，從臨床情境解析頸部血管病理機制、症狀時間軸與紅旗風險篩檢；報名 2027 LTA 實體系列課亦附贈（另可登記隔日 24 小時線上回放）。",
+    "domains": ["ortho", "neuro"],
+    "methods": ["manual", "exercise"]
+  }
+]
