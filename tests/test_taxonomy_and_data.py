@@ -122,11 +122,14 @@ class TestBuiltSiteOutputs(unittest.TestCase):
         self.assertTrue(share_dir.is_dir())
 
         data = json.loads(courses_path.read_text(encoding="utf-8"))
-        self.assertGreaterEqual(data["stats"]["sources_count"], 30)
-        self.assertGreaterEqual(data["stats"]["total_courses"], 260)
+        self.assertGreaterEqual(data["stats"]["sources_count"], 38)
+        self.assertGreaterEqual(data["stats"]["total_courses"], 320)
 
         source_ids = {s["id"] for s in data["sources"]}
-        for required_sid in ("lta_empower", "tlpta", "newtaipeipt", "kaohsiungpt", "yilanpt", "hualienpt", "taspt", "community"):
+        for required_sid in (
+            "lta_empower", "tlpta", "newtaipeipt", "kaohsiungpt", "yilanpt", "hualienpt", "taspt",
+            "fm_taiwan", "hong_heart", "cmtat", "balanspine", "movement_pilates", "smartcare_pilates", "tmed", "community",
+        ):
             self.assertIn(required_sid, source_ids)
         lta_2027 = [it for it in data["items"] if it["source_id"] == "lta_empower" and it.get("event_date", "") >= "2027-01-01"]
         self.assertGreaterEqual(len(lta_2027), 12)

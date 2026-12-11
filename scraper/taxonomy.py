@@ -46,7 +46,7 @@ _CITY_PATTERNS: List[Tuple[str, str]] = [
     ("yunlin", r"雲林|斗六|虎尾"),
     ("chiayi", r"嘉義|大林"),
     ("tainan", r"臺南|台南|成大|奇美|永康"),
-    ("kaohsiung", r"高雄|高醫|高榮|鳳山|左營|義大"),
+    ("kaohsiung", r"高雄|高醫|高榮|鳳山|左營|義大(?!利)"),
     ("pingtung", r"屏東"),
     ("yilan", r"宜蘭|羅東"),
     ("hualien", r"花蓮|慈濟"),
