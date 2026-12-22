@@ -9,7 +9,7 @@
     "run_worker_first": ["/api/*"]
   },
   "triggers": {
-    "crons": []
+    "crons": ["15 4,10,16,22 * * *"]
   },
   "d1_databases": [
     {
