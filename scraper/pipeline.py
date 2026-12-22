@@ -164,15 +164,18 @@ def run_pipeline(site_url: str = SITE_URL) -> Dict[str, Any]:
                     d["first_seen_at"] = prev_by_id[d["id"]]["first_seen_at"]
                 src_dicts.append(d)
 
+            # A blocked or redesigned page often parses to nothing without raising; keep the cached items.
+            if not src_dicts and not getattr(src, "allow_empty", False):
+                raise RuntimeError("抓取結果為 0 筆")
+
             course_cnt = sum(1 for x in src_dicts if x["kind"] == "course")
             notice_cnt = sum(1 for x in src_dicts if x["kind"] == "notice")
-            status = "ok" if (src_dicts or getattr(src, "allow_empty", False)) else "degraded"
             health = SourceHealth(
                 source_id=src.source_id,
                 source_name=src.source_name,
                 source_type=src.source_type,
                 home_url=src.home_url,
-                status=status,
+                status="ok",
                 count=len(src_dicts),
                 course_count=course_cnt,
                 notice_count=notice_cnt,
