@@ -1,7 +1,6 @@
 name: Update PT Courses (Cloudflare Pages Auto-Sync)
 
 on:
-  # 主要排程由 Cloudflare Cron Trigger 呼叫 workflow_dispatch（wrangler.jsonc）；下面的 schedule 是備援
   schedule:
     # 台灣時間 (UTC+8) 每天 00:15、06:15、12:15、18:15 自動更新（每 6 小時）
     - cron: "15 4,10,16,22 * * *"
