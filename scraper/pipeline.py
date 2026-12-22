@@ -35,6 +35,14 @@ def _load_previous_items() -> Dict[str, Dict[str, Any]]:
         return {}
 
 
+def _load_failing_since() -> Dict[str, str]:
+    try:
+        data = json.loads(HEALTH_JSON.read_text(encoding="utf-8"))
+        return {s["source_id"]: s["failing_since"] for s in data["sources"] if s.get("failing_since")}
+    except Exception:
+        return {}
+
+
 def _normalize_title_key(title: str) -> str:
     """Normalize title for cross-association sibling detection (same online CE co-hosted by multiple county unions)."""
     s = re.sub(r"^\s*[（(]第[一二三]次報名用[)）]\s*", "", title)
@@ -131,6 +139,8 @@ def run_pipeline(site_url: str = SITE_URL) -> Dict[str, Any]:
     for prev_item in prev_by_id.values():
         prev_by_source.setdefault(prev_item["source_id"], []).append(prev_item)
 
+    prev_failing_since = _load_failing_since()
+
     generated_at = now_taipei_iso()
     today = today_taipei()
     all_items: List[Dict[str, Any]] = []
@@ -201,6 +211,8 @@ def run_pipeline(site_url: str = SITE_URL) -> Dict[str, Any]:
 
     for src_dicts, health in results:
         all_items.extend(src_dicts)
+        if health["status"] != "ok":
+            health["failing_since"] = prev_failing_since.get(health["source_id"], generated_at)
         health_records.append(health)
 
     _link_cohosted_siblings(all_items)

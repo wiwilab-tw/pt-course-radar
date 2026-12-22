@@ -947,7 +947,30 @@ async function handleSyncBookmarks(db, request) {
   return jsonResponse(data);
 }
 
+const UPDATE_WORKFLOW_URL =
+  "https://api.github.com/repos/wiwilab-tw/pt-course-radar/actions/workflows/update-courses.yml/dispatches";
+
+async function triggerCourseUpdate(env) {
+  if (!env.GITHUB_DISPATCH_TOKEN) throw new Error("GITHUB_DISPATCH_TOKEN is not set");
+  const res = await fetch(UPDATE_WORKFLOW_URL, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${env.GITHUB_DISPATCH_TOKEN}`,
+      Accept: "application/vnd.github+json",
+      "User-Agent": "pt-course-radar-cron",
+      "X-GitHub-Api-Version": "2022-11-28",
+    },
+    body: JSON.stringify({ ref: "main" }),
+  });
+  // Throwing marks the cron invocation as failed in the Cloudflare dashboard.
+  if (!res.ok) throw new Error(`GitHub dispatch failed: ${res.status} ${await res.text()}`);
+}
+
 export default {
+  async scheduled(_controller, env) {
+    await triggerCourseUpdate(env);
+  },
+
   async fetch(request, env) {
     const url = new URL(request.url);
 

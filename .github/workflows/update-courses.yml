@@ -1,6 +1,7 @@
 name: Update PT Courses (Cloudflare Pages Auto-Sync)
 
 on:
+  # 主要排程由 Cloudflare Cron Trigger 呼叫 workflow_dispatch（wrangler.jsonc）；下面的 schedule 是備援
   schedule:
     # 台灣時間 (UTC+8) 每天 00:15、06:15、12:15、18:15 自動更新（每 6 小時）
     - cron: "15 4,10,16,22 * * *"
@@ -8,10 +9,11 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: "pt-course-radar-update"
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   scrape-and-commit:
@@ -19,6 +21,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Set up Python 3.12
         uses: actions/setup-python@v5
@@ -46,3 +50,9 @@ jobs:
             git commit -m "chore(data): update PT courses snapshot"
             git push
           fi
+
+      - name: Report sources failing for over 24 hours
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ALERT_MENTION: jasper871016
+        run: python -m scraper.alert
